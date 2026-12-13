@@ -72,23 +72,27 @@
 </div>
 
 <script>
-// ---------- 本棚に並べるもの（作った順。新しい本を作ったら、いちばん下に1行足す） ----------
+// ---------- 本棚に並べるもの（録音は、録音した日の早い順。日付のわからない録音はそのあと。録音でないものはいちばん下） ----------
+// 新しい本を足したら、並びの正しい場所に1行入れて、NEWEST をその本の場所にする
 // [場所, 名前, アイコンの下の短い名前, ひとこと, アイコン]
 const BOOKS = [
-  ['https://aaiuioo-maker.github.io/kouwa/', '地上天国の建設と「真の感謝」', '講話の要点', '信仰の本当の目的と実践を呼びかけた講話', 'kouwa.png?v=1'],
+  ['../choshukyo/', '宗教から超宗教へ（新年のリーダー会 2024年1月3日）', '超宗教', '宗教からの卒業・量子力学と霊体一致・信じるから知る時代へ', 'choshukyo.png?v=1'],
+  ['../heiwakensetsu/', '広島平和美術館 建設の予定と目標（2024年1月8日）', '平和美術館の予定', 'なぜ建てるのか・予定がのびたわけ・建設献金の新しい目標', 'heiwakensetsu.png?v=1'],
+  ['../risshunigi/', '立春祭の意義（全国リーダー・役員へ 2024年1月23日）', '立春祭の意義', '7幕のお芝居で見る、国常立尊様と伊都能売の大神様・神人合一・お詫びから始まる信仰', 'risshunigi.png?v=1'],
   ['../heiwa/', '広島平和美術館と新文明（2026年11月3日）', '平和美術館', '新しい文明への歩みをまとめた録音の要点', 'heiwa.png?v=1'],
-  ['../houmon/', '実践訪問の話し方', '訪問の話し方', '話の流れ・返し方・気をつけることのまとめ', 'houmon.png?v=1'],
   ['../kanshasai/', '感謝のお祭り（2026年12月4日）', '感謝のお祭り', '1年の恵みに感謝するお祭りの流れと祝詞・讃歌の要点', 'kanshasai.png?v=1'],
   ['../kanshafuhei/', '感謝と不平（御神書拝読 2026年12月4日）', '感謝と不平', '感謝が感謝を生む理と、自分を無にして働く心', 'kanshafuhei.png?v=1'],
   ['../kanshatowa/', '私たちにとっての「感謝」とは（2026年12月4日）', '感謝とは', '感謝の3つの段階・返しきれない恩・次の人へ渡す恩送り', 'kanshatowa.png?v=1'],
   ['../kanshafurikaeri/', '感謝祭の講義をふり返って（2026年12月10日）', '感謝祭ふり返り', '真善美の「真」・感謝とありがとうの字の意味・恩を次へ渡す心', 'kanshafurikaeri.png?v=1'],
-  ['../heiwakensetsu/', '広島平和美術館 建設の予定と目標（2024年1月8日）', '平和美術館の予定', 'なぜ建てるのか・予定がのびたわけ・建設献金の新しい目標', 'heiwakensetsu.png?v=1'],
-  ['../choshukyo/', '宗教から超宗教へ（新年のリーダー会 2024年1月3日）', '超宗教', '宗教からの卒業・量子力学と霊体一致・信じるから知る時代へ', 'choshukyo.png?v=1'],
+  ['https://aaiuioo-maker.github.io/kouwa/', '地上天国の建設と「真の感謝」', '講話の要点', '信仰の本当の目的と実践を呼びかけた講話', 'kouwa.png?v=1'],
+  // ---- ここから下は録音ではないもの ----
+  ['../houmon/', '実践訪問の話し方', '訪問の話し方', '話の流れ・返し方・気をつけることのまとめ', 'houmon.png?v=1'],
   ['../mynumber/', 'マイナンバーカードの取り方', 'マイナンバー', '申請から受け取りまでの流れ・持ち物・暗証番号', 'mynumber.png?v=1'],
   ['../moshu/', '喪主のあいさつ 練習帳', '喪主のあいさつ', '通夜・告別式・精進落とし・法要の17の例文・かくして練習・お手本を聞く', 'moshu.png?v=1'],
   ['https://aaiuioo-maker.github.io/fushimi-gomi/', '伏見区 ごみ分別', 'ごみ分別', '醍醐槙ノ内町の収集日・なにごみか さがす・分け方と出し方', 'gomibunbetsu.png?v=1'],
-  ['../risshunigi/', '立春祭の意義（全国リーダー・役員へ 2024年1月23日）', '立春祭の意義', '7幕のお芝居で見る、国常立尊様と伊都能売の大神様・神人合一・お詫びから始まる信仰', 'risshunigi.png?v=1'],
 ];
+// 「新着」に出す本（いちばん新しく足した本の場所）
+const NEWEST = '../risshunigi/';
 
 const KEY = 'hondanaRead';
 let read = [];
@@ -99,8 +103,9 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&
 function dateTag(t) { const m = t.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/); return m ? `<span class="d">${m[1]}/${m[2]}/${m[3]}</span>` : ''; }
 
 function render() {
-  const n = BOOKS[BOOKS.length - 1];
-  document.getElementById('hero').innerHTML = `<button class="hero" data-i="${BOOKS.length - 1}"><span class="ic"><img src="${n[4]}" alt="">${dateTag(n[1])}</span><div><b>${esc(n[1])}</b><span>${esc(n[3])}</span><em>読む</em></div></button>`;
+  let ni = BOOKS.findIndex(b => b[0] === NEWEST); if (ni < 0) ni = BOOKS.length - 1;
+  const n = BOOKS[ni];
+  document.getElementById('hero').innerHTML = `<button class="hero" data-i="${ni}"><span class="ic"><img src="${n[4]}" alt="">${dateTag(n[1])}</span><div><b>${esc(n[1])}</b><span>${esc(n[3])}</span><em>読む</em></div></button>`;
   document.getElementById('shelf').innerHTML = BOOKS.map((b, i) =>
     `<button class="book" data-i="${i}" aria-label="${esc(b[1])}"><span class="ic"><img src="${b[4]}" alt="">${dateTag(b[1])}</span><span class="n">${esc(b[2])}</span>${read.includes(b[0]) ? '' : '<i class="dot"></i>'}</button>`).join('');
 }
