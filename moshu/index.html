@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="喪主のあいさつ">
+<title>喪主のあいさつ 練習帳</title>
+<meta name="description" content="通夜・告別式・精進落とし・法要の喪主のあいさつの例を、場面や故人に合わせていろいろ集めた練習帳">
+<link rel="apple-touch-icon" href="icon-180.png?v=1">
+<link rel="manifest" href="moshu.webmanifest?v=1">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f8f4ee">
+<link rel="icon" href="icon-180.png?v=1">
+<style>
+  :root { --bg:#f8f4ee; --card:#ffffff; --line:#eadfce; --fg:#2b2622; --sub:#7a7068; --accent:#b8682a; --soft:#f2e4d6; --fs:17px; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  /* iPhone で ほかの画面から戻ったときなどに、文字が勝手に大きくならないようにする */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+         padding: calc(28px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom)); }
+  button, input { font-family: inherit; color: var(--fg); }
+  button { cursor: pointer; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 22px; }
+  .pill { display: inline-block; font-size: 12px; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 99px; padding: 4px 14px; }
+  h1 { font-size: 22px; font-weight: 700; margin: 16px 0 12px; line-height: 1.6; letter-spacing: .02em; }
+  .lead { font-size: 13.5px; color: var(--sub); margin: 0; line-height: 1.9; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-top: 16px; }
+  h2 { font-size: 17px; font-weight: 700; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; line-height: 1.5; }
+  h2 .n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px;
+          display: inline-flex; align-items: center; justify-content: center; }
+  p { font-size: 15px; line-height: 1.95; margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+  .point { background: var(--soft); border-radius: 10px; padding: 14px 16px; font-weight: 700; font-size: 15px; line-height: 1.9; margin: 12px 0; }
+  .point:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  ul:last-child { margin-bottom: 0; }
+  li { font-size: 15px; line-height: 1.9; margin: 2px 0; }
+  li::marker { color: var(--accent); }
+  .note { font-size: 12.5px; color: var(--sub); }
+  footer { margin-top: 22px; font-size: 12px; color: var(--sub); text-align: center; line-height: 1.8; }
+  .flow { list-style: none; padding: 0; margin: 12px 0; counter-reset: s; }
+  .flow li { position: relative; background: var(--soft); border-radius: 10px; padding: 12px 14px 12px 46px; margin: 8px 0; line-height: 1.8; }
+  .flow li::before { counter-increment: s; content: counter(s); position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  .flow b { color: var(--accent); }
+  .ng { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; line-height: 1.7; }
+  .ng th, .ng td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
+  .ng th { color: var(--sub); font-weight: 400; font-size: 12.5px; }
+  .ng td:first-child { color: #b04a3a; width: 40%; }
+
+  /* 名前を入れる欄 */
+  .names label { display: block; font-size: 13px; color: var(--sub); margin: 10px 0 4px; }
+  .names input { width: 100%; font-size: 16px; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fffdf9; }
+  .names input:focus { outline: none; border-color: var(--accent); }
+  .names .row { display: flex; gap: 10px; }
+  .names .row > div { flex: 1; min-width: 0; }
+
+  /* 場面のえらびボタン */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; }
+  .chip { font-size: 14px; padding: 7px 14px; border-radius: 99px; border: 1.5px solid var(--accent); background: var(--card); color: var(--accent); }
+  .chip.on { background: var(--accent); color: #fff; }
+
+  /* 練習のしかた */
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  .tools .lbl { font-size: 13px; color: var(--sub); width: 100%; }
+  .seg { display: inline-flex; border: 1.5px solid var(--accent); border-radius: 10px; overflow: hidden; }
+  .seg button { border: none; background: var(--card); color: var(--accent); font-size: 14px; padding: 7px 12px; }
+  .seg button + button { border-left: 1.5px solid var(--accent); }
+  .seg button.on { background: var(--accent); color: #fff; }
+
+  /* 例文のカード */
+  .pat { padding: 0; overflow: hidden; }
+  .pat > summary { list-style: none; cursor: pointer; padding: 16px 20px; display: flex; gap: 12px; align-items: flex-start; }
+  .pat > summary::-webkit-details-marker { display: none; }
+  .pat .no { flex-shrink: 0; min-width: 30px; height: 30px; border-radius: 8px; background: var(--soft); color: var(--accent); font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .pat .tt { flex: 1; min-width: 0; }
+  .pat .tt b { display: block; font-size: 16px; line-height: 1.5; }
+  .pat .tt span { display: block; font-size: 12.5px; color: var(--sub); line-height: 1.6; margin-top: 2px; }
+  .pat .arw { flex-shrink: 0; color: var(--accent); font-size: 14px; margin-top: 6px; transition: transform .2s; }
+  .pat[open] .arw { transform: rotate(90deg); }
+  .pat .body { padding: 0 20px 18px; border-top: 1px dashed var(--line); }
+  .pat .when { font-size: 13px; color: var(--sub); line-height: 1.8; margin: 12px 0 10px; }
+  .txt p { font-size: var(--fs); line-height: 2.05; margin: 0 0 1em; }
+  .txt .ph { color: var(--accent); font-weight: 700; }
+  .s.hide { color: transparent; background: repeating-linear-gradient(0deg, transparent 0 .35em, #e9ddcf .35em 1.6em, transparent 1.6em 2.05em); border-radius: 4px; cursor: pointer; }
+  .s.hide .head { color: var(--fg); background: var(--bg); }
+  .s.hide .ph { color: transparent; }
+  .s.hide .head .ph { color: var(--accent); }
+  .s.hide.all .head, .s.hide.all .head .ph { color: transparent; background: none; }
+  .s.reading { background: #fbe9c8; border-radius: 4px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+  .acts button { font-size: 14px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--accent); background: var(--soft); }
+  .acts .tm { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); margin-left: 4px; }
+  .acts .tm small { font-weight: 400; color: var(--sub); font-size: 12px; }
+  .tip { background: var(--soft); border-radius: 10px; padding: 10px 14px; font-size: 13.5px; line-height: 1.85; margin-top: 12px; }
+  .tip b { color: var(--accent); }
+  .empty { text-align: center; color: var(--sub); font-size: 14px; padding: 20px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="pill">練習帳</span>
+  <h1>喪主のあいさつ<br>いろいろな例</h1>
+  <p class="lead">通夜・告別式（出棺）・精進落とし・法要で、喪主が話すあいさつの例です。場面や、亡くなった人との間がらに合わせて、近いものをえらんで練習してください。</p>
+</header>
+
+<section class="card">
+  <h2><span class="n">1</span>あいさつの組み立て</h2>
+  <p>どの場面でも、だいたい次の順番です。長さは<b>1分〜3分</b>（400〜800字ほど）で十分です。</p>
+  <ol class="flow">
+    <li><b>名のる・お礼</b><br>「喪主の○○でございます」「お忙しいなか、ありがとうございました」</li>
+    <li><b>故人のこと</b><br>亡くなったときのようす、人がら、思い出をひとつ</li>
+    <li><b>生前のお礼</b><br>「生前は、ひとかたならぬお世話になり…」</li>
+    <li><b>これからのお願い</b><br>「残された家族にも、変わらぬおつきあいを…」</li>
+    <li><b>結び・案内</b><br>もう一度お礼。食事や次の式の案内があれば、ここで</li>
+  </ol>
+  <div class="point">メモや紙を見ながら話してかまいません。うまく話すより、ゆっくり、心をこめて話すことがいちばんです。</div>
+</section>
+
+<section class="card names">
+  <h2><span class="n">2</span>名前を入れて練習する</h2>
+  <p class="note" style="margin:0">入れると、例文の<span style="color:var(--accent);font-weight:700">○○</span>のところに出ます。空のままでもかまいません（この機械の中だけにしまいます）。</p>
+  <label for="inMe">わたし（喪主）の名前</label>
+  <input id="inMe" placeholder="例：山田 太郎" autocomplete="off">
+  <div class="row">
+    <div><label for="inName">亡くなった人の名前</label><input id="inName" placeholder="例：一郎" autocomplete="off"></div>
+    <div><label for="inAge">年齢</label><input id="inAge" placeholder="例：八十八" autocomplete="off"></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2><span class="n">3</span>例文をえらぶ</h2>
+  <div class="chips" id="chips"></div>
+  <div class="tools">
+    <span class="lbl">練習のしかた（むずかしさ）</span>
+    <div class="seg" id="segHide">
+      <button data-h="0" class="on">全部見る</button><button data-h="1">頭だけ</button><button data-h="2">かくす</button>
+    </div>
+  </div>
+  <div class="tools">
+    <span class="lbl">文字の大きさ</span>
+    <div class="seg" id="segFs">
+      <button data-f="15">小</button><button data-f="17" class="on">中</button><button data-f="20">大</button><button data-f="24">特大</button>
+    </div>
+  </div>
+  <p class="note" style="margin:12px 0 0">「頭だけ」「かくす」にすると、文がかくれます。思い出しながら声に出して、かくれた文を押すと答えが出ます。</p>
+</section>
+
+<div id="list"></div>
+
+<section class="card">
+  <h2><span class="n">4</span>つかわないほうがよい言葉</h2>
+  <p>お葬式では、不幸がかさなる・つづくことを思わせる言葉や、「死」を直接いう言葉をさけます。</p>
+  <table class="ng">
+    <tr><th>さける言葉</th><th>言いかえ</th></tr>
+    <tr><td>かさね言葉<br>（重ね重ね・たびたび・ますます・いろいろ・つぎつぎ）</td><td>「あらためて」「深く」「さまざま」など</td></tr>
+    <tr><td>つづく・くり返す言葉<br>（再び・追って・引き続き・また）</td><td>「このあと」「これからも」など</td></tr>
+    <tr><td>死ぬ・死亡・生きていたころ</td><td>亡くなる・永眠する・息を引き取る・旅立つ・生前</td></tr>
+    <tr><td>急死</td><td>急なことで・突然のことで</td></tr>
+    <tr><td>「九」「四」の数</td><td>時刻などはそのまま言ってよいが、むやみに使わない</td></tr>
+  </table>
+  <ul>
+    <li><b>仏教の浄土真宗</b>では「ご冥福」「成仏」「草葉の陰」は使いません</li>
+    <li><b>神式</b>では「成仏」「供養」「冥福」は使わず、「御霊（みたま）」「安らかに」などと言います</li>
+    <li><b>キリスト教</b>では「お悔やみ」「冥福」は使わず、「安らかな眠りを」などと言います</li>
+  </ul>
+  <div class="point">迷ったら、葬儀社の担当の方に「この言い方で大丈夫ですか」と聞いておくと安心です。</div>
+</section>
+
+<section class="card">
+  <h2><span class="n">5</span>練習のこつ</h2>
+  <ul>
+    <li>まず「お手本を聞く」で、話す速さをつかむ（1分に300字くらいがちょうどよい速さ）</li>
+    <li>声に出して3回読んだら、「頭だけ」にして読む。それもできたら「かくす」で</li>
+    <li>「時間をはかる」で、長すぎないか確かめる</li>
+    <li>故人の思い出は、自分の言葉にかえると気持ちが伝わります。例文の思い出の部分を、本当の思い出に入れかえてみましょう</li>
+    <li>本番は、はじめと終わりに深く一礼。話しているときは、少し遠くを見るようにすると落ち着きます</li>
+    <li>涙で言葉につまっても大丈夫です。ひと息ついて、続きから話せば十分伝わります</li>
+  </ul>
+</section>
+
+<p class="note" style="margin-top:16px">※ 一般的な例をまとめたものです。地域・宗派・お葬式の形によって、言い方や順番はちがいます。日時や場所などの「○」のところは、本当のものに入れかえてください。</p>
+
+<footer>喪主のあいさつ 練習帳</footer>
+</div>
+
+<script>
+// ---------- 例文 ----------
+// cat：場面 / t：題 / w：どんなときに / p：段落（{me}=喪主の名前 {name}=故人の名前 {age}=年齢） / tip：ひとこと
+const CATS = [['all', 'すべて'], ['tsuya', '通夜'], ['soshiki', '告別式・出棺'], ['kaishoku', '精進落とし'], ['hoyo', '法要']];
+const PATS = [
+  { cat: 'tsuya', t: '通夜・基本（父／入院のすえに）', w: '通夜の終わりに。病気で入院していた父を送るときの、いちばん基本の形です。', p: [
+    '喪主の{me}でございます。本日はお忙しいなか、父 {name}の通夜にお集まりいただき、まことにありがとうございました。',
+    '父は昨年の春に病気が見つかり、入院して治療にはげんでまいりましたが、去る○日の朝、家族に見守られながら、静かに息を引き取りました。{age}歳でした。',
+    '入院中は、たくさんの方にお見舞いをいただき、父もたいへん喜んでおりました。生前、みなさまからいただいたご厚情に、父にかわりまして心よりお礼申し上げます。',
+    '明日の葬儀・告別式は、午前○時より、この会場でとり行います。ご都合がよろしければ、お見送りいただければ幸いです。',
+    'ささやかではございますが、別室にお食事を用意しております。父の思い出話などお聞かせいただければ、父も喜ぶと存じます。本日は、まことにありがとうございました。'],
+    tip: '<b>案内をわすれずに</b>：通夜では「明日の時間」と「お食事の案内」を最後に入れます。' },
+  { cat: 'tsuya', t: '通夜・短め（母／長生きして）', w: '1分ほどで終わる短い形。長生きした母を送るときに。', p: [
+    '本日はお寒いなか、母 {name}のためにお集まりいただき、ありがとうございました。',
+    '母は{age}歳まで、大きな病気もなく元気に過ごし、最後は眠るように穏やかに旅立ちました。長いあいだ、本当によくがんばってくれたと思います。',
+    'みなさまに支えていただいたおかげでございます。生前のご厚情に、心よりお礼申し上げます。',
+    '別室にささやかなお食事を用意しております。お時間のゆるす方は、どうぞ母をしのんでいただければと存じます。本日は、ありがとうございました。'],
+    tip: '<b>季節のことば</b>：「お寒いなか」「お暑いなか」「お足元の悪いなか（雨の日）」と、その日に合わせて入れかえます。' },
+  { cat: 'tsuya', t: '通夜・会社や地域の方が多いとき（父）', w: '会社の方や町内会の方など、仕事や地域でお世話になった方が大勢来られたときに。', p: [
+    '故人の長男の{me}でございます。本日はご多用のところ、父 {name}の通夜にご弔問いただき、まことにありがとうございました。',
+    '父は○○会社に四十年近くつとめ、退職してからは町内会のお世話をさせていただくなど、多くの方にお世話になりながら日々を過ごしてまいりました。',
+    '今日こうして、会社の方々、町内のみなさま、たくさんの方々にお集まりいただき、父がどれほど人に恵まれていたかを、あらためて知る思いでございます。',
+    'まだ至らない私どもではございますが、残された家族にも、これまでと変わらぬおつきあいをいただければ幸いです。',
+    '明日の告別式は午前○時からでございます。本日は、まことにありがとうございました。'],
+    tip: '<b>仕事のこと</b>：会社名や役職は、本当のものに入れかえて。長くなりすぎないよう、ひとことで十分です。' },
+
+  { cat: 'soshiki', t: '告別式・基本（父／病気とたたかって）', w: '告別式の終わり、出棺の前に。いちばん基本の形です。', p: [
+    '遺族を代表いたしまして、ひとことごあいさつ申し上げます。故人の長男、{me}でございます。',
+    '本日はご多用のところ、父 {name}の葬儀・告別式にご会葬いただき、まことにありがとうございました。おかげさまで、とどこおりなく式をとり行うことができ、これより出棺の運びとなりました。',
+    '父は二年前に病気が見つかってから、つらい治療にも弱音をはかず、最後まで前を向いておりました。「みんなに心配をかけたくない」と、病室でも笑顔を見せてくれたのが思い出されます。',
+    '生前、父がみなさまからいただいたご厚情に、あらためて深くお礼申し上げます。',
+    '残された母と私ども家族に、これからも変わらぬご指導をたまわりますよう、お願い申し上げます。',
+    '本日は、まことにありがとうございました。'],
+    tip: '<b>名のり</b>：「故人の長男」「故人の妻」など、故人とのつながりを先に言うと、聞いている人にわかりやすくなります。' },
+  { cat: 'soshiki', t: '告別式（母／長生きして大往生）', w: '長生きして、穏やかに亡くなった母を送るときに。', p: [
+    '本日はお忙しいなか、母 {name}の葬儀に、このように大勢の方々にご会葬いただき、まことにありがとうございました。喪主の{me}でございます。',
+    '母は{age}歳で、家族に見守られて、穏やかに旅立ちました。若いころに父を亡くしてから、女手ひとつで私たち兄弟を育ててくれました。朝早くから夜おそくまで働きながら、つらい顔を見せたことは一度もありませんでした。',
+    '晩年は、ひ孫の顔を見るのを何よりの楽しみにしておりました。母の人生は、苦労も多かったと思いますが、最後は「しあわせだった」と言ってくれました。',
+    'これもひとえに、みなさまに支えていただいたおかげでございます。生前のご厚情に、心より感謝申し上げます。',
+    '今後とも、残された私どもに変わらぬおつきあいをいただきますよう、お願い申し上げまして、ごあいさつとさせていただきます。本日は、まことにありがとうございました。'],
+    tip: '<b>「大往生」</b>：家族が自分から「大往生」と言うのは、ひかえめにしたほうがよいとされます。「天寿をまっとうしました」も使えます。' },
+  { cat: 'soshiki', t: '告別式（夫を亡くした妻が喪主）', w: '妻が喪主になって、夫を送るときに。', p: [
+    '本日は、夫 {name}の葬儀・告別式にご参列いただき、まことにありがとうございました。妻の{me}でございます。',
+    '夫は○月に体調をくずし、入院しておりましたが、○日、{age}歳で永眠いたしました。',
+    '夫は口数の少ない人でしたが、休みの日には庭の手入れをし、季節の花を咲かせては、私に見せてくれるやさしい人でした。四十年あまり、いっしょに歩んでこられたことを、今は感謝の気持ちでいっぱいでございます。',
+    '生前、夫がみなさまからいただいたご厚情に、心よりお礼申し上げます。',
+    'これからは子どもたちと力を合わせて暮らしてまいります。どうか、これまでと変わらぬおつきあいをお願い申し上げます。本日は、まことにありがとうございました。'],
+    tip: '<b>つらいときは</b>：妻が話すのがむずかしいときは、喪主は妻のままで、あいさつだけ長男などが代わることもできます。' },
+  { cat: 'soshiki', t: '告別式（妻を亡くした夫が喪主）', w: '夫が喪主になって、妻を送るときに。', p: [
+    '本日はお忙しいなか、妻 {name}のためにお集まりいただき、まことにありがとうございました。夫の{me}でございます。',
+    '妻は、病気がわかってから一年あまり、治療にはげんでまいりましたが、○日、{age}歳で旅立ちました。',
+    '家のことはすべて妻にまかせきりで、私はずいぶん甘えてまいりました。ひとりになって、妻がどれだけ家族のために心をくだいていたかを、今になって思い知っております。',
+    '妻と親しくしてくださったみなさまには、生前、本当にお世話になりました。妻にかわりまして、深くお礼申し上げます。',
+    '至らない私ではございますが、これからも子どもたちとともに、ご指導をいただければ幸いです。本日は、まことにありがとうございました。'],
+    tip: '<b>気持ちを入れる</b>：「ありがとう」と言えなかったこと、感謝していることを、ひとこと自分の言葉で入れると心が伝わります。' },
+  { cat: 'soshiki', t: '告別式（突然のことで）', w: '事故や急な病気で、思いがけず亡くなったときに。', p: [
+    '本日は、突然のことにもかかわらず、兄 {name}の葬儀にご会葬いただき、まことにありがとうございました。喪主の{me}でございます。',
+    '兄は○日、仕事の帰りに倒れ、病院に運ばれましたが、そのまま帰らぬ人となりました。{age}歳でした。前の日まで元気に話をしていただけに、家族一同、いまも信じられない思いでおります。',
+    'そのような中、みなさまから温かいお言葉や、たくさんのお力ぞえをいただきました。おかげさまで、本日こうして兄を送り出すことができます。心よりお礼申し上げます。',
+    '兄がやり残したことを思うと、胸がつまりますが、家族みんなで力を合わせて、前を向いて歩んでまいります。',
+    '生前のご厚情に感謝申し上げるとともに、残された家族にも、どうか変わらぬお力ぞえをお願い申し上げます。本日は、まことにありがとうございました。'],
+    tip: '<b>くわしく言わなくてよい</b>：亡くなったわけをくわしく話す必要はありません。「突然のことで」だけでも大丈夫です。' },
+  { cat: 'soshiki', t: '告別式（長い介護のあとで／母）', w: '家で長く介護したり、施設でお世話になったりしたあとに。', p: [
+    '本日は、母 {name}の葬儀・告別式にご参列いただき、まことにありがとうございました。長男の{me}でございます。',
+    '母は七年前に倒れてから、家と施設でお世話になりながら過ごしてまいりましたが、○日、{age}歳で静かに息を引き取りました。',
+    '思うように話せなくなってからも、私たちが顔を見せると、目をほそめて笑ってくれました。その笑顔に、私たちのほうが力をもらっていたように思います。',
+    '長いあいだ、母を支えてくださった施設のみなさま、お医者さま、看護師さま、そして見守ってくださったご近所のみなさまに、この場をお借りして心よりお礼申し上げます。',
+    'これからも変わらぬおつきあいをお願い申し上げまして、ごあいさつとさせていただきます。本日は、まことにありがとうございました。'],
+    tip: '<b>お世話になった人へ</b>：施設や病院の方が来ておられたら、ここでお礼を言えるとよいです。' },
+  { cat: 'soshiki', t: '告別式（信仰を大切にしていた故人）', w: '信仰をもち、祈りを大切にしていた人を送るときに。', p: [
+    '本日はご多用のところ、母 {name}のためにお集まりいただき、まことにありがとうございました。喪主の{me}でございます。',
+    '母は○日、{age}歳で、安らかに旅立ちました。',
+    '母は若いころから信仰を心のよりどころにし、毎朝かかさず手を合わせておりました。自分のことよりも、まわりの人の幸せを祈り、家にはいつも季節の花を美しく生けておりました。「感謝の心で生きれば、どんなことも喜びに変わる」というのが、母の口ぐせでございました。',
+    '信仰のお仲間をはじめ、母を温かく見守ってくださったみなさまに、心より感謝申し上げます。',
+    '母が大切にしてきた感謝の心を、私どもも受けついでまいりたいと思います。これからも、どうぞよろしくお願い申し上げます。本日は、まことにありがとうございました。'],
+    tip: '<b>言葉えらび</b>：信仰によってふさわしい言葉がちがいます（下の「つかわないほうがよい言葉」も見てください）。故人の口ぐせや教えを入れると、その人らしいあいさつになります。' },
+  { cat: 'soshiki', t: '告別式（孫が喪主になって／祖母）', w: '子どもがいない・高齢などで、孫が喪主をつとめるときに。', p: [
+    '本日は、祖母 {name}の葬儀にご会葬いただき、まことにありがとうございました。孫の{me}でございます。若輩ではございますが、遺族を代表してごあいさつ申し上げます。',
+    '祖母は○日、{age}歳で、穏やかに永眠いたしました。',
+    '両親が仕事でいそがしかったため、私は小さいころ、ほとんど祖母に育てられました。学校から帰ると、いつも温かいおやつを用意して待っていてくれたことを、きのうのことのように思い出します。',
+    '祖母が長いあいだ、元気に、楽しく暮らせたのは、ここにお集まりのみなさまのおかげでございます。生前のご厚情に、心よりお礼申し上げます。',
+    '至らないところばかりでございますが、これからもご指導いただけますよう、お願い申し上げます。本日は、まことにありがとうございました。'],
+    tip: '<b>「若輩ではございますが」</b>：若い人が代表で話すときの、ひかえめな言い方です。' },
+  { cat: 'soshiki', t: '家族葬（身内だけで）', w: '家族や親せきだけの小さなお葬式で。少しやわらかい言い方です。', p: [
+    'みなさん、今日は父 {name}のために集まってくれて、本当にありがとうございました。',
+    '父の希望で、家族と親しい親せきだけで、ゆっくりお別れをすることにしました。みなさんに見送ってもらえて、父もきっと喜んでいると思います。',
+    '父はにぎやかなことが好きで、お正月にみんなが集まるのを、何よりの楽しみにしていました。今日もこうしてそろった顔を見て、そのころのことを思い出しています。',
+    'これからも母のことを気にかけてもらえると、ありがたいです。どうぞよろしくお願いします。今日は、本当にありがとうございました。'],
+    tip: '<b>やわらかい言い方でよい</b>：身内だけのときは、かたい言葉よりも、ふだんの言葉のほうが気持ちが伝わります。' },
+  { cat: 'soshiki', t: '出棺のあいさつ・とても短く（1分）', w: '時間がないとき、外で出棺を待っていただいているときに。', p: [
+    '遺族を代表いたしまして、ひとことごあいさつ申し上げます。',
+    '本日は、父 {name}のために最後までお見送りいただき、まことにありがとうございました。',
+    '生前、みなさまからいただいたご厚情に、心より感謝申し上げます。今後とも、残された家族に変わらぬおつきあいをお願い申し上げます。',
+    '本日は、まことにありがとうございました。'],
+    tip: '<b>これだけで十分</b>：外は寒い・暑いことも多いので、出棺のときは短いほうがよろこばれます。' },
+
+  { cat: 'kaishoku', t: '精進落とし・はじめ（食事の前に）', w: '火葬や葬儀のあと、お世話になった方と食事をするときのはじめに。', p: [
+    '本日は、最後までお見送りいただき、まことにありがとうございました。おかげさまで、葬儀をとどこおりなく終えることができました。',
+    'ささやかではございますが、お礼のしるしに、お食事を用意いたしました。お時間のゆるすかぎり、ごゆっくりお召しあがりください。そして、父の思い出話などお聞かせいただければ幸いです。',
+    'それでは、献杯のごあいさつを、父の古くからの友人の○○さまにお願いしたいと存じます。'],
+    tip: '<b>献杯</b>：乾杯ではなく「献杯（けんぱい）」です。グラスは打ちあわせず、静かに持ち上げます。' },
+  { cat: 'kaishoku', t: '精進落とし・おわり（お開きに）', w: '食事の終わりに、お開きにするときに。', p: [
+    'みなさま、本日はお忙しいなか、長い時間おつきあいいただき、まことにありがとうございました。',
+    'みなさまから父の思い出をたくさんうかがうことができ、家族の知らなかった父の姿にふれることができました。',
+    'まだごゆっくりしていただきたいところではございますが、お疲れのことと存じますので、このあたりでお開きにさせていただきます。',
+    'これからも、どうぞよろしくお願い申し上げます。本日は、まことにありがとうございました。お気をつけてお帰りください。'],
+    tip: '<b>引き物の案内</b>：おみやげ（引き物）があるときは、「お帰りの際にお持ちください」と入れます。' },
+
+  { cat: 'hoyo', t: '四十九日の法要', w: '四十九日（満中陰）の法要・納骨のときに。', p: [
+    '本日はお忙しいなか、亡き父 {name}の四十九日の法要にお集まりいただき、まことにありがとうございました。',
+    'おかげさまで、無事に法要と納骨をすませることができました。葬儀の折には、みなさまにたいへんお世話になり、あらためてお礼申し上げます。',
+    '父が亡くなってから、家の中がずいぶん静かになりましたが、家族みんなで支えあい、ようやく少しずつ落ち着いてまいりました。',
+    'ささやかではございますが、お食事を用意いたしました。父をしのびながら、ごゆっくりお過ごしください。本日は、まことにありがとうございました。'],
+    tip: '<b>宗派によって</b>：神式では「五十日祭」、キリスト教では「追悼ミサ」「記念式」など、呼び方がちがいます。' },
+  { cat: 'hoyo', t: '一周忌の法要', w: '亡くなって一年の法要のときに。', p: [
+    '本日はご多用のところ、母 {name}の一周忌の法要にお集まりいただき、まことにありがとうございました。',
+    '母が亡くなって、早いもので一年がたちました。季節がめぐるたびに、母と過ごした日々を思い出しております。',
+    'この一年、私ども家族を何かと気にかけていただき、心より感謝申し上げます。おかげさまで、みな元気に暮らしております。',
+    'これからも、母がつないでくれたご縁を大切にしてまいりたいと思います。今後とも、どうぞよろしくお願い申し上げます。',
+    '心ばかりの席を用意いたしました。どうぞ、ごゆっくりお過ごしください。本日は、まことにありがとうございました。'],
+    tip: '<b>法要のあいさつ</b>：はじめ（お坊さんの読経の前）と、終わり（食事の前）の2回話すこともあります。' },
+];
+
+// ---------- 名前・設定をしまう ----------
+const KEY = 'moshuRenshu';
+let st = { me: '', name: '', age: '', cat: 'all', hide: 0, fs: 17 };
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const val = k => st[k].trim() || '○○';
+// 画面用（入れた名前は色をつける）と、読み上げ用
+const fillHtml = s => esc(s).replace(/\{(me|name|age)\}/g, (m, k) => `<span class="ph">${esc(val(k))}</span>`);
+const fillText = s => s.replace(/\{(me|name|age)\}/g, (m, k) => st[k].trim() || 'まるまる').replace(/○/g, 'まる');
+
+// 文を「。」で分けて、ひとつずつかくせるようにする
+function sentHtml(par) {
+  const parts = par.match(/[^。]+。?/g) || [par];
+  return parts.map(s => {
+    // 頭だけ：最初の5文字ほど（{…} は1文字とみなす）
+    const tokens = s.match(/\{[a-z]+\}|./g);
+    const head = tokens.slice(0, 5).join(''), rest = tokens.slice(5).join('');
+    return `<span class="s"><span class="head">${fillHtml(head)}</span>${fillHtml(rest)}</span>`;
+  }).join('');
+}
+const charCount = p => p.p.map(fillText).join('').length;
+const mmss = s => `${Math.floor(s / 60)}分${String(Math.round(s % 60)).padStart(2, '0')}秒`;
+
+function renderList() {
+  const list = document.getElementById('list');
+  const shown = PATS.map((p, i) => [p, i]).filter(([p]) => st.cat === 'all' || p.cat === st.cat);
+  const open = new Set([...list.querySelectorAll('details[open]')].map(d => d.dataset.i));
+  list.innerHTML = shown.map(([p, i]) => {
+    const sec = charCount(p) / 300 * 60;
+    return `<details class="card pat" data-i="${i}"${open.has(String(i)) ? ' open' : ''}>
+      <summary><span class="no">${i + 1}</span><span class="tt"><b>${esc(p.t)}</b><span>${CATS.find(c => c[0] === p.cat)[1]}・目安 約${mmss(Math.max(30, Math.round(sec / 10) * 10))}</span></span><span class="arw">▶</span></summary>
+      <div class="body">
+        <p class="when">${esc(p.w)}</p>
+        <div class="txt">${p.p.map(x => `<p>${sentHtml(x)}</p>`).join('')}</div>
+        <div class="acts"><button class="bSay">🔊 お手本を聞く</button><button class="bTime">⏱ 時間をはかる</button><span class="tm"></span></div>
+        <div class="tip">${p.tip}</div>
+      </div></details>`;
+  }).join('') || '<p class="empty">この場面の例文はありません</p>';
+  applyHide();
+}
+
+function applyHide() {
+  document.querySelectorAll('.txt .s').forEach(s => { s.classList.toggle('hide', st.hide > 0); s.classList.toggle('all', st.hide === 2); });
+}
+
+function renderChips() {
+  document.getElementById('chips').innerHTML = CATS.map(([k, n]) => {
+    const c = k === 'all' ? PATS.length : PATS.filter(p => p.cat === k).length;
+    return `<button class="chip${st.cat === k ? ' on' : ''}" data-c="${k}">${n}（${c}）</button>`;
+  }).join('');
+}
+function setSeg(id, attr, v) { document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('on', +b.dataset[attr] === v)); }
+function applyFs() { document.documentElement.style.setProperty('--fs', st.fs + 'px'); setSeg('segFs', 'f', st.fs); }
+
+// ---------- 名前の欄 ----------
+[['inMe', 'me'], ['inName', 'name'], ['inAge', 'age']].forEach(([id, k]) => {
+  const el = document.getElementById(id);
+  el.value = st[k];
+  el.addEventListener('input', () => { st[k] = el.value; save(); renderList(); });
+});
+
+// ---------- お手本の読み上げ（ブラウザの声） ----------
+let speaking = null;
+function stopSay() {
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  document.querySelectorAll('.s.reading').forEach(s => s.classList.remove('reading'));
+  if (speaking) { speaking.textContent = '🔊 お手本を聞く'; speaking = null; }
+}
+function say(btn) {
+  if (!window.speechSynthesis) { alert('この機械では読み上げが使えません'); return; }
+  const was = speaking === btn; stopSay(); if (was) return;
+  speaking = btn; btn.textContent = '■ とめる';
+  const box = btn.closest('.pat'), spans = [...box.querySelectorAll('.txt .s')];
+  const voices = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
+  let k = 0;
+  const next = () => {
+    if (speaking !== btn) return;
+    spans.forEach(s => s.classList.remove('reading'));
+    if (k >= spans.length) { stopSay(); return; }
+    const sp = spans[k]; sp.classList.add('reading');
+    const raw = sp.textContent;
+    const u = new SpeechSynthesisUtterance(raw.replace(/○/g, 'まる'));
+    u.lang = 'ja-JP'; u.rate = 0.85; if (voices[0]) u.voice = voices[0];
+    u.onend = () => { k++; setTimeout(next, 250); };
+    u.onerror = () => stopSay();
+    speechSynthesis.speak(u);
+  };
+  next();
+}
+
+// ---------- 時間をはかる ----------
+let timer = null;
+function toggleTime(btn) {
+  const tm = btn.parentNode.querySelector('.tm');
+  if (timer && timer.btn === btn) {
+    clearInterval(timer.id); const s = (Date.now() - timer.t0) / 1000; timer = null;
+    btn.textContent = '⏱ 時間をはかる';
+    const i = +btn.closest('.pat').dataset.i, aim = charCount(PATS[i]) / 300 * 60;
+    const msg = s < aim * 0.75 ? '少し速いかも。ゆっくりで大丈夫' : s > aim * 1.4 ? 'ていねいです。長すぎなければ大丈夫' : 'ちょうどよい速さです';
+    tm.innerHTML = `${mmss(s)} <small>${msg}</small>`;
+    return;
+  }
+  if (timer) { clearInterval(timer.id); timer.btn.textContent = '⏱ 時間をはかる'; }
+  const t0 = Date.now();
+  btn.textContent = '■ おわり';
+  tm.textContent = '0分00秒';
+  timer = { btn, t0, id: setInterval(() => { tm.textContent = mmss((Date.now() - t0) / 1000); }, 200) };
+}
+
+document.addEventListener('click', e => {
+  const c = e.target.closest('.chip');
+  if (c) { st.cat = c.dataset.c; save(); renderChips(); stopSay(); renderList(); return; }
+  const h = e.target.closest('#segHide button');
+  if (h) { st.hide = +h.dataset.h; save(); setSeg('segHide', 'h', st.hide); applyHide(); return; }
+  const f = e.target.closest('#segFs button');
+  if (f) { st.fs = +f.dataset.f; save(); applyFs(); return; }
+  const b1 = e.target.closest('.bSay');
+  if (b1) { say(b1); return; }
+  const b2 = e.target.closest('.bTime');
+  if (b2) { toggleTime(b2); return; }
+  const s = e.target.closest('.s.hide');
+  if (s) s.classList.remove('hide', 'all');
+});
+if (window.speechSynthesis) speechSynthesis.getVoices();
+
+renderChips(); setSeg('segHide', 'h', st.hide); applyFs(); renderList();
+</script>
+
+<!-- 更新した日時（GitHub に反映した日時が自動で出る）。画面のいちばん下に小さく出す -->
+<script>(function(){var d=new Date(document.lastModified);if(isNaN(d)||Math.abs(Date.now()-d)<5000)return;function p(n){return('0'+n).slice(-2);}
+var e=document.createElement('div');e.id='appVer';e.textContent='更新 '+d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+e.style.cssText='display:block;width:100%;text-align:center;font:11px/1.4 sans-serif;color:#7a7068;margin-top:10px;pointer-events:none;';
+document.body.appendChild(e);})();</script>
+</body>
+</html>
