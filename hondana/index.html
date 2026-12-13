@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-title" content="講話の本棚">
 <title>講話の本棚</title>
 <meta name="description" content="講話や録音の要点を、アイコンを押してすぐ読める本棚">
-<link rel="apple-touch-icon" href="icon-180.png?v=1">
-<link rel="manifest" href="hondana.webmanifest?v=1">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="manifest" href="hondana.webmanifest?v=2">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f8f4ee">
-<link rel="icon" href="icon-180.png?v=1">
+<link rel="icon" href="icon-180.png?v=2">
 <style>
   :root { --bg:#f8f4ee; --card:#ffffff; --line:#eadfce; --fg:#2b2622; --sub:#7a7068; --accent:#b8682a; --soft:#f2e4d6; --wood:#8a5a32; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -38,6 +38,7 @@
   .book img { width: 100%; max-width: 68px; aspect-ratio: 1; border-radius: 16px; box-shadow: 0 2px 4px rgba(90, 60, 30, .3); }
   .book:active img { transform: scale(.94); }
   .book .n { font-size: 11px; line-height: 1.25; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .book .d { font-size: 10px; line-height: 1.2; color: var(--sub); font-variant-numeric: tabular-nums; min-height: 1.2em; margin-top: -3px; }
   .book .dot { position: absolute; top: -3px; right: calc(50% - 38px); width: 12px; height: 12px; border-radius: 50%; background: #e0523f; border: 2px solid var(--card); }
   .note { font-size: 11px; color: var(--sub); text-align: center; margin: 8px 0 0; }
   .reader { position: fixed; inset: 0; background: var(--bg); z-index: 20; display: none; flex-direction: column; }
@@ -89,11 +90,14 @@ let read = [];
 try { read = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// 名前に「2026年12月4日」のような録音の日付があれば、アイコンの下に「2026/12/4」と出す
+function recDate(t) { const m = t.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/); return m ? `${m[1]}/${m[2]}/${m[3]}` : ''; }
+
 function render() {
   const n = BOOKS[BOOKS.length - 1];
   document.getElementById('hero').innerHTML = `<button class="hero" data-i="${BOOKS.length - 1}"><img src="${n[4]}" alt=""><div><b>${esc(n[1])}</b><span>${esc(n[3])}</span><em>読む</em></div></button>`;
   document.getElementById('shelf').innerHTML = BOOKS.map((b, i) =>
-    `<button class="book" data-i="${i}" aria-label="${esc(b[1])}"><img src="${b[4]}" alt=""><span class="n">${esc(b[2])}</span>${read.includes(b[0]) ? '' : '<i class="dot"></i>'}</button>`).join('');
+    `<button class="book" data-i="${i}" aria-label="${esc(b[1])}"><img src="${b[4]}" alt=""><span class="n">${esc(b[2])}</span><span class="d">${recDate(b[1])}</span>${read.includes(b[0]) ? '' : '<i class="dot"></i>'}</button>`).join('');
 }
 
 const reader = document.getElementById('reader');
