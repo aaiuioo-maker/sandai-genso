@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="5つの言葉">
+<title>人はパンのみにて生くるにあらず ― 会議室の5つの言葉（2024年7月5日の講話）</title>
+<meta name="description" content="講義のあとの質問の時間。広島平和美術館のいまとピースタワーの許可、本当のことの見分け方、国税の半年、山の上の箱舟、信者さんに何を渡せるのか、会議室にかかげた5つの言葉">
+<link rel="apple-touch-icon" href="icon-180.png?v=1">
+<link rel="manifest" href="itsutsu.webmanifest?v=1">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f8f4ee">
+<link rel="icon" href="icon-180.png?v=1">
+<style>
+  :root { --bg:#f8f4ee; --card:#ffffff; --line:#eadfce; --fg:#2b2622; --sub:#7a7068; --accent:#b8682a; --soft:#f2e4d6; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  /* iPhone で ほかの画面から戻ったときなどに、文字が勝手に大きくならないようにする */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+         padding: calc(28px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 22px; }
+  .pill { display: inline-block; font-size: 12px; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 99px; padding: 4px 14px; }
+  h1 { font-size: 22px; font-weight: 700; margin: 16px 0 12px; line-height: 1.6; letter-spacing: .02em; }
+  .date { font-size: 13px; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+  .lead { font-size: 13.5px; color: var(--sub); margin: 0; line-height: 1.9; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-top: 16px; }
+  .toc-t { font-size: 12.5px; color: var(--sub); margin: 0 0 8px; }
+  .toc ol { margin: 0; padding-left: 22px; }
+  .toc li { font-size: 15px; line-height: 2; }
+  .toc a { color: inherit; text-decoration: none; }
+  h2 { font-size: 17px; font-weight: 700; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; line-height: 1.5; }
+  h2 .n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px;
+          display: inline-flex; align-items: center; justify-content: center; }
+  p { font-size: 15px; line-height: 1.95; margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+  .point { background: var(--soft); border-radius: 10px; padding: 14px 16px; font-weight: 700; font-size: 15px; line-height: 1.9; margin: 12px 0; }
+  .point:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  ul:last-child { margin-bottom: 0; }
+  li { font-size: 15px; line-height: 1.9; margin: 2px 0; }
+  li::marker { color: var(--accent); }
+  .note { font-size: 12.5px; color: var(--sub); }
+  footer { margin-top: 22px; font-size: 12px; color: var(--sub); text-align: center; line-height: 1.8; }
+  /* 番号つきの箱 */
+  .steps { list-style: none; padding: 0; margin: 12px 0; counter-reset: s; }
+  .steps li { position: relative; background: var(--soft); border-radius: 10px; padding: 12px 14px 12px 46px; margin: 8px 0; line-height: 1.8; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; border-radius: 50%;
+                      border: 2px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  .steps b { color: var(--accent); }
+  /* 額の言葉 */
+  .gaku { border: 3px double var(--accent); border-radius: 6px; padding: 14px 16px; margin: 12px 0; font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+          font-size: 16px; line-height: 2; font-weight: 700; text-align: center; background: #fffaf0; }
+  .gaku small { display: block; font-size: 12px; color: var(--sub); font-weight: 400; font-family: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="pill">講話の要点</span>
+  <h1>人はパンのみにて生くるにあらず<br><small style="font-size:15px">会議室にかかげた5つの言葉（2024年7月5日）</small></h1>
+  <p class="date">2024年7月5日 録音</p>
+  <p class="lead">講義のあとの質問の時間。「広島平和美術館はいまどうなっていますか」から始まり、本当のことの見分け方、半年いた国税の話、山の上で箱舟を作る話へ。最後は「信者さんに何を渡せるのか」の答えとして、会長先生の会議室にかかっている5つの言葉が読まれました。</p>
+</header>
+
+<nav class="card toc">
+  <p class="toc-t">目次</p>
+  <ol>
+    <li><a href="#s0">質問の時間</a></li>
+    <li><a href="#s1">美術館は「何も変わっていない」</a></li>
+    <li><a href="#s2">本当のことは「ふつうに見て、ふつうに感じる」</a></li>
+    <li><a href="#s3">半年いた国税と、きれいな庭</a></li>
+    <li><a href="#s4">晴れた日に、山の上で箱舟を作る</a></li>
+    <li><a href="#s5">ピースタワーに許可が出た</a></li>
+    <li><a href="#s6">点が線になる ― 5つのモニュメント</a></li>
+    <li><a href="#s7">信者さんは、何を受け取ったのか</a></li>
+    <li><a href="#s8">1つ目 幸福とは、美しく生きる魂の喜び</a></li>
+    <li><a href="#s9">2つ目 人のために生きると決めたとき</a></li>
+    <li><a href="#s10">3つ目 人を生かし、喜びと勇気と希望を</a></li>
+    <li><a href="#s11">4つ目 万人に頭を下げうる人</a></li>
+    <li><a href="#s12">5つ目 共に歩む人を心から愛する</a></li>
+    <li><a href="#s13">ピースタワーを見上げるとき</a></li>
+  </ol>
+</nav>
+
+<section class="card" id="s0">
+  <h2><span class="n">1</span>質問の時間</h2>
+  <p>「何でもお答えします、どうぞ」。この日に出た質問はこんなものでした。</p>
+  <ul>
+    <li>広島平和美術館は、いまどうなっていますか。外国の人むけの案内などはありますか</li>
+    <li>自分に負けそうになったとき、打ち勝つコツはありますか</li>
+    <li>歌で、みんなの気持ちが変わる時代は来るのでしょうか</li>
+    <li>謙虚で素直な気持ちを持ち続けるには、どうしたらいいですか</li>
+    <li>ほかの団体と、いっしょに何かをすることはありますか</li>
+    <li>情報があふれる中で、本当のことを拾うコツは何ですか</li>
+  </ul>
+  <p>「このあと恵比寿組の練習があるから長くはできない、といつも言いながら長くやっています」と笑いながら、順番に答えていかれました。</p>
+</section>
+
+<section class="card" id="s1">
+  <h2><span class="n">2</span>美術館は「何も変わっていない」</h2>
+  <p>大林組さんとも連絡を取っていますが、事情は変わっていません。<b>2025年が終わるまでは、建設を始めるどころか、その話の会議に入ることもできない</b>、というのが結論です。</p>
+  <ul>
+    <li>近畿の建設会社は、みな万博に手を取られている。海外のパビリオンは、まだほとんど着工していない</li>
+    <li>万博のあとには、IR（カジノ）が待っている</li>
+    <li>一方で、能登半島の地震からの復興は進まず、お風呂にも入れない、水もない人たちがいる</li>
+  </ul>
+  <p>万博が開いて、終わって、そろそろこわそうかというころになって、やっとうちの番が回ってくる。2026年の春からやっと会議が始まる、という見通しです。</p>
+</section>
+
+<section class="card" id="s2">
+  <h2><span class="n">3</span>本当のことは「ふつうに見て、ふつうに感じる」</h2>
+  <p>本当の情報をどう見分けるか。答えは単純で、<b>ふつうに見て、ふつうに感じて、それを信じればいい</b>、ということです。</p>
+  <ul>
+    <li><b>オリンピック</b>：お客さんが来られないコロナのさなかに、どうしても開いた。ふつうのそば屋なら「人が出始めるまで開店を待とう」と言うはず。言わないのは、失敗を認めない面子のため</li>
+    <li><b>万博</b>：ごみの島の上で、ガスが出るのを気にしながら建てて、半年でこわす。そのそばで、能登の人たちは水もない。それはおかしい、と言ってほしい</li>
+    <li><b>選挙</b>：投票率は50％を切る。投票に行かないと2000円の罰金がある国では、投票率が98％。国民が政治に関心を持つのを、いちばんこわがっているのは政治家</li>
+    <li><b>戦争</b>：広島で7万人、長崎で5万人。東京大空襲では10万人が亡くなった。それでも80年たつと「核を持ったほうが」と言う人が出てくる</li>
+    <li><b>税金</b>：払った税金の多くは、病院と薬、そして「戦争が起きたら」というおどしで買う武器に使われている</li>
+  </ul>
+  <div class="point">おかしいと思ったことを、すなおにおかしいと思えるかどうか。思ったことを、思ったとおりに感じることが大切。</div>
+</section>
+
+<section class="card" id="s3">
+  <h2><span class="n">4</span>半年いた国税と、きれいな庭</h2>
+  <p>今年は国税の調査が半年いました。7年で時効になるので、7年ごとに必ず来ます。ここに来て20年で3回目です。</p>
+  <ul>
+    <li>祭典にも信者さんにまぎれて入り、売店が本当に100円で売っているのかまで見ていった</li>
+    <li>本部だけでなく、広島・山陰のセンター、東北の支部、横浜の出張所まで回った</li>
+    <li>結果は、ちがう法律違反や脱税は一切なし。解釈のちがいを集めて、<b>罰金は全部で8万円</b>。「これでは来た人たちのパン代にもならない」と、かえって気の毒になった</li>
+  </ul>
+  <p>調べに来た人は、まず「ここは庭がきれいですね」と言いました。帳簿は前の日にごまかせても、庭はごまかせない。枯れた木は一晩では直らない。「庭を見れば、あやしいかどうかがわかる。こんなきれいな庭は見たことがありません」。</p>
+  <p>いま宗教はたたかれていて、たたいてもだれも文句を言わない。だから宗教からも1円でも取ってこい、という空気になっている。でも、集めるときは重箱のすみをつつくのに、何に使ったかはだれも教えてくれない。それをおかしいと思うかどうかです。</p>
+</section>
+
+<section class="card" id="s4">
+  <h2><span class="n">5</span>晴れた日に、山の上で箱舟を作る</h2>
+  <p>「人は本然に立ちかえり、真理は行われ、善は栄え悪は滅びる」と書いてあるのに、そんな気配はどこにもない。わたしたちの活動は、ちょうど<b>雲ひとつない晴れた日に、山のてっぺんで箱舟を作っている</b>ように見えるでしょう。</p>
+  <ul>
+    <li>通りがかりの人は笑う。奥さんまで「船より、うちの雨もりを直して」と言う</li>
+    <li>でも雨が降り、地上がみな水にしずんだとき、山の上の船が浮いた</li>
+    <li>一人で世の中を救おうと旅に出たドン・キホーテにも似ている。ドン・キホーテになりたいかどうかは、自分で決めること</li>
+  </ul>
+  <div class="point">行きづまりに見えても、それは神様が「時」を調節されている。努力しても変えられないときは、こちらが変わればいい。</div>
+  <p>何が何でも約束の年に開くというやり方は、必ず失敗する。待たされるのは、教団がそれにふさわしくなるための時間をもらったということ。本当に平和のリーダーになる覚悟はあるのか、看板をあげたあとで教団がつぶれました、では済まないぞ、と考える時間です。「だからそれで良かったと思っています」。</p>
+</section>
+
+<section class="card" id="s5">
+  <h2><span class="n">6</span>ピースタワーに許可が出た</h2>
+  <p>建物と同じくらい大切なピースタワーに、広島市から待ったがかかっていました。平和公園から北へ、丹下健三さんの昔の計画どおりに平和の町を広げる大開発が始まり、それに合わせて新しい条例ができたのです。</p>
+  <ol class="steps">
+    <li><b>何が問題だったか</b><br>京都や倉敷のように、町なみを守るため広告を禁じる決まり。タワーが「企業の宣伝の看板」と見なされるかどうかが問題になった</li>
+    <li><b>半年で10回ほどのやりとり</b><br>「前に許可をもらっているのに、人が変わったからだめと言われても困る」と何度も話しあった</li>
+    <li><b>ゆずったこと</b><br>「広島ピースミュージアム」の文字はあきらめた。7体の天使は、きらきらの金からトーンを下げた金色に</li>
+    <li><b>ぎりぎりセーフ</b><br>高さは14mまで。うちは13mで「よかった」</li>
+    <li><b>許可が出た</b><br>地上天国祭の前に、広島市から「いまの案で許可が出ました」と返事が来た。だめだったときのデザインを、ないしょで始めていたほど</li>
+  </ol>
+  <div class="point">経済の首都は東京、芸術と歴史の首都は奈良・京都、平和の首都は広島。この「三都物語」が日本の本来の姿。それに一歩近づいた。</div>
+</section>
+
+<section class="card" id="s6">
+  <h2><span class="n">7</span>点が線になる ― 5つのモニュメント</h2>
+  <p>一つひとつを点で見ると、その時その時の気まぐれに見えるかもしれません。でも点を結ぶと線になります。</p>
+  <ol class="steps">
+    <li><b>メインホール</b><br>「パラダイス・オン・アース」</li>
+    <li><b>ワールドホール</b><br>「天国の門」</li>
+    <li><b>A（エー）ホール</b><br>「世界画の完成 アート・バイ・ゴッド」</li>
+    <li><b>美術館</b><br>「ボーン・オブ・メシア」（メシア降誕）</li>
+    <li><b>広島平和美術館</b><br>5つ目は、建物の外に立つピースタワー</li>
+  </ol>
+  <div class="point">どの建物にも魂がある。広島平和美術館の魂は、外に出るタワー。立教のときから、そこにモニュメントが立って完成だった、と線になったときにわかる。</div>
+</section>
+
+<section class="card" id="s7">
+  <h2><span class="n">8</span>信者さんは、何を受け取ったのか</h2>
+  <p>熱心に献金し、浄霊の実践をし、月並祭に来て、建設といえば何もかも置いて最優先してくれる。こうして教団はできてきました。</p>
+  <div class="point">では、そこまでして、あなたは教団から何を受け取ったのか。朝ごはん？ 湯葉？ お豆腐？ ちがうでしょう。</div>
+  <p>「人はパンのみにて生くるにあらず」。パンとは衣食住のこと。わたしはいつも、パンではない「それ」を探しています。</p>
+  <p>本は月に10冊、多いときは20冊読みます。50年で6000冊ほど。リーダーは、ついてくる人のだれよりも勉強しなければならないから。そして、わたしには上司がいないので、導いてくれる人＝<b>メンター</b>がほしいからです。神様の言葉はご神書にある。それとは別に、人の言葉で生き方を教えてくれるものを、何十年も探してきました。</p>
+  <ol class="steps">
+    <li><b>愛とは、捨てないこと</b><br>遠藤周作さんの本から</li>
+    <li><b>愛とは、その人を生かすこと</b><br>三浦綾子さんから。その人の値打ちは、その人に会った人がそのあとどういう人になったかで決まる</li>
+    <li><b>愛とは、居場所を作ること</b></li>
+    <li><b>愛とは、その人が幸せに生きる場を作ること</b><br>人の幸せは、だれかを幸せにしてあげられるところから生まれる。「わたしでも困っている人を救えるんだ」というチャンスをあげること</li>
+  </ol>
+  <p>「これだ」と思うたびに、わたしの会議室の壁の額の言葉を書きかえています。いまかかっている5つが、その最新版です。</p>
+</section>
+
+<section class="card" id="s8">
+  <h2><span class="n">9</span>1つ目 幸福とは、美しく生きる魂の喜び</h2>
+  <div class="gaku">幸福とは、美しく生きる魂の喜びから来る。<br>幸福とは、自分の魂を立派だと感じることである。</div>
+  <p>頭もよくない、学歴もない、器用でもない。それでも、汚いことをするな、美しい言葉を使え。<b>「正しいか」ではなく「美しいか」と自分に問え</b>。</p>
+  <ul>
+    <li>横綱なら、汚い手で勝つな。美しい勝ち方をせよ</li>
+    <li>大谷翔平がバントと盗塁ばかりで喜ぶか。野球ならホームランをねらって、みんなを大声で喜ばせてやれ</li>
+    <li>いろいろつまらないところもあるけど、「おまえ、もらっている魂が立派だよな」と、何かのきっかけで自分で感じること</li>
+  </ul>
+  <div class="point">「何の益もない」と言われたら、そうかもしれない。でも益はなくても、意味はある。良い人間であるための意味。それなら教団はあげられる。</div>
+</section>
+
+<section class="card" id="s9">
+  <h2><span class="n">10</span>2つ目 人のために生きると決めたとき</h2>
+  <div class="gaku">人は、人のために生きると決断したとき、<br>自分を超えるのです。</div>
+  <p>自分で書いておきながら、いちばん好きな言葉です。いまのわたしを支えています。</p>
+  <p>「もうめんどうなことはいい。日曜くらいほっといてくれ。もう精いっぱいやっている」。そこへ「あの人が困っている。いっしょに手伝って」「あの人を何とか幸せだと思わせてやりたい」と言われて、「わかった、手伝うわ」と決めたとき、人は自分を超えます。</p>
+  <ul>
+    <li>自分を超えるとは、成長すること。信仰的に言えば、<b>天使が羽化する</b>こと</li>
+    <li>いも虫からさなぎになり、「人のために生きよう」を合図に、さなぎが割れて羽が生える</li>
+    <li>人は向上すれば神となり、堕落すれば獣となる。その中間にいる</li>
+    <li>自分のためにどんなことをしても、天使にはなれない。美しくも立派でもない</li>
+  </ul>
+  <div class="point">知識で人を救うことはできない。頭ではなく、熱い思い、心。この経験を、入信した全員に差しあげたい。そのために本部へ来てもらいたい。</div>
+</section>
+
+<section class="card" id="s10">
+  <h2><span class="n">11</span>3つ目 人を生かし、喜びと勇気と希望を</h2>
+  <div class="gaku">何よりも大切なことは、人を生かすことである。<br>そして、その人に喜びと勇気と希望を与えることである。<small>平澤興さんの言葉</small></div>
+  <p>美術館を建てたとき、大林組の現場監督さんが、トラックの出入り口に<b>「来てくれてありがとう」</b>という看板を立てていました。毎日材料を運んでくる人への言葉。わたしも信者さんに、毎回そう思っています。では、来てくれた人に何を持たせて帰すのか。それがわたしの最大のテーマです。</p>
+  <ul>
+    <li>世間では大した人ではないかもしれない。でも、ここでは大した人に見える。あなたにしかできないことがある</li>
+    <li>わたしが直接みなさんに会えるのは月に1回。今年はあと6回。着工まで2年がんばったとしても、あと30回ほど</li>
+    <li>50年、正式な場で講義したのは1000回を超える。それでも残りの20回、30回で、何を残せるだろうと思いながら、1回1回話している</li>
+  </ul>
+</section>
+
+<section class="card" id="s11">
+  <h2><span class="n">12</span>4つ目 万人に頭を下げうる人</h2>
+  <div class="gaku">心の中で万人に頭を下げうる人でなければ、万人の長にはなれぬ。<br>人を拝む人は、人から拝まれる。<br>その人はおのずから人の長になれる。<small>平澤興さん（京都大学の元総長）の言葉</small></div>
+  <p>松下幸之助さんも同じことを言っています。「従業員を動かすにはどうしたら」と聞かれて、100人なら「やって見せるんですな」、500人でも「やって見せるんですな」、1万人になったら<b>「拝むんですな」</b>。</p>
+  <p>政治家は国民のしもべ、公僕。いまでは死語です。でも本当は、「みんなあなたがたのおかげ。主人公はあなたがた、本当のヒーローはあなたがたです」と、心の底から下の人を拝んでいるかどうかです。</p>
+  <div class="point">自分で言うのもなんですが、わたしは心の中で、全身全霊、あなたがたに頭を下げています。教祖亡きあと、その一人息子についてきてくれた。これはわたしの教団ではなく、あなたがたの教団。登記はしていないけれど、あなたがたのもの。</div>
+</section>
+
+<section class="card" id="s12">
+  <h2><span class="n">13</span>5つ目 共に歩む人を心から愛する</h2>
+  <div class="gaku">何かを成し遂げるとき、自分一人ではできないことがあります。<br>多くの人と長い時間をかけて、ようやくできることもあるのです。<br>あなたと共に歩んでいる人は、その時間を、あなたとの夢に注いでいるのです。<br>共に歩み、共に暮らす人を、心から愛することです。<br>取り返すことが不可能な時間を、あなたに与えている人たちなのですから。<small>西郷隆盛の言葉として紹介されたもの</small></div>
+  <p>50年かけて作ってきた教団です。三大聖地の建設は、お芝居でいえば最後の幕間。それが終われば幕が開いて、出演者みんなが手をつないでごあいさつをする。その時期が近づいています。</p>
+  <p>「会長先生は、ふだんどんなことを思っておられるんですか」と聞かれたら、言いにくいけれど「この5つかな」と答えるでしょう。もっと感動する言葉に出会えば、また書きかえます。</p>
+</section>
+
+<section class="card" id="s13">
+  <h2><span class="n">14</span>ピースタワーを見上げるとき</h2>
+  <p>広島平和美術館ができてピースタワーが立ったら、広島の人は車で前を通りながら、光る塔をななめに見上げるでしょう。そのとき、思ってください。</p>
+  <div class="point">あなたが建てたのです。あくせく働くだけの一生だったけど、一つだけほこれることがある。めちゃくちゃな世の中を何とかしたい、一人では何もできなくても、3000人集まったら何かできるのではないか。それを信じてがんばったんだ、と。</div>
+  <p>生きるとは人に会うこと。人に会うとは、人を生かすこと。根拠がなくても、その人に喜びと勇気と希望を何とか与えようとがんばってきた。</p>
+  <p>わたしも、タワーが無事に立ったら引退して広島へもどるでしょう。その前を車で通ったら、見上げて「みなさん、ありがとうございます。美しく生きようと思ってがんばりました。わたしはあやしいが、みなさんはついにやりとげましたね」と思うだろうな、と。</p>
+  <div class="point">人はパンのみにて生くるにあらず。人は理想に向かって生きるものなり。</div>
+  <p class="note">このあと、1時まで合唱の練習がありました。</p>
+</section>
+
+<p class="note" style="margin-top:16px">※ 録音から聞き取ってまとめたものです。数字や名前、細かい言葉は、もとのお話とちがうことがあります。</p>
+
+<footer>2024年7月5日の録音「20240705」の内容をまとめたものです</footer>
+</div>
+<script>(function(){var d=new Date(document.lastModified);if(isNaN(d)||Math.abs(Date.now()-d)<5000)return;function p(n){return('0'+n).slice(-2);}
+var e=document.createElement('div');e.id='appVer';e.textContent='更新 '+d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+e.style.cssText='display:block;width:100%;text-align:center;font:11px/1.4 sans-serif;color:#7a7068;margin-top:10px;pointer-events:none;';
+document.body.appendChild(e);})();</script>
+</body>
+</html>
