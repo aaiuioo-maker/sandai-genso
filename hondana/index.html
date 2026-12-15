@@ -50,6 +50,8 @@
   .reader .bar { display: flex; align-items: center; gap: 8px; padding: calc(6px + env(safe-area-inset-top)) 10px 6px; border-bottom: 1px solid var(--line); background: var(--card); }
   .reader .bar button { background: var(--soft); border: 1.5px solid var(--accent); border-radius: 8px; padding: 6px 12px; font-size: 13px; flex-shrink: 0; }
   .reader .bar span { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .reader .bar .spk { background: var(--card); }
+  .reader .bar .spk.on { background: var(--accent); color: #fff; }
   .reader iframe { flex: 1; width: 100%; border: none; background: var(--bg); }
 </style>
 </head>
@@ -68,7 +70,7 @@
 </div>
 
 <div class="reader" id="reader">
-  <div class="bar"><button id="backBtn">◀ 本棚にもどる</button><span id="readTitle"></span></div>
+  <div class="bar"><button id="backBtn">◀ 本棚にもどる</button><span id="readTitle"></span><button id="spkBtn" class="spk" hidden>🔊 読み上げ</button></div>
 </div>
 
 <script>
@@ -122,6 +124,7 @@ function openBook(b) {
   if (!read.includes(b[0])) { read.push(b[0]); try { localStorage.setItem(KEY, JSON.stringify(read)); } catch (e) {} render(); }
   document.getElementById('readTitle').textContent = b[1];
   // 本を開くたびに iframe を作り直す（使い回すと、戻る操作が iframe の中だけで動いて白い画面になる）
+  stopSpeak();
   if (frame) frame.remove();
   frame = document.createElement('iframe');
   frame.title = b[1]; frame.src = b[0];
@@ -129,12 +132,111 @@ function openBook(b) {
   reader.classList.add('on'); document.body.style.overflow = 'hidden';
   try { history.pushState({ read: 1 }, ''); } catch (e) {}
 }
-function closeBook() { reader.classList.remove('on'); document.body.style.overflow = ''; if (frame) { frame.remove(); frame = null; } }
+function closeBook() { stopSpeak(); reader.classList.remove('on'); document.body.style.overflow = ''; if (frame) { frame.remove(); frame = null; } }
 document.addEventListener('click', e => { const t = e.target.closest('[data-i]'); if (t) openBook(BOOKS[+t.dataset.i]); });
 // 目次を押すと iframe の中に履歴が増えるので、ボタンは履歴にたよらず、そのまま閉じる
 document.getElementById('backBtn').onclick = closeBook;
 window.addEventListener('popstate', () => { if (reader.classList.contains('on')) closeBook(); });
 render();
+
+// ---------- 読み上げ（開いた本の文を、上から順に男の人の声で読む） ----------
+// 端末にある日本語の男の人の声を使う（Edge の Keita・iPhone の Otoya / Hattori・Android の男声など）。
+// 読んでいる所に色をつけて、画面をそこへ動かす。もう一度押すと止まる
+const spkBtn = document.getElementById('spkBtn');
+const ttsOK = 'speechSynthesis' in window;
+if (ttsOK) { spkBtn.hidden = false; try { speechSynthesis.getVoices(); } catch (e) {} }
+const MALE = ['keita', 'otoya', 'hattori', 'ichiro', 'naoki', 'daichi', 'ja-jp-x-jac', 'ja-jp-x-jad', '男性'];
+const vName = v => ((v.voiceURI || '') + ' ' + (v.name || '')).toLowerCase();
+function vQuality(v) {
+  const s = vName(v);
+  if (s.includes('eloquence')) return -1;
+  if (s.includes('premium')) return 4;
+  if (s.includes('natural') || s.includes('neural') || s.includes('online')) return 3;
+  if (s.includes('enhanced')) return 2;
+  if (s.includes('compact')) return 0;
+  return 1;
+}
+function pickMale() {
+  let vs = []; try { vs = speechSynthesis.getVoices() || []; } catch (e) {}
+  const ja = vs.filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith('ja'));
+  const rank = v => { const i = MALE.findIndex(m => vName(v).includes(m)); return i < 0 ? MALE.length : i; };
+  const male = ja.filter(v => rank(v) < MALE.length).sort((a, b) => (vQuality(b) - vQuality(a)) || (rank(a) - rank(b)));
+  if (male.length) return { v: male[0], pitch: 1 };
+  // 男の人の声が端末にないときは、いちばん良い日本語の声を低めにして読む
+  ja.sort((a, b) => vQuality(b) - vQuality(a));
+  return { v: ja[0] || null, pitch: 0.75 };
+}
+
+const BLOCK = 'h1,h2,h3,h4,h5,p,li,dt,dd,blockquote,figcaption,th,td,.point,.gaku,.lead,.date';
+const clean = t => t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '').replace(/[▶◀▲▼●○■□◆◇★☆※→←↑↓]/g, ' ').replace(/\s+/g, ' ').trim();
+// 長い段落は「。」などで切って、短い文ずつ読む（長いままだと途中で止まる端末がある）
+function sentences(t) {
+  const out = [];
+  (t.match(/[^。！？!?]+[。！？!?」』）)]*/g) || [t]).forEach(s => {
+    s = s.trim(); if (!s) return;
+    if (out.length && (out[out.length - 1].length + s.length) < 40) out[out.length - 1] += s; else out.push(s);
+  });
+  return out;
+}
+function queueOf(doc) {
+  const els = [...doc.body.querySelectorAll(BLOCK)].filter(el =>
+    !el.closest('nav,script,style,button,select,textarea,[aria-hidden="true"],[hidden]') &&
+    !el.querySelector(BLOCK) && el.getClientRects().length && clean(el.innerText || ''));
+  const q = [];
+  if (els.length) els.forEach(el => sentences(clean(el.innerText)).forEach(t => q.push({ el, t })));
+  else (doc.body.innerText || '').split(/\n+/).map(clean).filter(Boolean).forEach(l => sentences(l).forEach(t => q.push({ el: null, t })));
+  return q;
+}
+
+let run = 0, holdU = null, markEl = null;
+function mark(el) {
+  if (markEl === el) return;
+  if (markEl) markEl.classList.remove('yomiNow');
+  markEl = el;
+  if (!el) return;
+  const doc = el.ownerDocument;
+  if (!doc.getElementById('yomiStyle')) {
+    const st = doc.createElement('style'); st.id = 'yomiStyle';
+    st.textContent = '.yomiNow{background:#fff1c9 !important;box-shadow:0 0 0 5px #fff1c9;border-radius:6px;transition:background .3s}';
+    doc.head.appendChild(st);
+  }
+  el.classList.add('yomiNow');
+  try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); }
+}
+function stopSpeak() {
+  run++;
+  if (ttsOK) { try { speechSynthesis.cancel(); } catch (e) {} }
+  mark(null);
+  spkBtn.classList.remove('on'); spkBtn.textContent = '🔊 読み上げ';
+}
+function startSpeak() {
+  let doc = null;
+  try { doc = frame && frame.contentDocument; } catch (e) {}
+  if (!doc || !doc.body) { alert('このページは読み上げできません'); return; }
+  const q = queueOf(doc);
+  if (!q.length) return;
+  const my = ++run, pv = pickMale();
+  spkBtn.classList.add('on'); spkBtn.textContent = '■ 止める';
+  if (pv.v) spkBtn.title = '声：' + pv.v.name;
+  let i = 0;
+  const next = () => {
+    if (my !== run) return;
+    if (i >= q.length || (q[i].el && !q[i].el.isConnected)) { stopSpeak(); return; }
+    const it = q[i++];
+    mark(it.el);
+    const u = new SpeechSynthesisUtterance(it.t);
+    u.lang = 'ja-JP'; u.rate = 1.0; u.pitch = pv.pitch; u.volume = 1;
+    if (pv.v) u.voice = pv.v;
+    u.onend = () => next();
+    u.onerror = e => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; next(); };
+    holdU = u; // 読んでいる間に消えないよう持っておく（消えると「読み終わり」が届かない）
+    speechSynthesis.speak(u);
+  };
+  try { speechSynthesis.cancel(); } catch (e) {}
+  next();
+}
+spkBtn.onclick = () => { if (spkBtn.classList.contains('on')) stopSpeak(); else startSpeak(); };
+window.addEventListener('pagehide', stopSpeak);
 
 // ---------- タイトルの左のオレンジのキャラクター（歩く） ----------
 (function titleMascot() {
