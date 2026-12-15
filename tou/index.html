@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="塔を立てよう">
+<title>やっぱり塔を立てよう ― 建設祈願祭のお話（2024年11月1日の講話）</title>
+<meta name="description" content="建設祈願祭の日の質問の時間。広島平和美術館をゼロから考え直す話、ピースタワーの3つの案、法隆寺・橘寺・法起寺をめぐって気づいた「塔のない寺」、塔は人々の決意の結晶、魂の金の純度と金のタワー">
+<link rel="apple-touch-icon" href="icon-180.png?v=1">
+<link rel="manifest" href="tou.webmanifest?v=1">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f8f4ee">
+<link rel="icon" href="icon-180.png?v=1">
+<style>
+  :root { --bg:#f8f4ee; --card:#ffffff; --line:#eadfce; --fg:#2b2622; --sub:#7a7068; --accent:#b8682a; --soft:#f2e4d6; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  /* iPhone で ほかの画面から戻ったときなどに、文字が勝手に大きくならないようにする */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+         padding: calc(28px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom)); }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 22px; }
+  .pill { display: inline-block; font-size: 12px; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 99px; padding: 4px 14px; }
+  h1 { font-size: 22px; font-weight: 700; margin: 16px 0 12px; line-height: 1.6; letter-spacing: .02em; }
+  .date { font-size: 13px; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+  .lead { font-size: 13.5px; color: var(--sub); margin: 0; line-height: 1.9; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-top: 16px; }
+  .toc-t { font-size: 12.5px; color: var(--sub); margin: 0 0 8px; }
+  .toc ol { margin: 0; padding-left: 22px; }
+  .toc li { font-size: 15px; line-height: 2; }
+  .toc a { color: inherit; text-decoration: none; }
+  h2 { font-size: 17px; font-weight: 700; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; line-height: 1.5; }
+  h2 .n { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px;
+          display: inline-flex; align-items: center; justify-content: center; }
+  p { font-size: 15px; line-height: 1.95; margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+  .point { background: var(--soft); border-radius: 10px; padding: 14px 16px; font-weight: 700; font-size: 15px; line-height: 1.9; margin: 12px 0; }
+  .point:last-child { margin-bottom: 0; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  ul:last-child { margin-bottom: 0; }
+  li { font-size: 15px; line-height: 1.9; margin: 2px 0; }
+  li::marker { color: var(--accent); }
+  .note { font-size: 12.5px; color: var(--sub); }
+  footer { margin-top: 22px; font-size: 12px; color: var(--sub); text-align: center; line-height: 1.8; }
+  /* 番号つきの箱 */
+  .steps { list-style: none; padding: 0; margin: 12px 0; counter-reset: s; }
+  .steps li { position: relative; background: var(--soft); border-radius: 10px; padding: 12px 14px 12px 46px; margin: 8px 0; line-height: 1.8; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 12px; top: 12px; width: 24px; height: 24px; border-radius: 50%;
+                      border: 2px solid var(--accent); color: var(--accent); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+  .steps b { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <span class="pill">講話の要点</span>
+  <h1>やっぱり塔を立てよう<br><small style="font-size:15px">建設祈願祭のお話（2024年11月1日）</small></h1>
+  <p class="date">2024年11月1日 録音</p>
+  <p class="lead">建設祈願祭の日、質問の時間に「今日は建設祈願祭だから、そのことを話しましょう」と始まったお話。広島平和美術館をゼロから考え直していること、ピースタワーをどうするかの3つの案、そして法隆寺・橘寺・法起寺をめぐって気づいた「塔」の意味でした。</p>
+</header>
+
+<nav class="card toc">
+  <p class="toc-t">目次</p>
+  <ol>
+    <li><a href="#s0">近況 ― 何も変わっていない</a></li>
+    <li><a href="#s1">文化が切られていく時代</a></li>
+    <li><a href="#s2">来年からの祭典の組み方</a></li>
+    <li><a href="#s3">美術館をゼロから考え直す</a></li>
+    <li><a href="#s4">ピースタワーの3つの案</a></li>
+    <li><a href="#s5">法隆寺・橘寺・法起寺へ</a></li>
+    <li><a href="#s6">橘寺には塔がない</a></li>
+    <li><a href="#s7">塔は、決意の結晶</a></li>
+    <li><a href="#s8">魂の金を持ち寄って</a></li>
+  </ol>
+</nav>
+
+<section class="card" id="s0">
+  <h2><span class="n">1</span>近況 ― 何も変わっていない</h2>
+  <p>この日は、会場からいくつも質問が出ました（生きるということ、たくさんある本のどれを読めばいいか、一つを極めるのと広く学ぶのとどちらがいいか、立教を知らない自分が何を大切にすればいいか、など）。それを受けて「今日は建設祈願祭ということなので、そのことについてお話ししましょう」と始まりました。</p>
+  <ul>
+    <li>まず近況は、<b>「何も変化がないのですよ」</b>。いまのところ予定は2031年の3月ごろ。今から6年あまり先です</li>
+    <li>事情が急に変わることはなさそうなので、予定が早まることもあまりないだろう</li>
+    <li>それでも月に一度は建設会社の営業の方から「少しでも変わったことはないか」の連絡をもらっている。先日も「申し訳ないけれど、変化はひとつもありません」</li>
+    <li>広島ではいま、東広島のあたりに国の大きなデジタル系の工場がどんどん建っていくところで、人も手も取られている</li>
+  </ul>
+</section>
+
+<section class="card" id="s1">
+  <h2><span class="n">2</span>文化が切られていく時代</h2>
+  <p>ウクライナと中東の戦争は、ますますひどくなっています。北朝鮮から1万人の兵がロシアへ送られるという話も出ました。一人の指導者のために何万人もの人が苦しみ、死んでいく。そういう生き方が、どうしてもわからない、と。</p>
+  <ul>
+    <li>いまの物価の高さは、この2つの戦争がにぎっている</li>
+    <li>世の中の悪さはコロナ騒動から始まった。すべての活動が止まり、下火になって気がついたら、<b>物価は150%</b>にもなっていた</li>
+    <li>「背に腹はかえられない」と、まっ先に切られていくのは文化。<b>宗教や芸術がいちばんやりにくい時代</b>になってきた</li>
+    <li>そういう中で仕事が進まない。とにかく人手が集まらない</li>
+  </ul>
+</section>
+
+<section class="card" id="s2">
+  <h2><span class="n">3</span>来年からの祭典の組み方</h2>
+  <p>11月の祭典を建設祈願祭にしたことは、あまりありませんでした。現場の皆さんにアンケートを取ったうえで、来年からはこう組むことになりました。</p>
+  <ol class="steps">
+    <li><b>2月 立春祭</b><br>3月3日の降誕祭よりも、まず2月4日の立春祭が大切、と見直す</li>
+    <li><b>6月 地上天国祭</b><br>6月15日</li>
+    <li><b>10月 建設祈願祭</b><br>遠方の人は2か月にいっぺんのペースで本部に来ている。12月はクリスマスに来てほしいので、11月は「来月に来てもらうから今月はご遠慮を」となりやすい。だから建設祈願祭は10月に</li>
+    <li><b>12月 クリスマス（23日）</b><br>1年の終わりの大きな目標に</li>
+  </ol>
+  <p>アンケートでも、これがいちばんありがたいという声でした。建設祈願祭は、完成まであと5回か6回になります。</p>
+</section>
+
+<section class="card" id="s3">
+  <h2><span class="n">4</span>美術館をゼロから考え直す</h2>
+  <p>「あと6年もほったらかしというのもどうかと思って」。時間のあるときに、安藤先生や本部の副館長たちと、広島平和美術館のコンセプト・形・デザインを<b>白紙から考え直す</b>ことを始めました。まず「完全には気に入っていないところ」を出し合いました。</p>
+  <ul>
+    <li><b>形</b>：もとはパイナップルのような形だったが、設計が複雑で高くつくのでやめ、ふつうのマンション型に。マッチ箱を少し曲げた程度の形で、根本のところで気に入っていない。しかも、この形の見積もりもまだ出せないでいる</li>
+    <li><b>広さ</b>：土地は40m×25mほどでも、建てられるのは36m×22mほど。ワールドホール（直径24mの円）の半分くらいしか入らない</li>
+    <li><b>決まりごと</b>：消防法で、壁に囲まれた非常階段が2つ、エレベーターが最低1つ。そうすると残る場所はそれほど広くない</li>
+    <li><b>1階の願い</b>：また来たくなるように、ギャラリーも、庭がガラスごしに見えるレストランも、コンサートのできるステージもほしい。「これだけの中に3つ作るのは、無茶な話ですよ」</li>
+  </ul>
+</section>
+
+<section class="card" id="s4">
+  <h2><span class="n">5</span>ピースタワーの3つの案</h2>
+  <p>いちばんこだわってきたのはピースタワーでした。美術館の部分が小さく、うすくなってもいいから、タワーを見せることを第一に。けれど話し合ううちに、<b>「タワーにこだわりすぎているのではないか」</b>という意見も出ました。タワーのまわりに空間がいるので、ただでさえ小さい土地の3分の1ほどがタワーのために使えないのです。</p>
+  <p>1週間ほど前、4人で100枚ほどデザインを描いて壁にはり、検討しました。出てきたのは3つの案です。</p>
+  <ol class="steps">
+    <li><b>外にタワーとして立てる</b><br>いまの案。金属で、1体400キロほど。高くつく</li>
+    <li><b>建物の正面にモニュメントを付ける</b><br>建物を土地いっぱいに建てられる。ただ、36mほどの建物に3mほどのものが付くので、モニュメントというより「バッジを付けている感じ」になる</li>
+    <li><b>建物の中、ガラスごしに付ける</b><br>外の空気にふれないのでFRP（プラスチック）でよく、重さも費用も3分の1ほど。手入れも楽。「いいなあ」と、この1週間もやもやしていた</li>
+  </ol>
+  <p>彫刻家の石黒先生は「どちらでもできるように作ってありますから、どちらでも構いませんよ」「FRPは安いですよ」と。</p>
+</section>
+
+<section class="card" id="s5">
+  <h2><span class="n">6</span>法隆寺・橘寺・法起寺へ</h2>
+  <p>いま本部では、月に1週間、祭典をはさんでスタッフ全員が勉強するスタッフセミナーを続けています。今回もとても充実していて、中でもよかったのが、一昨日（10月30日）に<b>教団員全員で法隆寺・橘寺・法起寺の3か所をめぐった</b>ことでした。「聖徳太子には、波があるんですよ。周期的に好きな気持ちがこぼれ出る」。</p>
+  <ul>
+    <li><b>橘寺</b>：聖徳太子がお生まれになったところ。「聖徳太子誕生地」の石碑が立つ。もとは五重塔があったが焼けてしまい、お金がなくて再建できていない</li>
+    <li><b>太子道</b>：橘寺から法隆寺までの22キロ。太子が黒駒という馬で通われた道</li>
+    <li><b>法起寺</b>：その中ほどにある、太子が仏法を講義するための、いまでいうセミナーハウスのようなお寺。推古天皇もここで三経義疏の講義を受けられた。小さく古いお寺で荒れているが、<b>三重塔だけはなぜか美しく残っている</b></li>
+    <li><b>法隆寺</b>：五重塔がシンボルの西院と、夢殿がシンボルの東院。ちょうど夢殿のご開帳で、みんなで中の仏様を拝めた</li>
+  </ul>
+</section>
+
+<section class="card" id="s6">
+  <h2><span class="n">7</span>橘寺には塔がない</h2>
+  <p>3か所まわったのに、いちばん意味があるはずの橘寺の印象が、なぜかうすい。法起寺の門をくぐったときの感動、法隆寺で駐車場から五重塔をめざして砂利道をジャリジャリ歩いていく感動が、橘寺にはなかった。どうしてだろう ― <b>「あ、塔がない」</b>。</p>
+  <ul>
+    <li>大学まで東京にいたころ、新幹線で東京に入ると右に東京タワーが見えて「ああ、東京に着いた」と荷物をまとめ始めた。東京タワーを歌った好きな歌もいくつもある</li>
+    <li>スカイツリーのほうが高くなっても、やっぱり東京タワーには勝てない。東京といえば東京タワー</li>
+    <li>学生のころ友だちとパリへ行き、ホテルに荷物を置いてまず行ったのはエッフェル塔。ワシントンにも塔がある</li>
+    <li>法隆寺が法隆寺であるのは、五重塔があるから。奈良にはよく行くのに東大寺の写真はあまり撮っていない。塔がないから。さらに南の室生寺にも塔がある</li>
+    <li>わたしたちが「お寺」と思いうかべるのは、金堂ではなく塔</li>
+  </ul>
+  <p>渋谷では、ハロウィンのあいだハチ公をパネルで隠したら、人がだいぶ新宿へ流れたそうです。「ハチ公がなければ渋谷じゃない、ということですね。言いたいこと、だいたいわかるでしょ」。</p>
+  <div class="point">建物に付けたり、ガラスの中に入れたりしても、芸術としては目を見はるものになるかもしれない。でも、平和公園から見たとき、ガラスの中のモニュメントは見えない。やっぱりタワーでないとだめだ。</div>
+</section>
+
+<section class="card" id="s7">
+  <h2><span class="n">8</span>塔は、決意の結晶</h2>
+  <p>塔には、お釈迦様の分骨を納めるという意味もあります（どこの塔にも本当にあるかはあやしいけれど、法隆寺の五重塔には本当に小さな骨が納まっているそうです）。けれど、それはそれとして ―</p>
+  <ul>
+    <li>塔とは、<b>希望・理想・未来、人々の「良きもの」のしるし</b></li>
+    <li>オリンピックでいえば「掲げるもの」。建物の中にしまうものではない。<b>掲げなければ</b></li>
+    <li>掲げたものを見ながら、それが理想であり、あこがれであり、まだ見ぬ未来であり、たとえこの世で実現できないとしても、それを信じて進もうと決めた、その心の<b>結晶</b></li>
+  </ul>
+  <p>聖徳太子も、十七条憲法や冠位十二階より何より、法隆寺を建て、五重塔を建てた。いまの法隆寺は太子が亡くなって70年ほどで焼けたあとに建て直されたもので、場所も大きさも少しちがいますが、建て始めた（創建）のは太子です。</p>
+  <div class="point">何百年、何千年かかっても、この国にはこういう国になってもらいたい ― 太子が自分の亡きあとも含めて目標とし、そこへ向かって出発すると決めた、その決意の象徴が法隆寺であり、五重塔だった。</div>
+</section>
+
+<section class="card" id="s8">
+  <h2><span class="n">9</span>魂の金を持ち寄って</h2>
+  <p>「いっそのこと橘寺に五重塔を建てちゃおうか」と冗談も出ましたが、さすがにそれは無理。それでも、その気持ちを全員でもう一度持ち直そう、と。</p>
+  <ul>
+    <li>あそこに立つのは、名もない港町から始まり、明主様というリーダーを得て、立教から50年歩んできた教団のしるし</li>
+    <li>人は向上すれば神となり、堕落すれば獣となる。それを決めるために地上に出てきた。この世は道場</li>
+    <li>人生は、自分の魂という<b>金の純度を上げていく</b>こと。外から見て金でも、中は全部鉛の「金メッキ」ではいけない。面白おかしく暮らせればいい、は通用しない</li>
+    <li>ワイルドの『幸福の王子』のように、みんなが自分の持っている金を持ち寄って、<b>金のタワーを立てる</b>。そういう気持ちでやれば、人生が変わってくるのでは</li>
+  </ul>
+  <p>建設とは、一人ひとりの魂の中に建てるものであり、目に見える形にしたものでもある。このタワーは、リーダーや資格者一人ひとりが、自分の人生を何に使い、何にかけ、何を目標に生きようと決めたか、その結晶です。</p>
+  <ul>
+    <li>本部を建て、広島の平和会館を建て、ここにワールドホールと美術館を建て、そして3つ目の最後、<b>カリヨンのタワーを本物に建てかえる</b>。立教から50年、明主様の代からついてきてくれた人と、<b>三大聖地が完成する瞬間</b></li>
+    <li>それは、自分がそれをするために約束して生まれてきたことを果たした、と思える瞬間ではないか</li>
+    <li>そのころには引退しているかもしれないが、前を通るたびに「よくやってくれたなあ」と思うだろう</li>
+  </ul>
+  <div class="point">盛り上げるために言っているのではありません。アーティストで、デザイナーなので、そういうことにすごく気持ちが動くんです。建物に付けるのでも、中に入れるのでもなく ― やっぱり塔を立てよう。タワーを立てよう。これはもう、迷わず言いました。おしまい。</div>
+</section>
+
+<p class="note" style="margin-top:16px">※ 録音から聞き取ってまとめたものです。数字や名前、細かい言葉は、もとのお話とちがうことがあります。</p>
+
+<footer>2024年11月1日の録音「新規録音 55」の内容をまとめたものです</footer>
+</div>
+<script>(function(){var d=new Date(document.lastModified);if(isNaN(d)||Math.abs(Date.now()-d)<5000)return;function p(n){return('0'+n).slice(-2);}
+var e=document.createElement('div');e.id='appVer';e.textContent='更新 '+d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+e.style.cssText='display:block;width:100%;text-align:center;font:11px/1.4 sans-serif;color:#7a7068;margin-top:10px;pointer-events:none;';
+document.body.appendChild(e);})();</script>
+</body>
+</html>
