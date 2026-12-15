@@ -124,7 +124,7 @@ function openBook(b) {
   if (!read.includes(b[0])) { read.push(b[0]); try { localStorage.setItem(KEY, JSON.stringify(read)); } catch (e) {} render(); }
   document.getElementById('readTitle').textContent = b[1];
   // 本を開くたびに iframe を作り直す（使い回すと、戻る操作が iframe の中だけで動いて白い画面になる）
-  stopSpeak();
+  stopSpeak(); preloadYomi(b);
   if (frame) frame.remove();
   frame = document.createElement('iframe');
   frame.title = b[1]; frame.src = b[0];
@@ -139,13 +139,20 @@ document.getElementById('backBtn').onclick = closeBook;
 window.addEventListener('popstate', () => { if (reader.classList.contains('on')) closeBook(); });
 render();
 
-// ---------- 読み上げ（開いた本の文を、上から順に男の人の声で読む） ----------
-// 端末にある日本語の男の人の声を使う（Edge の Keita・iPhone の Otoya / Hattori・Android の男声など）。
+// ---------- 読み上げ（開いた本の文を、上から順に AivisSpeech の7人で読む） ----------
+// 段落ごとに、まお→まい→コハク→中2→るな→花音→桜音 の順番で読む。
+// 声は前もって作ってある（yomi/<本の名前>/NNN.mp3 と、読む文の一覧 list.json。作るのは yomi_tsukuru.py）。
+// 本の文を書きかえて一覧とちがう段落になったときだけ、その段落は端末の声で読む。
 // 読んでいる所に色をつけて、画面をそこへ動かす。もう一度押すと止まる
+const YOMI_V = 1; // 声を作り直したら 1 つ増やす（端末に残った前の声を使わないように）
+const YOMI_NAMES = ['まお', 'まい', 'コハク', '中2', 'るな', '花音', '桜音'];
 const spkBtn = document.getElementById('spkBtn');
 const ttsOK = 'speechSynthesis' in window;
-if (ttsOK) { spkBtn.hidden = false; try { speechSynthesis.getVoices(); } catch (e) {} }
-const MALE = ['keita', 'otoya', 'hattori', 'ichiro', 'naoki', 'daichi', 'ja-jp-x-jac', 'ja-jp-x-jad', '男性'];
+spkBtn.hidden = false;
+if (ttsOK) { try { speechSynthesis.getVoices(); } catch (e) {} }
+const bookKey = b => (b[0].split('/').filter(Boolean).pop() || '').toLowerCase();
+
+// 端末の声（声のファイルがない段落だけ）
 const vName = v => ((v.voiceURI || '') + ' ' + (v.name || '')).toLowerCase();
 function vQuality(v) {
   const s = vName(v);
@@ -156,20 +163,15 @@ function vQuality(v) {
   if (s.includes('compact')) return 0;
   return 1;
 }
-function pickMale() {
+function pickVoice() {
   let vs = []; try { vs = speechSynthesis.getVoices() || []; } catch (e) {}
-  const ja = vs.filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith('ja'));
-  const rank = v => { const i = MALE.findIndex(m => vName(v).includes(m)); return i < 0 ? MALE.length : i; };
-  const male = ja.filter(v => rank(v) < MALE.length).sort((a, b) => (vQuality(b) - vQuality(a)) || (rank(a) - rank(b)));
-  if (male.length) return { v: male[0], pitch: 1 };
-  // 男の人の声が端末にないときは、いちばん良い日本語の声を低めにして読む
-  ja.sort((a, b) => vQuality(b) - vQuality(a));
-  return { v: ja[0] || null, pitch: 0.75 };
+  const ja = vs.filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith('ja')).sort((a, b) => vQuality(b) - vQuality(a));
+  return ja[0] || null;
 }
 
 const BLOCK = 'h1,h2,h3,h4,h5,p,li,dt,dd,blockquote,figcaption,th,td,.point,.gaku,.lead,.date';
 const clean = t => t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '').replace(/[▶◀▲▼●○■□◆◇★☆※→←↑↓]/g, ' ').replace(/\s+/g, ' ').trim();
-// 長い段落は「。」などで切って、短い文ずつ読む（長いままだと途中で止まる端末がある）
+// 長い段落は「。」などで切って、短い文ずつ読む（端末の声は、長いままだと途中で止まる端末がある）
 function sentences(t) {
   const out = [];
   (t.match(/[^。！？!?]+[。！？!?」』）)]*/g) || [t]).forEach(s => {
@@ -178,16 +180,24 @@ function sentences(t) {
   });
   return out;
 }
-function queueOf(doc) {
+// 読む段落の一覧（見えている文だけ。目次・ボタンはとばす）
+function itemsOf(doc) {
   const els = [...doc.body.querySelectorAll(BLOCK)].filter(el =>
     !el.closest('nav,script,style,button,select,textarea,[aria-hidden="true"],[hidden]') &&
     !el.querySelector(BLOCK) && el.getClientRects().length && clean(el.innerText || ''));
-  const q = [];
-  if (els.length) els.forEach(el => sentences(clean(el.innerText)).forEach(t => q.push({ el, t })));
-  else (doc.body.innerText || '').split(/\n+/).map(clean).filter(Boolean).forEach(l => sentences(l).forEach(t => q.push({ el: null, t })));
-  return q;
+  if (els.length) return els.map(el => ({ el, t: clean(el.innerText) }));
+  return (doc.body.innerText || '').split(/\n+/).map(clean).filter(Boolean).map(t => ({ el: null, t }));
 }
 
+// 本を開いたときに、声の一覧を先に読んでおく（押した瞬間に鳴らすため）
+let yomiList = null, yomiKey = '';
+function preloadYomi(b) {
+  yomiKey = bookKey(b); yomiList = null;
+  const k = yomiKey;
+  fetch(`yomi/${k}/list.json?v=${YOMI_V}`).then(r => r.ok ? r.json() : null).then(l => { if (k === yomiKey) yomiList = l; }).catch(() => {});
+}
+
+const player = new Audio(); player.preload = 'auto';
 let run = 0, holdU = null, markEl = null;
 function mark(el) {
   if (markEl === el) return;
@@ -203,37 +213,62 @@ function mark(el) {
   el.classList.add('yomiNow');
   try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); }
 }
+function btnText(on, who) { spkBtn.textContent = on ? '■ 止める' + (who ? '（' + who + '）' : '') : '🔊 読み上げ'; }
 function stopSpeak() {
   run++;
+  player.onended = player.onerror = null;
+  try { player.pause(); } catch (e) {}
   if (ttsOK) { try { speechSynthesis.cancel(); } catch (e) {} }
   mark(null);
-  spkBtn.classList.remove('on'); spkBtn.textContent = '🔊 読み上げ';
+  spkBtn.classList.remove('on'); btnText(false);
 }
 function startSpeak() {
   let doc = null;
   try { doc = frame && frame.contentDocument; } catch (e) {}
   if (!doc || !doc.body) { alert('このページは読み上げできません'); return; }
-  const q = queueOf(doc);
-  if (!q.length) return;
-  const my = ++run, pv = pickMale();
-  spkBtn.classList.add('on'); spkBtn.textContent = '■ 止める';
-  if (pv.v) spkBtn.title = '声：' + pv.v.name;
+  const items = itemsOf(doc);
+  if (!items.length) return;
+  const my = ++run, list = yomiList || [], key = yomiKey;
+  const fileOf = t => { const n = list.indexOf(t); return n < 0 ? null : { url: `yomi/${key}/${String(n).padStart(3, '0')}.mp3?v=${YOMI_V}`, who: YOMI_NAMES[n % YOMI_NAMES.length] }; };
+  spkBtn.classList.add('on'); btnText(true);
+  if (ttsOK) { try { speechSynthesis.cancel(); } catch (e) {} }
   let i = 0;
   const next = () => {
     if (my !== run) return;
-    if (i >= q.length || (q[i].el && !q[i].el.isConnected)) { stopSpeak(); return; }
-    const it = q[i++];
+    if (i >= items.length || (items[i].el && !items[i].el.isConnected)) { stopSpeak(); return; }
+    const it = items[i++];
     mark(it.el);
-    const u = new SpeechSynthesisUtterance(it.t);
-    u.lang = 'ja-JP'; u.rate = 1.0; u.pitch = pv.pitch; u.volume = 1;
-    if (pv.v) u.voice = pv.v;
-    u.onend = () => next();
-    u.onerror = e => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; next(); };
+    const f = fileOf(it.t);
+    // 次の段落の声を先に取っておく（段落のあいだを短くする）
+    const nf = i < items.length && fileOf(items[i].t); if (nf) fetch(nf.url).catch(() => {});
+    if (f) {
+      btnText(true, f.who);
+      player.onended = () => next();
+      player.onerror = () => { if (my === run) speakDevice(it.t, my, next); };
+      player.src = f.url;
+      const p = player.play(); if (p && p.catch) p.catch(() => { if (my === run && player.error) speakDevice(it.t, my, next); });
+    } else speakDevice(it.t, my, next);
+  };
+  next();
+}
+// 端末の声で1段落を読む（文ごとに分けて）
+function speakDevice(text, my, done) {
+  if (!ttsOK) { done(); return; }
+  btnText(true);
+  const ss = sentences(text), v = pickVoice();
+  let k = 0;
+  const one = () => {
+    if (my !== run) return;
+    if (k >= ss.length) { done(); return; }
+    const u = new SpeechSynthesisUtterance(ss[k++]);
+    u.lang = 'ja-JP'; u.rate = 1.0; u.volume = 1;
+    if (v) u.voice = v;
+    u.onend = one;
+    u.onerror = e => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; one(); };
     holdU = u; // 読んでいる間に消えないよう持っておく（消えると「読み終わり」が届かない）
     speechSynthesis.speak(u);
   };
-  try { speechSynthesis.cancel(); } catch (e) {}
-  next();
+  one();
 }
 spkBtn.onclick = () => { if (spkBtn.classList.contains('on')) stopSpeak(); else startSpeak(); };
 window.addEventListener('pagehide', stopSpeak);
