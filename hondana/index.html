@@ -48,7 +48,7 @@
   .reader { position: fixed; inset: 0; background: var(--bg); z-index: 20; display: none; flex-direction: column; }
   .reader.on { display: flex; }
   .reader .bar { display: flex; align-items: center; gap: 8px; padding: calc(6px + env(safe-area-inset-top)) 10px 6px; border-bottom: 1px solid var(--line); background: var(--card); }
-  .reader .bar button { background: var(--soft); border: 1.5px solid var(--accent); border-radius: 8px; padding: 6px 12px; font-size: 13px; flex-shrink: 0; }
+  .reader .bar button { background: var(--soft); border: 1.5px solid var(--accent); border-radius: 8px; padding: 6px 9px; font-size: 13px; flex-shrink: 0; white-space: nowrap; }
   .reader .bar span { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .reader .bar .spk { background: var(--card); }
   .reader .bar .spk.on { background: var(--accent); color: #fff; }
@@ -70,7 +70,7 @@
 </div>
 
 <div class="reader" id="reader">
-  <div class="bar"><button id="backBtn">◀ 本棚にもどる</button><span id="readTitle"></span><button id="spkBtn" class="spk" hidden>🔊 読み上げ</button></div>
+  <div class="bar"><button id="backBtn">◀ 本棚にもどる</button><span id="readTitle"></span><button id="volBtn" class="spk" title="読み上げの音量">🔉 小</button><button id="spkBtn" class="spk" hidden>🔊 読み上げ</button></div>
 </div>
 
 <script>
@@ -198,6 +198,38 @@ function preloadYomi(b) {
 }
 
 const player = new Audio(); player.preload = 'auto';
+
+// 音量：ページの中で決める（端末の音量ボタンでいちばん小さくしても大きいときのため）。
+// iPhone は Audio の音量を変えられないので、Web Audio の音量つまみを通して鳴らす
+const VOLS = [['とても小', 0.06], ['小', 0.15], ['中', 0.3], ['大', 0.6], ['最大', 1]];
+let volNo = 1;
+try { const n = parseInt(localStorage.getItem('hondanaVol')); if (n >= 0 && n < VOLS.length) volNo = n; } catch (e) {}
+const volBtn = document.getElementById('volBtn');
+let actx = null, gainNode = null;
+function setupAudio() {
+  if (actx) { if (actx.state === 'suspended') actx.resume().catch(() => {}); return; }
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    actx = new AC();
+    gainNode = actx.createGain();
+    actx.createMediaElementSource(player).connect(gainNode);
+    gainNode.connect(actx.destination);
+    applyVol();
+    if (actx.state === 'suspended') actx.resume().catch(() => {});
+  } catch (e) { actx = null; gainNode = null; }
+}
+function applyVol() {
+  const v = VOLS[volNo][1];
+  volBtn.textContent = (v < 0.3 ? '🔈 ' : v < 0.6 ? '🔉 ' : '🔊 ') + VOLS[volNo][0];
+  if (gainNode) { gainNode.gain.value = v; player.volume = 1; } else player.volume = v;
+}
+volBtn.onclick = () => {
+  volNo = (volNo + 1) % VOLS.length;
+  try { localStorage.setItem('hondanaVol', volNo); } catch (e) {}
+  setupAudio(); applyVol();
+};
+applyVol();
 let run = 0, holdU = null, markEl = null;
 function mark(el) {
   if (markEl === el) return;
@@ -228,6 +260,7 @@ function startSpeak() {
   if (!doc || !doc.body) { alert('このページは読み上げできません'); return; }
   const items = itemsOf(doc);
   if (!items.length) return;
+  setupAudio();
   const my = ++run, list = yomiList || [], key = yomiKey;
   const fileOf = t => { const n = list.indexOf(t); return n < 0 ? null : { url: `yomi/${key}/${String(n).padStart(3, '0')}.mp3?v=${YOMI_V}`, who: YOMI_NAMES[n % YOMI_NAMES.length] }; };
   spkBtn.classList.add('on'); btnText(true);
@@ -261,7 +294,7 @@ function speakDevice(text, my, done) {
     if (my !== run) return;
     if (k >= ss.length) { done(); return; }
     const u = new SpeechSynthesisUtterance(ss[k++]);
-    u.lang = 'ja-JP'; u.rate = 1.0; u.volume = 1;
+    u.lang = 'ja-JP'; u.rate = 1.0; u.volume = VOLS[volNo][1];
     if (v) u.voice = v;
     u.onend = one;
     u.onerror = e => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; one(); };
