@@ -52,6 +52,13 @@
   .reader .bar span { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .reader .bar .spk { background: var(--card); }
   .reader .bar .spk.on { background: var(--accent); color: #fff; }
+  .reader .bar2 { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line); background: var(--soft); }
+  .reader .bar2[hidden] { display: none; }
+  .reader .bar2 button { flex: 1; background: var(--card); border: 1.5px solid var(--accent); border-radius: 8px; padding: 9px 6px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .reader .bar2 button:active { background: var(--accent); color: #fff; }
+  .reader .bar2 span { flex-shrink: 0; min-width: 4.5em; text-align: center; font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .reader .tapHint { font-size: 11px; color: var(--sub); text-align: center; padding: 3px 10px; background: var(--soft); border-bottom: 1px solid var(--line); }
+  .reader .tapHint[hidden] { display: none; }
   .reader iframe { flex: 1; width: 100%; border: none; background: var(--bg); }
 </style>
 </head>
@@ -71,6 +78,8 @@
 
 <div class="reader" id="reader">
   <div class="bar"><button id="backBtn">◀ 本棚にもどる</button><span id="readTitle"></span><button id="volBtn" class="spk" title="読み上げの音量">🔉 小</button><button id="spkBtn" class="spk" hidden>🔊 読み上げ</button></div>
+  <div class="bar2" id="partBar" hidden><button id="prevBtn">◀ 前のパート</button><span id="partNo"></span><button id="nextBtn">次のパート ▶</button></div>
+  <div class="tapHint" id="tapHint" hidden>文をタップすると、そこから読みます</div>
 </div>
 
 <script>
@@ -148,6 +157,7 @@ render();
 const YOMI_V = 1; // 声を作り直したら 1 つ増やす（端末に残った前の声を使わないように）
 const YOMI_NAMES = ['まお', 'まい', 'コハク', '中2', 'るな', '花音', '桜音'];
 const spkBtn = document.getElementById('spkBtn');
+const partBar = document.getElementById('partBar'), partNo = document.getElementById('partNo'), tapHint = document.getElementById('tapHint');
 const ttsOK = 'speechSynthesis' in window;
 spkBtn.hidden = false;
 if (ttsOK) { try { speechSynthesis.getVoices(); } catch (e) {} }
@@ -254,7 +264,11 @@ function stopSpeak() {
   if (ttsOK) { try { speechSynthesis.cancel(); } catch (e) {} }
   mark(null);
   spkBtn.classList.remove('on'); btnText(false);
+  partBar.hidden = tapHint.hidden = true;
 }
+// 読んでいる本の段落の一覧と、いま読んでいる番号（「次のパート」「前のパート」で動かす）
+
+let sItems = [], sPos = 0, sFileOf = () => null;
 function startSpeak() {
   let doc = null;
   try { doc = frame && frame.contentDocument; } catch (e) {}
@@ -262,29 +276,48 @@ function startSpeak() {
   const items = itemsOf(doc);
   if (!items.length) return;
   setupAudio();
-  const my = ++run, list = yomiList || [], key = yomiKey;
-  const fileOf = t => { const n = list.indexOf(t); return n < 0 ? null : { url: `yomi/${key}/${String(n).padStart(3, '0')}.mp3?v=${YOMI_V}`, who: YOMI_NAMES[n % YOMI_NAMES.length] }; };
+  const list = yomiList || [], key = yomiKey;
+  sItems = items;
+  // 読んでいる間に文をタップすると、そこから読む（リンクやボタンはふつうに動く）
+  if (!doc.yomiTap) {
+    doc.yomiTap = true;
+    doc.addEventListener('click', e => {
+      if (!spkBtn.classList.contains('on') || !e.target.closest || e.target.closest('a,button,input,select,textarea,summary')) return;
+      const n = sItems.findIndex(x => x.el && x.el.contains(e.target));
+      if (n >= 0) playPart(n);
+    });
+  }
+  sFileOf = t => { const n = list.indexOf(t); return n < 0 ? null : { url: `yomi/${key}/${String(n).padStart(3, '0')}.mp3?v=${YOMI_V}`, who: YOMI_NAMES[n % YOMI_NAMES.length] }; };
   spkBtn.classList.add('on'); btnText(true);
-  if (ttsOK) { try { speechSynthesis.cancel(); } catch (e) {} }
-  let i = 0;
-  const next = () => {
-    if (my !== run) return;
-    if (i >= items.length || (items[i].el && !items[i].el.isConnected)) { stopSpeak(); return; }
-    const it = items[i++];
-    mark(it.el);
-    const f = fileOf(it.t);
-    // 次の段落の声を先に取っておく（段落のあいだを短くする）
-    const nf = i < items.length && fileOf(items[i].t); if (nf) fetch(nf.url).catch(() => {});
-    if (f) {
-      btnText(true, f.who);
-      player.onended = () => next();
-      player.onerror = () => { if (my === run) speakDevice(it.t, my, next); };
-      player.src = f.url;
-      const p = player.play(); if (p && p.catch) p.catch(() => { if (my === run && player.error) speakDevice(it.t, my, next); });
-    } else speakDevice(it.t, my, next);
-  };
-  next();
+  partBar.hidden = tapHint.hidden = false;
+  playPart(0);
 }
+// n 番目の段落から読む（今読んでいるものは止める）
+function playPart(n) {
+  const items = sItems;
+  if (n < 0) n = 0;
+  if (n >= items.length || (items[n].el && !items[n].el.isConnected)) { stopSpeak(); return; }
+  const my = ++run;
+  player.onended = player.onerror = null;
+  try { player.pause(); } catch (e) {}
+  if (ttsOK) { try { speechSynthesis.cancel(); } catch (e) {} }
+  sPos = n;
+  const it = items[n], next = () => { if (my === run) playPart(n + 1); };
+  partNo.textContent = (n + 1) + ' / ' + items.length;
+  mark(it.el);
+  const f = sFileOf(it.t);
+  // 次の段落の声を先に取っておく（段落のあいだを短くする）
+  const nf = n + 1 < items.length && sFileOf(items[n + 1].t); if (nf) fetch(nf.url).catch(() => {});
+  if (f) {
+    btnText(true, f.who);
+    player.onended = next;
+    player.onerror = () => { if (my === run) speakDevice(it.t, my, next); };
+    player.src = f.url;
+    const p = player.play(); if (p && p.catch) p.catch(() => { if (my === run && player.error) speakDevice(it.t, my, next); });
+  } else speakDevice(it.t, my, next);
+}
+document.getElementById('nextBtn').onclick = () => { if (spkBtn.classList.contains('on')) playPart(sPos + 1); };
+document.getElementById('prevBtn').onclick = () => { if (spkBtn.classList.contains('on')) playPart(sPos - 1); };
 // 端末の声で1段落を読む（文ごとに分けて）
 function speakDevice(text, my, done) {
   if (!ttsOK) { done(); return; }
