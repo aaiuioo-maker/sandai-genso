@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="さいはい日和">
+<meta name="theme-color" content="#f4efdf">
+<title>さいはい日和</title>
+<meta name="description" content="2026年の成績をもとにした、監督になって1シーズンを戦う野球ゲーム">
+<link rel="apple-touch-icon" href="icon-180.png?v=1">
+<link rel="icon" href="icon-180.png?v=1">
+<link rel="manifest" href="saihai.webmanifest?v=1">
+<style>
+:root{--paper:#f4efdf;--card:#fffcf2;--ink:#22352c;--sub:#5f6b60;--line:#cfc7ad;--grid:#a9c1ae;--red:#b93a26;--green:#2f6b4a;--soft:#e6ecd9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic","Meiryo",sans-serif;font-size:15px;line-height:1.5;padding:calc(12px + env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+header canvas{width:28px;height:30px;image-rendering:pixelated}
+h1{font-size:20px;margin:0;letter-spacing:.08em}h2{font-size:16px;margin:18px 0 6px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1.5px solid var(--green);border-radius:6px;padding:9px 10px;min-height:44px}
+button:active{background:var(--soft)}button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+button.main{background:var(--green);color:#fff;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1 1 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px;margin:8px 0}
+.teams{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.teams button{border:1px solid var(--line);border-bottom:5px solid var(--tc);font-weight:700;padding:12px 2px}
+.sub{color:var(--sub);font-size:13px}.big{font-size:19px;font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px;background:var(--card)}
+th,td{border:1px solid var(--grid);padding:6px 5px;text-align:center;white-space:nowrap}th{font-weight:400;color:var(--sub);background:var(--soft)}
+td.n{text-align:left}tr.me td{background:var(--soft);font-weight:700}tr[data-act]{cursor:pointer}tr.sel td{background:#f3d9b8}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--tc)}
+svg.field{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line)}
+.call{min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:17px;padding:4px 8px}
+.call.score{color:var(--red)}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duel .card{margin:0;min-width:0}
+.log{font-size:13px;max-height:200px;overflow-y:auto}.log p{margin:3px 0;border-bottom:1px dotted var(--line)}
+.cells td{min-width:44px;height:30px}.cells td.hit{color:var(--red);font-weight:700}
+dialog{border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:min(520px,94vw);max-height:86vh;padding:14px}dialog::backdrop{background:#22352c99}
+label.f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}label.f input[type=text]{width:60%;padding:8px}label.f input[type=range]{width:50%}
+.ball{animation:fly .7s ease-out both}@keyframes fly{from{transform:translate(var(--dx),var(--dy))}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.ball{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap"><header><canvas id="cc" width="48" height="52" aria-hidden="true"></canvas><h1>さいはい日和</h1></header><main id="app"></main></div>
+<dialog id="dlg"></dialog>
+<script src="data.js"></script>
+<script>
+'use strict';
+// ---------- 選手と確率 ----------
+const KEY='saihai-v1', R=Math.random, $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EV=['hr','t','d','s','bb','hbp','so'];
+const P={};
+DATA.forEach((T,ti)=>{
+  T.b.forEach((b,i)=>{const [name,hand,pa,h,d,t,hr,sb,cs,bb,hbp,so,pos,err]=b;P[ti*100+i]={id:ti*100+i,ti,bat:1,name,hand,n:pa,c:{hr,t,d,s:h-d-t-hr,bb,hbp,so},h,ab:pa-bb-hbp,sb,cs,pos,err};});
+  T.p.forEach((p,i)=>{const [name,hand,g,sv,hld,bf,outs,h,hr,bb,hbp,so,er]=p,x=h-hr;P[ti*100+50+i]={id:ti*100+50+i,ti,name,hand,g,sv,hld,n:bf,outs,er,c:{hr,t:x*.025,d:x*.19,s:x*.785,bb,hbp,so}};});
+});
+const ALL=Object.values(P), LG=[0,1].map(b=>{const a=ALL.filter(p=>!!p.bat===!!b),n=a.reduce((s,p)=>s+p.n,0),o={};EV.forEach(e=>o[e]=a.reduce((s,p)=>s+p.c[e],0)/n);return o;});
+let S=null,G=null;
+function rates(p){ // 出場が少ない選手は平均に近づける
+  const L=LG[p.bat?1:0],k=p.bat?90:100,o={};
+  EV.forEach(e=>o[e]=(p.c[e]+k*L[e]*(p.bat&&'hrtds'.includes(e)?.92:1))/(p.n+k));
+  const e=S&&S.edit[p.id];
+  if(e){const a=1+e.hit*.04,b=1+e.pow*.1;if(p.bat){o.s*=a;o.d*=a;o.hr*=b;}else{o.s/=a;o.d/=a;o.hr/=b;}}
+  return o;
+}
+let RC={};const rt=id=>RC[id]||(RC[id]=rates(P[id]));
+const nameOf=id=>S&&S.edit[id]&&S.edit[id].name||P[id].name;
+const val=id=>{const r=rt(id);return r.bb*.69+r.hbp*.72+r.s*.88+r.d*1.25+r.t*1.58+r.hr*2.03;}; // 大きいほど打つ／打たれる
+const POS=['捕','遊','二','三','一','外','外','外'];
+const can=(id,pos)=>pos==='指'||!!P[id].pos[pos];
+const speed=id=>{const p=P[id];return (p.sb+p.cs+1)/((p.c.s+p.c.bb+p.c.hbp)+25);};
+function autoOrder(ti){
+  const T=DATA[ti],ids=T.b.map((_,i)=>ti*100+i),used=new Set(),line=[];
+  const main=id=>{const e=Object.entries(P[id].pos).sort((a,b)=>b[1]-a[1])[0];return e?e[0]:'';};
+  for(const pos of POS){
+    const sc=id=>Math.min(P[id].n,450)*val(id)*(main(id)===pos?1:.45);
+    const c=ids.filter(i=>!used.has(i)&&can(i,pos)).sort((a,b)=>sc(b)-sc(a))[0]??ids.find(i=>!used.has(i));
+    used.add(c);line.push([c,pos]);
+  }
+  const dh=ids.filter(i=>!used.has(i)).sort((a,b)=>Math.min(P[b].n,300)*val(b)-Math.min(P[a].n,300)*val(a))[0];line.push([dh,'指']);
+  const v=[...line].sort((a,b)=>val(b[0])-val(a[0])),mid=v.slice(0,3),rest=v.slice(3);
+  const lead=id=>{const r=rt(id);return r.bb+r.s+r.d+speed(id)*.35;};
+  rest.sort((a,b)=>lead(b[0])-lead(a[0]));const top=rest.splice(0,2);rest.sort((a,b)=>val(b[0])-val(a[0]));
+  const ps=T.p.map((_,i)=>ti*100+50+i),avg=id=>P[id].outs/Math.max(1,P[id].g);
+  const st=ps.filter(i=>avg(i)>=11).sort((a,b)=>P[b].outs-P[a].outs).slice(0,6);
+  ps.filter(i=>!st.includes(i)).sort((a,b)=>avg(b)-avg(a)).slice(0,6-st.length).forEach(i=>st.push(i));
+  const bp=ps.filter(i=>!st.includes(i)).sort((a,b)=>val(a)-val(b)),cl=[...bp].sort((a,b)=>P[b].sv-P[a].sv)[0];
+  return {line:[...top,mid[1],mid[0],mid[2],...rest],pit:[...st,cl,...bp.filter(i=>i!==cl)]};
+}
+// ---------- 日程：リーグ戦125＋交流戦18＝143 ----------
+function makeSched(){
+  const rr=[],a=[0,1,2,3,4,5];
+  for(let r=0;r<5;r++){rr.push([[a[0],a[5]],[a[1],a[4]],[a[2],a[3]]]);a.splice(1,0,a.pop());}
+  const days=[],lg=(r,flip,n)=>{for(let k=0;k<n;k++)days.push([0,6].flatMap(o=>rr[r].map(([x,y])=>flip?[y+o,x+o]:[x+o,y+o])));};
+  for(let c=0;c<8;c++){for(let r=0;r<5;r++)lg(r,c%2,3);if(c===2)for(let r=0;r<6;r++)for(let k=0;k<3;k++)days.push([0,1,2,3,4,5].map(i=>{const j=6+(i+r)%6;return r%2?[i,j]:[j,i];}));}
+  for(let r=0;r<5;r++)lg(r,r%2,1);
+  return days; // [ビジター, ホーム]
+}
+const SCHED=makeSched();
+function newSeason(my){
+  RC={};S={my,day:0,edit:S?S.edit:{},w:Array.from({length:12},()=>[0,0,0,0,0]),st:{},fat:{},rot:Array(12).fill(0),ord:[],js:null,last:null,handP:false};
+  S.ord=DATA.map((_,i)=>autoOrder(i));
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const BS={g:0,pa:0,ab:0,h:0,d:0,t:0,hr:0,rbi:0,sb:0,bb:0,so:0},PS={g:0,w:0,l:0,sv:0,outs:0,h:0,hr:0,bb:0,so:0,er:0};
+const st=(g,id)=>g.st[id]||(g.st[id]={...(P[id].bat?BS:PS)});
+// ---------- 試合 ----------
+function mkGame(aw,hm){
+  const g={st:{},t:[],inn:1,half:0,outs:0,bases:[null,null,null],line:[[0],[]],log:[],cells:{},over:false,lead:null,win:null,lose:null};
+  [aw,hm].forEach(ti=>{const o=S.ord[ti],sp=o.pit[S.rot[ti]%6];
+    g.t.push({ti,line:o.line.map(x=>[...x]),bench:DATA[ti].b.map((_,i)=>ti*100+i).filter(i=>!o.line.some(x=>x[0]===i)),idx:0,R:0,H:0,E:0,p:null,used:[]});
+    setP(g,g.t.length-1,sp);o.line.forEach(x=>st(g,x[0]).g=1);});
+  return g;
+}
+function setP(g,s,id){const t=g.t[s];t.p={id,bf:0,runs:0,outs:0,start:!t.used.length};t.used.push(id);st(g,id).g=1;}
+const limit=p=>{const x=P[p.id],a=x.n/Math.max(1,x.g);return p.start?Math.max(18,a+1):Math.max(5,a+1);};
+function bullpen(g,s){const t=g.t[s],o=S.ord[t.ti];return o.pit.slice(6).filter(i=>!t.used.includes(i));}
+function autoPitch(g,fresh){
+  const s=1-g.half,t=g.t[s],p=t.p,lead=t.R-g.t[g.half].R,o=S.ord[t.ti],av=bullpen(g,s).filter(i=>(S.fat[i]||0)<9);
+  if(!av.length)return;
+  const cl=o.pit[6],save9=g.inn>=9&&lead>0&&lead<=3;
+  let need=p.start?(p.bf>=limit(p)+1||(p.runs>=5&&p.bf>8)):(fresh&&p.outs>=3)||p.runs>=3||p.bf>=limit(p)+4;
+  if(fresh&&save9&&p.id!==cl&&av.includes(cl)&&!(p.start&&p.runs===0&&p.bf<limit(p)))need=true;
+  if(!need)return;
+  let c;if(save9&&av.includes(cl))c=cl;
+  else{const q=av.filter(i=>i!==cl||av.length===1).sort((a,b)=>val(a)-val(b));
+    if(lead>=-1&&lead<=3&&g.inn>=6)c=q[Math.floor(R()*Math.min(3,q.length))];else c=q[Math.max(0,q.length-1-Math.floor(R()*Math.min(4,q.length)))];}
+  setP(g,s,c);say(g,`${DATA[t.ti].n}、投手は${nameOf(c)}にかわります`);
+}
+function pinch(g,s,id){const t=g.t[s],k=t.idx,old=t.line[k];t.bench=t.bench.filter(x=>x!==id);t.line[k]=[id,old[1]];st(g,id).g=1;say(g,`代打、${nameOf(id)}`);}
+function fixDef(g,s){const t=g.t[s];t.line.forEach(x=>{if(can(x[0],x[1]))return;
+  const sw=t.line.find(y=>y!==x&&can(x[0],y[1])&&can(y[0],x[1]));if(sw){[x[1],sw[1]]=[sw[1],x[1]];return;}
+  const c=t.bench.filter(i=>can(i,x[1])).sort((a,b)=>val(b)-val(a))[0];
+  if(c!==undefined){t.bench=t.bench.filter(i=>i!==c);x[0]=c;st(g,c).g=1;}});}
+const say=(g,m)=>g.log.push(`${g.inn}回${g.half?'裏':'表'} ${m}`);
+function run(g,r,bat){ // ホームイン
+  const t=g.t[g.half],o=g.t[1-g.half];t.R++;g.line[g.half][g.inn-1]++;
+  if(bat!=null)st(g,bat).rbi++;
+  if(o.used.includes(r.pid)){if(r.er)st(g,r.pid).er++;if(o.p.id===r.pid)o.p.runs++;}
+  const d=g.t[0].R-g.t[1].R;
+  if(d===0){g.lead=null;g.win=g.lose=null;}
+  else{const L=d>0?0:1;if(g.lead!==L){g.lead=L;g.win=g.t[L].p.id;g.lose=r.pid;}}
+  g.runs=(g.runs||0)+1;
+}
+function out(g){g.outs++;const p=g.t[1-g.half].p;p.outs++;st(g,p.id).outs++;}
+function steal(g,force){
+  const f=g.bases[0];if(!f||g.bases[1]||g.outs>2)return false;
+  const p=P[f.id],a=speed(f.id);if(!force&&R()>a*.95)return false;
+  const ok=R()<Math.min(.9,(p.sb+7)/(p.sb+p.cs+10.5)-(force?.04:0));
+  if(ok){g.bases[1]=f;g.bases[0]=null;st(g,f.id).sb++;say(g,`${nameOf(f.id)}、盗塁成功！`);}
+  else{g.bases[0]=null;out(g);say(g,`${nameOf(f.id)}、盗塁失敗`);}
+  return true;
+}
+const FN=['投','捕','一','二','三','遊','左','中','右'],SPOT={投:[160,150],捕:[160,212],一:[218,140],二:[190,112],三:[102,140],遊:[130,112],左:[72,72],中:[160,44],右:[248,72]};
+const pick=a=>a[Math.floor(R()*a.length)];
+function step(g,ord,pord){ // 1打席すすめる
+  if(g.over)return;
+  const t=g.t[g.half],o=g.t[1-g.half];g.runs=0;g.ball=null;
+  if(ord==='steal'||!ord){if(steal(g,ord==='steal')&&g.outs>=3){g.msg='盗塁失敗でチェンジ';return endHalf(g);}}
+  const [id]=t.line[t.idx],p=o.p,bs=st(g,id),ps=st(g,p.id),b=g.bases,late=g.inn>=6&&Math.abs(t.R-o.R)<=1;
+  const me=nm=>nameOf(id)+'、'+nm;let msg,cell,hit=false;
+  if(!ord&&g.outs===0&&b[0]&&!b[2]&&val(id)<.30&&R()<(late?.4:.12))ord='bunt';
+  p.bf++;bs.pa++;t.idx=(t.idx+1)%9;const R0={id,pid:p.id,er:true};
+  const force=()=>{if(b[0]){if(b[1]){if(b[2])run(g,b[2],id);b[2]=b[1];}b[1]=b[0];}b[0]=R0;};
+  if(pord==='ibb'){force();bs.bb++;ps.bb++;msg=me('申告敬遠');cell='敬遠';}
+  else if(ord==='bunt'&&g.outs<2&&(b[0]||b[1]||b[2])){
+    if(R()<.78){if(b[2])run(g,b[2],id);b[2]=b[1];b[1]=b[0];b[0]=null;out(g);msg=me('送りバント成功');cell='犠打';g.ball='投';}
+    else{bs.ab++;out(g);if(b[0]&&!b[1]&&!b[2]){b[0]=R0;msg=me('バント失敗。前の走者がアウト');}else msg=me('バントは小フライ、アウト');cell='バ失';g.ball='捕';}
+  }else{
+    const x=rt(id),y=rt(p.id),tire=1+Math.min(.5,Math.max(0,p.bf-limit(p))*.03),h=P[id].hand,plat=h===P[p.id].hand?.96:1.03,hm=g.half?1.02:.98;
+    const w={};EV.forEach(e=>w[e]=x[e]*y[e]/LG[0][e]);
+    w.hr*=.9;w.d*=.93;w.s*=.95;w.bb*=.93; // 主力ばかりが打つぶんの調整
+    ['hr','t','d','s'].forEach(e=>w[e]*=tire*plat*hm);w.bb*=tire;
+    if(ord==='swing'){w.hr*=1.22;w.d*=1.06;w.s*=.93;w.so*=1.2;w.bb*=.8;}
+    if(ord==='wait'){w.bb*=1.3;w.so*=1.12;w.s*=.93;w.hr*=.9;}
+    if(pord==='care'){w.bb*=1.35;w.hr*=.8;w.d*=.92;w.s*=.97;}
+    let z=R(),e='o';for(const k of EV){if((z-=w[k])<0){e=k;break;}}
+    if(e==='bb'||e==='hbp'){force();if(e==='bb'){bs.bb++;ps.bb++;}msg=me(e==='bb'?'フォアボール':'デッドボール');cell=e==='bb'?'四球':'死球';}
+    else{bs.ab++;
+      if(e==='so'){out(g);bs.so++;ps.so++;msg=me(R()<.75?'空振り三振':'見のがし三振');cell='三振';}
+      else if(e==='o'){
+        const defs=t2=>{const l=o.line.filter(q=>q[1]!=='指'),k=pick(l),f=P[k[0]];return (f.err+1)/(Object.values(f.pos).reduce((a,c)=>a+c,0)+60)*(can(k[0],k[1])?1:4);};
+        const gr=R()<.5;const f=g.ball=gr?pick(['投','一','二','二','三','三','遊','遊']):pick(['左','中','右','左','中','右','二','遊','捕','一']);
+        if(R()<defs()*.32){o.E++;R0.er=false;if(b[2]){run(g,{...b[2],er:false});}b[2]=b[1];b[1]=b[0];b[0]=R0;msg=me(`${f}のエラーで出塁`);cell=f+'失';}
+        else if(gr&&b[0]&&g.outs<2&&R()<.27){out(g);out(g);if(g.outs<3&&b[2])run(g,b[2]);if(g.outs<3)b[2]=b[1];b[1]=b[0]=null;msg=me(`${f}ゴロ、ダブルプレー`);cell='併殺';}
+        else{const third=b[2]&&g.outs<2;out(g);
+          if(!gr&&third&&'左中右'.includes(f)&&R()<.75){run(g,b[2],id);b[2]=null;bs.ab--;msg=me(`${f}への犠牲フライ`);cell='犠飛';}
+          else if(gr){if(third&&R()<.45){run(g,b[2],id);b[2]=null;}
+            if(g.outs<3&&b[0]&&R()<.55){b[0]=R0;}else if(g.outs<3){if(b[1]&&!b[2]){b[2]=b[1];b[1]=null;}if(b[0]&&!b[1]){b[1]=b[0];b[0]=null;}}
+            msg=me(`${f}ゴロ`);cell=f+'ゴ';}
+          else{msg=me(`${f}${'左中右'.includes(f)?'へのフライ':'へのポップフライ'}`);cell=f+'飛';}}
+      }else{hit=true;t.H++;bs.h++;ps.h++;const f=pick(['左','中','右']);g.ball=f;
+        if(e==='hr'){bs.hr++;ps.hr++;const n=b.filter(Boolean).length;for(const i of [2,1,0])if(b[i]){run(g,b[i],id);b[i]=null;}run(g,R0,id);msg=me(n===3?'満塁ホームラン！':n?`${n+1}点ホームラン！`:'ソロホームラン！');cell='本';g.ball='HR'+f;}
+        else if(e==='t'){bs.t++;for(const i of [2,1,0])if(b[i]){run(g,b[i],id);b[i]=null;}b[2]=R0;msg=me(`${f}へのスリーベース！`);cell=f+'3';}
+        else if(e==='d'){bs.d++;for(const i of [2,1])if(b[i]){run(g,b[i],id);b[i]=null;}if(b[0]){if(R()<(g.outs===2?.6:.4))run(g,b[0],id);else b[2]=b[0];b[0]=null;}b[1]=R0;msg=me(`${f}へのツーベース！`);cell=f+'2';}
+        else{if(b[2]){run(g,b[2],id);b[2]=null;}if(b[1]){if(R()<(g.outs===2?.75:.55))run(g,b[1],id);else b[2]=b[1];b[1]=null;}if(b[0]){if(!b[2]&&R()<.3)b[2]=b[0];else b[1]=b[0];}b[0]=R0;msg=me(`${f}前ヒット`);cell=f+'安';}
+      }}
+  }
+  if(g.runs)msg+=`　${g.runs}点入りました`;
+  g.msg=msg;g.scored=g.runs>0;say(g,msg);(g.cells[id]=g.cells[id]||[]).push([g.inn,cell,hit]);
+  if(g.half&&g.inn>=9&&g.t[1].R>g.t[0].R){say(g,'サヨナラ！');g.msg+='　サヨナラ！';return finish(g);}
+  if(g.outs>=3)return endHalf(g);
+  if(!manual(g,1-g.half))autoPitch(g,false);
+}
+const manual=(g,s)=>g.watch&&S.handP&&g.t[s].ti===S.my;
+function endHalf(g){
+  g.outs=0;g.bases=[null,null,null];fixDef(g,g.half);
+  if(!g.half){if(g.inn>=9&&g.t[1].R>g.t[0].R)return finish(g);g.half=1;}
+  else{if(g.inn>=9&&g.t[0].R!==g.t[1].R)return finish(g);if(g.inn>=12&&!g.noDraw)return finish(g);g.half=0;g.inn++;}
+  g.line[g.half].push(0);
+  if(!g.half&&g.inn===1)g.line[0]=[0];
+  if(!manual(g,1-g.half))autoPitch(g,true);
+}
+function finish(g){
+  g.over=true;const [a,h]=g.t,d=a.R-h.R;
+  if(d){const W=d>0?a:h;let w=g.win;const sp=W.used[0];
+    if(w===sp&&st(g,sp).outs<15&&W.used.length>1)w=W.used.slice(1).sort((x,y)=>st(g,y).outs-st(g,x).outs)[0];
+    st(g,w).w=1;st(g,g.lose).l=1;g.win=w;const last=W.p;
+    if(last.id!==w&&(Math.abs(d)<=3&&last.outs>=3||last.outs>=9)){st(g,last.id).sv=1;g.sv=last.id;}}
+  say(g,`試合終了　${DATA[a.ti].n} ${a.R}－${h.R} ${DATA[h.ti].n}`);
+}
+function autoPlay(g){let n=0;while(!g.over&&n++<900)step(g);return g;}
+function book(g,reg){
+  if(reg)for(const id in g.st){const s=S.st[id]=S.st[id]||{...(P[id].bat?BS:PS)};for(const k in g.st[id])s[k]+=g.st[id][k];}
+  g.t.forEach((t,i)=>{const o=g.t[1-i];S.rot[t.ti]++;t.used.slice(1).forEach(id=>S.fat[id]=(S.fat[id]||0)+3+st(g,id).outs);
+    if(reg){const w=S.w[t.ti];w[t.R>o.R?0:t.R<o.R?1:2]++;w[3]+=t.R;w[4]+=o.R;}});
+}
+const rest=()=>{for(const k in S.fat){S.fat[k]-=4;if(S.fat[k]<=0)delete S.fat[k];}};
+function finishDay(mine){
+  if(S.js){const g=mine||autoPlay(jsGame());book(g,false);rest();const w=g.t[0].R>g.t[1].R?g.t[0].ti:g.t[1].ti;S.js.w[S.js.t.indexOf(w)]++;S.last=brief(g);return;}
+  for(const [a,h] of SCHED[S.day]){const g=mine&&mine.t[0].ti===a&&mine.t[1].ti===h?mine:autoPlay(mkGame(a,h));book(g,true);if(a===S.my||h===S.my)S.last=brief(g);}
+  rest();S.day++;
+}
+const brief=g=>({a:g.t[0].ti,h:g.t[1].ti,ar:g.t[0].R,hr:g.t[1].R,w:g.win,l:g.lose,s:g.sv});
+const pct=w=>w[0]+w[1]?w[0]/(w[0]+w[1]):0;
+const table=lg=>S.w.map((w,i)=>({i,w})).filter(x=>DATA[x.i].lg===lg).sort((a,b)=>pct(b.w)-pct(a.w)||(b.w[3]-b.w[4])-(a.w[3]-a.w[4]));
+const jsOver=()=>S.js&&Math.max(...S.js.w)>=4;
+function jsGame(){const n=S.js.w[0]+S.js.w[1],home=[0,0,1,1,1,0,0][n],g=mkGame(S.js.t[1-home],S.js.t[home]);g.noDraw=true;return g;}
+function myGame(){if(S.js)return S.js.t.includes(S.my)?jsGame():null;const m=SCHED[S.day].find(x=>x.includes(S.my));return mkGame(...m);}
+// ---------- 画面 ----------
+const dot=ti=>`<i class="dot" style="--tc:${DATA[ti].c}"></i>`,tn=ti=>dot(ti)+DATA[ti].n;
+const f3=x=>isFinite(x)?x.toFixed(3).replace(/^0/,''):'---',f2=x=>isFinite(x)?x.toFixed(2):'---';
+let tab='home',sel=null,timer=null,kind='b',ordKind='line',swapPos=false;
+function show(){
+  if(!S)return title();if(G)return gameView();
+  const tabs=[['home','つぎの試合'],['order','打順と投手'],['rank','順位'],['stat','成績']];
+  $('app').innerHTML=`<div class="row">${tabs.map(t=>`<button data-act="tab" data-v="${t[0]}" ${tab===t[0]?'class="main"':''}>${t[1]}</button>`).join('')}</div>`+({home,order,rank,stat}[tab])();
+}
+function title(){$('app').innerHTML=`<p>監督になって、143試合を戦います。選手の力は、2026年の実際の成績から決めています。</p><p class="big">チームを選んでください</p>${['C','P'].map(l=>`<h2>${l==='C'?'セ・リーグ':'パ・リーグ'}</h2><div class="teams">${DATA.map((T,i)=>T.lg===l?`<button data-act="team" data-v="${i}" style="--tc:${T.c}">${T.n}</button>`:'').join('')}</div>`).join('')}<p class="sub">ファンが作るような非公式のゲームです。球団やNPBとは関係ありません。全試合DH（指名打者）ありです。</p>`;}
+function lastBox(){const l=S.last;if(!l)return'';return `<div class="card"><div class="sub">前の試合</div><b>${tn(l.a)} ${l.ar}－${l.hr} ${tn(l.h)}</b>${l.ar!==l.hr?`<div class="sub">勝 ${esc(nameOf(l.w))}　負 ${esc(nameOf(l.l))}${l.s?`　S ${esc(nameOf(l.s))}`:''}</div>`:''}</div>`;}
+function home(){
+  const w=S.w[S.my],rk=table(DATA[S.my].lg).findIndex(x=>x.i===S.my)+1;
+  let h=`<div class="card"><div class="big">${tn(S.my)}　${rk}位</div>${w[0]}勝${w[1]}敗${w[2]}分　残り${143-S.day}試合</div>`;
+  if(S.day>=143&&!S.js){const a=table('C')[0].i,b=table('P')[0].i;
+    return h+`<div class="card"><div class="big">シーズン終了</div>優勝：${tn(a)}　${tn(b)}<p>${rk===1?'優勝おめでとうございます！':'おつかれさまでした。'}</p></div>${lastBox()}<div class="row"><button class="main" data-act="js">日本一をかけて戦う（4勝で決定）</button></div>`+again();}
+  if(S.js){const [a,b]=S.js.t;h+=`<div class="card"><div class="sub">日本一決定戦</div><div class="big">${tn(a)} ${S.js.w[0]}勝 － ${S.js.w[1]}勝 ${tn(b)}</div>${jsOver()?`<p class="big">日本一は ${tn(S.js.w[0]>=4?a:b)}！</p>`:''}</div>`;
+    if(jsOver())return h+lastBox()+again();
+    return h+lastBox()+`<div class="row">${S.js.t.includes(S.my)?'<button class="main" data-act="play">試合をはじめる</button>':''}<button data-act="skip" data-v="1">結果だけ見る</button></div>`;}
+  const [a,b]=SCHED[S.day].find(x=>x.includes(S.my)),sp=t=>nameOf(S.ord[t].pit[S.rot[t]%6]);
+  return h+`<div class="card"><div class="sub">第${S.day+1}戦　${DATA[b].n}のホーム</div><div class="big">${tn(a)} 対 ${tn(b)}</div>先発：${esc(sp(a))} － ${esc(sp(b))}</div>
+  <div class="row"><button class="main" data-act="play">試合をはじめる</button></div><div class="row"><button data-act="skip" data-v="1">1試合とばす</button><button data-act="skip" data-v="10">10試合とばす</button><button data-act="skip" data-v="143">最後まで</button></div>${lastBox()}${again()}`;
+}
+const again=()=>`<div class="row"><button data-act="reset">はじめからやり直す</button></div>`;
+function rank(){return ['C','P'].map(l=>{const t=table(l),z=t[0].w;return `<h2>${l==='C'?'セ・リーグ':'パ・リーグ'}</h2><div class="scroll"><table><tr><th></th><th>チーム</th><th>勝</th><th>敗</th><th>分</th><th>勝率</th><th>差</th><th>得点</th><th>失点</th></tr>${t.map((x,i)=>`<tr class="${x.i===S.my?'me':''}"><td>${i+1}</td><td class="n">${tn(x.i)}</td><td>${x.w[0]}</td><td>${x.w[1]}</td><td>${x.w[2]}</td><td>${f3(pct(x.w))}</td><td>${i?((z[0]-x.w[0]+x.w[1]-z[1])/2).toFixed(1):'－'}</td><td>${x.w[3]}</td><td>${x.w[4]}</td></tr>`).join('')}</table></div>`;}).join('');}
+const real=id=>{const p=P[id];return p.bat?`${f3(p.h/p.ab)} ${p.c.hr}本`:`防${f2(p.er*27/p.outs)}`;};
+function order(){
+  const o=S.ord[S.my],b=ordKind==='line';let h=`<div class="row"><button data-act="ok" data-v="line" ${b?'class="main"':''}>打順</button><button data-act="ok" data-v="pit" ${b?'':'class="main"'}>投手</button><button data-act="auto">おまかせに戻す</button></div><p class="sub">2人を順番に押すと、入れかわります。右の「直す」で名前や力を変えられます。</p>`;
+  const tr=(id,i,lab)=>`<tr data-act="pick" data-v="${i}" class="${sel===i?'sel':''}"><td>${lab}</td><td class="n">${esc(nameOf(id))}</td><td>${P[id].hand}</td><td>${real(id)}</td>${b?`<td>${Object.keys(P[id].pos).join('')||'－'}</td>`:`<td>${P[id].g}登板</td>`}<td><button data-act="edit" data-v="${id}">直す</button></td></tr>`;
+  if(b){h+=`<div class="row"><button data-act="sp">${swapPos?'今：守備だけ入れかえる':'今：打順を入れかえる'}（押すと切りかえ）</button></div>`;const be=bench();h+=`<div class="scroll"><table><tr><th>打順</th><th>名前</th><th>打</th><th>2026年</th><th>守れる</th><th></th></tr>${o.line.map((x,i)=>tr(x[0],i,`${i+1} ${x[1]}${can(x[0],x[1])?'':'⚠'}`)).join('')}${be.map((id,i)=>tr(id,9+i,'控え')).join('')}</table></div>`;}
+  else h+=`<div class="scroll"><table><tr><th>役目</th><th>名前</th><th>投</th><th>2026年</th><th></th><th></th></tr>${o.pit.map((id,i)=>tr(id,i,i<6?`先発${i+1}`:i===6?'抑え':'中継ぎ')).join('')}</table></div>`;
+  return h;
+}
+const bench=()=>{const l=S.ord[S.my].line;return DATA[S.my].b.map((_,i)=>S.my*100+i).filter(i=>!l.some(x=>x[0]===i));};
+function swap(a,b){const o=S.ord[S.my];if(ordKind==='pit'){[o.pit[a],o.pit[b]]=[o.pit[b],o.pit[a]];return;}
+  if(a>b)[a,b]=[b,a];if(a>=9)return;const l=o.line;if(b>=9)l[a][0]=bench()[b-9];else if(swapPos)[l[a][1],l[b][1]]=[l[b][1],l[a][1]];else[l[a],l[b]]=[l[b],l[a]];}
+function stat(){
+  const lg=DATA[S.my].lg,ids=Object.keys(S.st).map(Number),b=kind!=='p',mine=kind==='m',played=Math.max(1,S.day);
+  let h=`<div class="row">${[['b','打率ランキング'],['p','防御率ランキング'],['m','自分のチーム']].map(x=>`<button data-act="kind" data-v="${x[0]}" ${kind===x[0]?'class="main"':''}>${x[1]}</button>`).join('')}</div>`;
+  if(!ids.length)return h+'<p>まだ試合をしていません。</p>';
+  const bt=l=>`<div class="scroll"><table><tr><th></th><th>名前</th><th>打率</th><th>試</th><th>打数</th><th>安</th><th>本</th><th>打点</th><th>盗</th></tr>${l.map((id,i)=>{const s=S.st[id];return`<tr class="${P[id].ti===S.my&&!mine?'me':''}"><td>${i+1}</td><td class="n">${dot(P[id].ti)}${esc(nameOf(id))}</td><td>${f3(s.h/s.ab)}</td><td>${s.g}</td><td>${s.ab}</td><td>${s.h}</td><td>${s.hr}</td><td>${s.rbi}</td><td>${s.sb}</td></tr>`;}).join('')}</table></div>`;
+  const pt=l=>`<div class="scroll"><table><tr><th></th><th>名前</th><th>防御率</th><th>試</th><th>勝</th><th>敗</th><th>S</th><th>回</th><th>三振</th></tr>${l.map((id,i)=>{const s=S.st[id];return`<tr class="${P[id].ti===S.my&&!mine?'me':''}"><td>${i+1}</td><td class="n">${dot(P[id].ti)}${esc(nameOf(id))}</td><td>${f2(s.er*27/s.outs)}</td><td>${s.g}</td><td>${s.w}</td><td>${s.l}</td><td>${s.sv}</td><td>${Math.floor(s.outs/3)}${s.outs%3?'.'+s.outs%3:''}</td><td>${s.so}</td></tr>`;}).join('')}</table></div>`;
+  const avg=(x,y)=>S.st[y].h/S.st[y].ab-S.st[x].h/S.st[x].ab,era=(x,y)=>S.st[x].er/S.st[x].outs-S.st[y].er/S.st[y].outs;
+  if(mine){const m=ids.filter(i=>P[i].ti===S.my);return h+bt(m.filter(i=>P[i].bat).sort((x,y)=>S.st[y].pa-S.st[x].pa))+'<h2>投手</h2>'+pt(m.filter(i=>!P[i].bat).sort((x,y)=>S.st[y].outs-S.st[x].outs));}
+  return h+['C','P'].sort((x)=>x===lg?-1:1).map(l=>`<h2>${l==='C'?'セ・リーグ':'パ・リーグ'}</h2>`+(b?bt(ids.filter(i=>P[i].bat&&DATA[P[i].ti].lg===l&&S.st[i].pa>=played*3.1).sort(avg).slice(0,15)):pt(ids.filter(i=>!P[i].bat&&DATA[P[i].ti].lg===l&&S.st[i].outs>=played*3*(played<20?.3:.9)).sort(era).slice(0,15)))).join('');
+}
+// ---------- 試合の画面 ----------
+function field(g){
+  const on=(i,x,y)=>`<rect x="${x-8}" y="${y-8}" width="16" height="16" transform="rotate(45 ${x} ${y})" fill="${g.bases[i]?'#b93a26':'#fffcf2'}" stroke="#22352c" stroke-width="1.5"/>${g.bases[i]?`<text x="${x}" y="${y-15}" text-anchor="middle" font-size="12" font-weight="700" fill="#22352c" stroke="#fffcf2" stroke-width="3" paint-order="stroke">${esc(nameOf(g.bases[i].id).slice(0,5))}</text>`:''}`;
+  let ball='';if(g.ball){const hr=g.ball.startsWith('HR'),k=g.ball.replace('HR',''),[x,y0]=SPOT[k],y=hr?y0-34:y0;ball=`<line x1="160" y1="196" x2="${x}" y2="${y}" stroke="#b93a26" stroke-width="1.5" stroke-dasharray="4 4"/><circle class="ball" cx="${x}" cy="${y}" r="5" fill="#fff" stroke="#b93a26" stroke-width="2" style="--dx:${160-x}px;--dy:${196-y}px"/>`;}
+  const O=[0,1,2].map(i=>`<circle cx="${20+i*17}" cy="205" r="6" fill="${i<g.outs?'#b93a26':'none'}" stroke="#22352c"/>`).join('');
+  return `<svg class="field" viewBox="0 0 320 222" role="img" aria-label="走者とアウトの数"><rect width="320" height="222" fill="#e6ecd9"/><path d="M160 200 L22 74 Q160 -46 298 74Z" fill="#c3d8b8" stroke="#2f6b4a" stroke-width="2"/><path d="M160 200 L96 142 L160 84 L224 142Z" fill="#ecdcb8" stroke="#22352c"/><circle cx="160" cy="146" r="7" fill="#fffcf2" stroke="#22352c"/>${on(0,224,142)}${on(1,160,84)}${on(2,96,142)}<path d="M153 194h14v7l-7 6-7-6z" fill="#fffcf2" stroke="#22352c"/>${ball}${O}<text x="12" y="190" font-size="12" fill="#22352c">アウト</text></svg>`;
+}
+function board(g){const n=Math.max(9,g.line[0].length);return `<div class="scroll"><table><tr><th></th>${Array.from({length:n},(_,i)=>`<th>${i+1}</th>`).join('')}<th>計</th><th>安</th><th>失</th></tr>${g.t.map((t,s)=>`<tr class="${t.ti===S.my?'me':''}"><td class="n">${tn(t.ti)}</td>${Array.from({length:n},(_,i)=>`<td>${g.line[s][i]??''}</td>`).join('')}<td><b>${t.R}</b></td><td>${t.H}</td><td>${t.E}</td></tr>`).join('')}</table></div>`;}
+function gameView(){
+  const g=G,my=g.t[0].ti===S.my?0:1,att=g.half===my,t=g.t[g.half],o=g.t[1-g.half],id=t.line[t.idx][0],p=o.p,s=g.st[id]||BS;
+  const tired=p.bf-limit(p),cond=tired>3?'つかれています':tired>-4?'少しつかれてきました':'元気です';
+  let c;
+  if(g.over)c=`<div class="row"><button class="main" data-act="end">試合をおえる</button></div>`;
+  else if(timer)c=`<div class="row"><button class="main" data-act="stop">止めて、さいはいする</button></div>`;
+  else{const r=g.bases.some(Boolean);
+    c=`<div class="row"><button class="main" data-act="go">${att?'まかせて打たせる':'ふつうに投げる'}</button></div><div class="row">${att?`<button data-act="go" data-o="swing">強く振る</button><button data-act="go" data-o="wait">よく見る</button><button data-act="go" data-o="bunt" ${r&&g.outs<2?'':'disabled'}>バント</button><button data-act="go" data-o="steal" ${g.bases[0]&&!g.bases[1]?'':'disabled'}>盗塁</button><button data-act="ph" ${t.bench.length?'':'disabled'}>代打</button>`:`<button data-act="go" data-p="care">ていねいに投げる</button><button data-act="go" data-p="ibb">敬遠</button><button data-act="pc">投手をかえる</button>`}</div>
+    <div class="row"><button data-act="flow">つづけて見る</button><button data-act="fin">最後までとばす</button></div><label class="sub"><input type="checkbox" data-act="hand" ${S.handP?'checked':''}> 投手の交代は、全部自分で決める</label>`;}
+  const n=Math.max(9,g.line[0].length),mt=g.t[my];
+  $('app').innerHTML=board(g)+`<div class="call ${g.scored?'score':''}" aria-live="polite">${esc(g.msg||'プレイボール！')}</div>${field(g)}<p style="margin:8px 0;text-align:center"><b>${g.over?'試合終了':`${g.inn}回${g.half?'裏':'表'}　${DATA[t.ti].n}の攻撃`}</b></p>
+  <div class="duel"><div class="card"><div class="sub">${t.idx+1}番打者</div><b>${esc(nameOf(id))}</b><div class="sub">2026年 ${real(id)}<br>今日 ${s.ab}打数${s.h}安打</div></div><div class="card"><div class="sub">投手</div><b>${esc(nameOf(p.id))}</b><div class="sub">2026年 ${real(p.id)}<br>${p.bf}人目　${cond}</div></div></div>${c}
+  <h2>スコアブック（${DATA[S.my].n}）</h2><div class="scroll"><table class="cells"><tr><th>打者</th>${Array.from({length:n},(_,i)=>`<th>${i+1}</th>`).join('')}</tr>${mt.line.map((x,i)=>`<tr><td class="n">${i+1} ${esc(nameOf(x[0]))}</td>${Array.from({length:n},(_,k)=>{const q=(g.cells[x[0]]||[]).filter(z=>z[0]===k+1);return`<td class="${q.some(z=>z[2])?'hit':''}">${q.map(z=>z[1]).join(' ')}</td>`;}).join('')}</tr>`).join('')}</table></div>
+  <h2>これまでの流れ</h2><div class="card log">${[...g.log].reverse().map(x=>`<p>${esc(x)}</p>`).join('')||'まだありません'}</div>`;
+}
+const halt=()=>{clearInterval(timer);timer=null;};
+function choose(ttl,ids,act,note){$('dlg').innerHTML=`<b>${ttl}</b><div class="scroll"><table>${ids.map(i=>`<tr><td class="n">${esc(nameOf(i))}</td><td>${P[i].hand}</td><td>${real(i)}</td><td>${note(i)}</td><td><button data-act="${act}" data-v="${i}">えらぶ</button></td></tr>`).join('')}</table></div><div class="row"><button data-act="close">やめる</button></div>`;$('dlg').showModal();}
+const ACT={
+  team(v){newSeason(+v);tab='home';save();},tab(v){tab=v;sel=null;},kind(v){kind=v;},ok(v){ordKind=v;sel=null;},sp(){swapPos=!swapPos;sel=null;},
+  auto(){S.ord[S.my]=autoOrder(S.my);sel=null;save();},
+  pick(v){v=+v;if(sel===null)sel=v;else{if(sel!==v)swap(sel,v);sel=null;save();}},
+  play(){G=myGame();G.watch=true;},
+  go(_,d){step(G,d.o,d.p);},
+  flow(){timer=setInterval(()=>{step(G);if(G.over)halt();show();},1100);step(G);},stop(){halt();},
+  fin(){G.watch=false;autoPitch(G,false);autoPlay(G);},hand(){S.handP=!S.handP;save();},
+  ph(){const t=G.t[G.half];choose('代打をえらぶ',[...t.bench].sort((a,b)=>val(b)-val(a)),'ph2',i=>Object.keys(P[i].pos).join(''));return true;},
+  ph2(v){$('dlg').close();pinch(G,G.half,+v);G.msg=`代打、${nameOf(+v)}`;G.ball=null;},
+  pc(){const b=bullpen(G,1-G.half);if(!b.length){G.msg='もう投げられる投手がいません';return;}choose('投手をえらぶ',b,'pc2',i=>(S.fat[i]||0)>=9?'つかれ':'元気');return true;},
+  pc2(v){$('dlg').close();setP(G,1-G.half,+v);G.msg=`投手、${nameOf(+v)}にかわります`;G.ball=null;say(G,G.msg);},
+  close(){$('dlg').close();},
+  end(){finishDay(G);G=null;tab='home';save();},
+  skip(v){for(let i=0;i<+v;i++){if(S.js?jsOver():S.day>=143)break;finishDay();}save();},
+  js(){S.js={t:[table('C')[0].i,table('P')[0].i],w:[0,0]};save();},
+  reset(){$('dlg').innerHTML='<b>今のシーズンを消して、はじめからにしますか？</b><p class="sub">直した選手の名前や力は残ります。</p><div class="row"><button data-act="reset2">消してはじめる</button><button data-act="close">やめる</button></div>';$('dlg').showModal();return true;},
+  reset2(){$('dlg').close();const e=S.edit;title();S={edit:e};pending=true;},
+  edit(v){const e=S.edit[v]||{hit:0,pow:0},b=P[v].bat,sl=(k,l)=>`<label class="f">${l}<input type="range" min="-5" max="5" value="${e[k]}" id="e_${k}"></label>`;$('dlg').innerHTML=`<b>選手を直す</b><label class="f">名前<input type="text" id="e_name" maxlength="12" value="${esc(nameOf(v))}"></label>${sl('hit',b?'ヒットを打つ力':'ヒットをふせぐ力')}${sl('pow',b?'ホームランの力':'ホームランをふせぐ力')}<p class="sub">まん中が、2026年の成績どおりです。</p><div class="row"><button class="main" data-act="edit2" data-v="${v}">決める</button><button data-act="edit3" data-v="${v}">もとに戻す</button><button data-act="close">やめる</button></div>`;$('dlg').showModal();return true;},
+  edit2(v){S.edit[v]={name:$('e_name').value.trim()||P[v].name,hit:+$('e_hit').value,pow:+$('e_pow').value};RC={};$('dlg').close();save();},
+  edit3(v){delete S.edit[v];RC={};$('dlg').close();save();}
+};
+let pending=false;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(pending&&a!=='team')return;if(ACT[a](b.dataset.v,b.dataset))return;if(a==='reset2')return;pending=false;show();if(['tab','play','end','team'].includes(a))scrollTo(0,0);});
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ord)S=s;}catch(e){}
+show();
+// ---------- 左上のオレンジのキャラクター ----------
+(function(){const g=$('cc').getContext('2d'),q=4;function draw(now){const f=Math.floor(now/230)%4,hop=f%2?-1:0,B=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x*q,(y+hop)*q,w*q,h*q);};g.clearRect(0,0,48,52);const c='#d97757';B(2,3,8,6,c);B(1,5,10,2,c);B(4,5,1,1,'#222');B(7,5,1,1,'#222');[2,4,7,9].forEach((x,i)=>B(x,9,1,(f+i)%2?2:1,c));}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)draw(0);else setInterval(()=>draw(performance.now()),230);})();
+</script>
+</body>
+</html>
