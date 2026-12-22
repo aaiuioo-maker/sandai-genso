@@ -47,6 +47,8 @@ dialog{border:1px solid var(--line);border-radius:8px;background:var(--paper);co
 label.f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}label.f input[type=text]{width:60%;padding:8px}label.f input[type=range]{width:50%}
 .srt{padding:6px 7px;font-size:13px;min-height:36px;white-space:nowrap}.scroll td.key{font-weight:700;background:var(--soft)}.srt.on{background:#2f6b4a;color:#fff}
 .slot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.slot.on{border:2px solid var(--green)}.sb{display:flex;gap:6px;align-items:center}
+#op{position:fixed;inset:0;z-index:50;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}#op canvas{display:block}#op .ops{position:absolute;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.6)}
+.opb{position:absolute;left:0;right:0;bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:center}.opb button{width:min(320px,82vw);font-weight:700}.opb .main{background:#f0c234;border-color:#f0c234;color:#17171a}.opb .opq{background:rgba(0,0,0,.6);color:#fff;border-color:rgba(255,255,255,.6)}
 </style>
 </head>
 <body>
@@ -123,7 +125,7 @@ function openSlot(n){slot=n;try{localStorage.setItem('saihai-slot',n);}catch(e){
 function slots(picking){ // picking=チームをえらぶ画面
   return `<h2>セーブデータ</h2>${[1,2,3].map(n=>{const s=readSlot(n),me=n===slot,w=s&&s.w[s.my];
     const b=s?(me&&!picking?'<b>いま使っています</b>':`<button data-act="slot" data-v="${n}">つづける</button>`)+(picking?'':`<button data-act="del" data-v="${n}">消す</button>`):me?'<b>ここに作ります</b>':`<button data-act="slot" data-v="${n}">ここに作る</button>`;
-    return `<div class="card slot${me?' on':''}"><div><b>データ${n}</b>　${s?`${tn(s.my)}<div class="sub">${s.day}試合　${w[0]}勝${w[1]}敗${w[2]}分${s.js?'　日本一決定戦':''}</div>`:'<span class="sub">まだありません</span>'}</div><div class="sb">${b}</div></div>`;}).join('')}`;
+    return `<div class="card slot${me?' on':''}"><div><b>データ${n}</b>　${s?`${tn(s.my)}<div class="sub">${s.day}試合　${w[0]}勝${w[1]}敗${w[2]}分${s.js?'　日本一決定戦':''}</div>`:'<span class="sub">まだありません</span>'}</div><div class="sb">${b}</div></div>`;}).join('')}<div class="row"><button data-act="op">オープニングを見る</button></div>`;
 }
 const BS={g:0,pa:0,ab:0,h:0,d:0,t:0,hr:0,rbi:0,sb:0,bb:0,so:0},PS={g:0,w:0,l:0,sv:0,outs:0,h:0,hr:0,bb:0,so:0,er:0};
 const st=(g,id)=>g.st[id]||(g.st[id]={...(P[id].bat?BS:PS)});
@@ -411,8 +413,8 @@ function park(ti){ // 球場の動かないところは、1回だけかいて取
   const v={bg:o,CROWD,SECT,lamps:pk.roof?[]:[[-62,118],[62,118]],far:a=>{const i=Math.max(0,Math.min(24,Math.round((a*180/Math.PI+45)/3.75)));return FENCE[i][2];}};
   parks.set(ti,v);if(parks.size>3)parks.delete(parks.keys().next().value);return v;
 }
-function party(q,col,{lamps,CROWD,SECT}){ // ホームランのとき：夜になって、観客席に光の波が走る。q=はじまってからの秒
-  const c=CX,e=cl(q/.6),lt=shade(col,.5);
+function party(q,col,{lamps,CROWD,SECT},c=CX){ // ホームランのとき：夜になって、観客席に光の波が走る。q=はじまってからの秒
+  const e=cl(q/.6),lt=shade(col,.5);
   c.fillStyle=`rgba(10,18,46,${.62*e})`;c.fillRect(-10,-UP-10,740,570+UP);
   for(const [x,y] of lamps){const b=pj(x,y,37),g=c.createRadialGradient(b[0],b[1]-15,8,b[0],b[1]-15,120);g.addColorStop(0,`rgba(255,250,215,${.75*e})`);g.addColorStop(1,'rgba(255,250,215,0)');c.fillStyle=g;c.fillRect(b[0]-120,b[1]-135,240,240);c.fillStyle=`rgba(255,253,235,${e})`;for(let i=0;i<18;i++)c.fillRect(b[0]-41+i%6*14,b[1]-30+Math.floor(i/6)*11,11,8);}
   for(let i=0;i<6;i++){const u=q-.5-i*.75;if(u<0||u>1.5)continue;const x=[140,585,180,545,120,600][i],y=[-58,-66,-84,-80,-70,-56][i],R0=62*(1-Math.pow(1-cl(u/.9),3));c.globalAlpha=1-cl((u-.6)/.9);for(let k=0;k<28;k++){const a=k*Math.PI/14,d=R0*(k%2?1:.62);c.fillStyle=k%2?lt:'#ffe08a';c.fillRect(x+Math.cos(a)*d-2,y+Math.sin(a)*d+u*u*9-2,4,4);}}
@@ -700,6 +702,7 @@ const ACT={
   skip(v){for(let i=0;i<+v;i++){if(S.js?jsOver():S.day>=143)break;finishDay();}save();},
   js(){S.js={t:[table('C')[0].i,table('P')[0].i],w:[0,0]};save();},
   reset(){$('dlg').innerHTML=`<b>データ${slot}の今のシーズンを消して、はじめからにしますか？</b><p class="sub">直した選手の名前や力は残ります。</p><div class="row"><button data-act="reset2">消してはじめる</button><button data-act="close">やめる</button></div>`;$('dlg').showModal();return true;},
+  op(){Opening.open(true);return true;},
   slot(v){openSlot(+v);},
   del(v){const s=readSlot(+v);if(!s)return;$('dlg').innerHTML=`<b>データ${v}（${DATA[s.my].n}、${s.day}試合）を消しますか？</b><p class="sub">直した選手の名前や力も消えます。もとには戻せません。</p><div class="row"><button data-act="del2" data-v="${v}">消す</button><button data-act="close">やめる</button></div>`;$('dlg').showModal();return true;},
   del2(v){$('dlg').close();try{localStorage.removeItem(slotKey(+v));}catch(e){}if(+v===slot)openSlot(slot);},
@@ -709,7 +712,7 @@ const ACT={
   edit3(v){delete S.edit[v];RC={};$('dlg').close();save();}
 };
 let pending=false;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(pending&&a!=='team'&&a!=='slot')return;if(pend){reveal();if(a==='go')return;}if(ACT[a](b.dataset.v,b.dataset))return;if(a==='reset2')return;pending=false;show();if(['tab','play','end','team','slot'].includes(a))scrollTo(0,0);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(pending&&a!=='team'&&a!=='slot'&&a!=='op')return;if(pend){reveal();if(a==='go')return;}if(ACT[a](b.dataset.v,b.dataset))return;if(a==='reset2')return;pending=false;show();if(['tab','play','end','team','slot'].includes(a))scrollTo(0,0);});
 S=readSlot(slot);
 show();
 // ---------- 音楽と効果音（このゲームのために作った曲。音のファイルは使わず、その場で鳴らす） ----------
@@ -793,5 +796,6 @@ document.addEventListener('click',()=>{wake();if(!pend)cue();});
 document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else if(vol)AC.resume();});
 sndLabel();
 </script>
+<script src="opening.js?v=2"></script>
 </body>
 </html>
