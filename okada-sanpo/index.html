@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="研究所さんぽ">
+<meta name="theme-color" content="#b9d3ea">
+<link rel="apple-touch-icon" href="icon-180.png?v=1">
+<link rel="manifest" href="okada-sanpo.webmanifest?v=1">
+<title>岡田茂吉研究所さんぽ</title>
+<style>
+:root{--ink:#22302c;--panel:rgba(252,253,250,.86);--solid:#fbfcf8;--line:rgba(40,70,60,.18);--on:#2f6b4f;--sh:0 1px 2px rgba(15,30,25,.16),0 6px 20px rgba(15,30,25,.16)}
+@media (prefers-color-scheme:dark){:root{--ink:#eef4ef;--panel:rgba(28,38,35,.82);--solid:#1f2a27;--line:rgba(220,240,230,.16);--on:#3d8363}}
+html,body{margin:0;height:100%;overflow:hidden;background:#b9d3ea;color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;-webkit-user-select:none;user-select:none}
+[hidden]{display:none!important}
+canvas{display:block}body>canvas{touch-action:none;position:fixed;inset:0}
+button{font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+#top{position:fixed;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+#right{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;pointer-events:auto}
+.b,#room{font-size:15px;font-weight:700;line-height:1.3;padding:11px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--sh);white-space:nowrap}
+#goBtn,#tour{background:var(--on);border-color:transparent;color:#fff}
+#mini{position:fixed;left:14px;top:calc(68px + env(safe-area-inset-top));width:116px;height:116px;padding:4px;border:0;border-radius:18px;background:var(--solid);box-shadow:var(--sh)}
+#mini canvas{width:108px;height:108px;border-radius:14px}
+#hint{position:fixed;left:16px;right:16px;bottom:calc(172px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100vw - 32px);box-sizing:border-box;text-align:center;font-size:15px;font-weight:700;line-height:1.5;padding:8px 18px;border-radius:14px;background:rgba(20,34,30,.68);color:#fff;pointer-events:none;transition:opacity .4s}
+#hint.off{opacity:0}
+#tour{position:fixed;right:14px;bottom:calc(20px + env(safe-area-inset-bottom))}
+#pad{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,64px);gap:7px;touch-action:none}
+#pad button{font-size:22px;border-radius:20px;background:rgba(252,253,250,.62);color:#22302c;border:1px solid rgba(255,255,255,.6);box-shadow:var(--sh);touch-action:none;padding:0}
+#pad button.on{background:var(--on);color:#fff}
+#pad .f{grid-column:2;grid-row:1}#pad .l{grid-column:1;grid-row:2}#pad .k{grid-column:2;grid-row:2}#pad .r{grid-column:3;grid-row:2}
+#ring{position:fixed;width:44px;height:44px;margin:-22px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 6px rgba(0,0,0,.5);pointer-events:none;opacity:0}
+#ring.go{animation:ring .6s ease-out}@keyframes ring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.3)}}
+.sheet{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(15,25,22,.42)}.sheet.on{display:flex}
+.box{width:100%;max-width:560px;box-sizing:border-box;max-height:86vh;overflow:auto;padding:16px 18px calc(18px + env(safe-area-inset-bottom));background:var(--solid);border-radius:24px 24px 0 0}
+.box h2{font-size:15px;margin:16px 0 8px}.box h2:first-child{margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#tourBox{display:grid}
+.grid button,#tourBox button{font-size:16px;font-weight:700;padding:12px 8px;border-radius:14px;background:color-mix(in srgb,var(--ink) 7%,transparent);border:0}
+.grid button:hover{background:color-mix(in srgb,var(--on) 22%,transparent)}
+#tourBox button{background:var(--on);color:#fff}
+small{display:block;font-size:13px;font-weight:400;margin-top:3px;opacity:.85}
+.x{width:100%;margin-top:14px;font-size:16px;padding:12px;border-radius:14px;background:transparent;border:1px solid var(--line)}
+#mapSheet .box{max-width:900px}#bigMap{display:block;margin:auto;width:min(100%,calc((86dvh - 140px)*1.2));height:auto;border-radius:14px;cursor:pointer}
+#fade{position:fixed;inset:0;z-index:10;background:#101816;opacity:0;pointer-events:none;transition:opacity .26s}#fade.on{opacity:1}
+#load{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#a9c8e6,#e9f0ea 60%,#9dbb78 60.2%,#7fa35c);color:#1f2d28;font-size:15px;text-align:center;transition:opacity .8s}
+#load b{font-size:25px;letter-spacing:.06em}#load i{width:120px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#2f6b4f,transparent) 0/60px 4px no-repeat rgba(40,70,60,.18);animation:ld 1.2s ease-in-out infinite alternate}@keyframes ld{to{background-position:60px 0}}
+#load.done{opacity:0;pointer-events:none}
+@media (max-width:560px){.b,#room{font-size:14px;padding:10px 11px}#room{position:fixed;left:14px;top:calc(138px + env(safe-area-inset-top))}#mini{top:calc(12px + env(safe-area-inset-top))}#top{left:138px}#hint{bottom:calc(166px + env(safe-area-inset-bottom))}#tour{bottom:calc(210px + env(safe-area-inset-bottom))}}
+@media (max-height:480px){#pad{left:auto;right:14px;transform:none;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px)}#hint{bottom:14px}#tour{right:auto;left:14px}}
+@media (prefers-reduced-motion:reduce){#ring.go,#load i{animation:none}}
+.shot>:not(canvas){display:none!important}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="top"><span id="room">入口の道</span><span id="right"><button class="b" id="sndBtn" aria-label="音のあり・なし">音あり</button><button class="b" id="runBtn" aria-label="歩く速さ">ふつう</button><button class="b" id="skyBtn" aria-label="景色をかえる">夏の晴れ</button><button class="b" id="goBtn">行き先</button></span></div>
+<button id="mini" aria-label="地図を大きくする"><canvas width="216" height="216"></canvas></button>
+<div id="hint" class="off"></div>
+<button class="b" id="tour" hidden>■ 散歩をとめる</button>
+<div id="pad" aria-label="歩くボタン">
+  <button class="f" data-k="f" aria-label="前へ">▲</button>
+  <button class="l" data-k="l" aria-label="左を向く">◀</button>
+  <button class="k" data-k="b" aria-label="後ろへ">▼</button>
+  <button class="r" data-k="r" aria-label="右を向く">▶</button>
+</div>
+<div id="ring"></div>
+<div class="sheet" id="skySheet"><div class="box"><h2>景色をえらぶ</h2><div class="grid" id="skyList"></div><button class="x">閉じる</button></div></div>
+<div class="sheet" id="goSheet"><div class="box"><div id="tourBox"></div><h2>歩いて行く</h2><div class="grid" id="placeList"></div><h2>写真と同じ場所に立つ</h2><div class="grid" id="photoList"></div><button class="x">閉じる</button></div></div>
+<div class="sheet" id="mapSheet"><div class="box"><h2>行きたい場所を押すと、歩いて行きます</h2><canvas id="bigMap" width="1600" height="1328"></canvas><button class="x">閉じる</button></div></div>
+<div id="fade"></div>
+<div id="load"><b>岡田茂吉研究所さんぽ</b><span>じゅんびをしています…</span><i></i></div>
+<script>if(new URLSearchParams(location.search).has('shot'))document.body.classList.add('shot')</script>
+<script type="module" src="main.js?v=1"></script>
+</body>
+</html>
