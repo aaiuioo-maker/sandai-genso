@@ -1,0 +1,30 @@
+1 machi genkan otoko.hanasu obaa.hanasu< | mura genkan sumaho obaa.te otoko.ojigi koyomi:5分/ほど
+3 mura genkan otoko.ojigi obaa.kangae< card
+4 mura genkan otoko.hanasu obaa.te< hikari | mura genkan otoko.komaru obaa.ikari< batsu
+6 mura hana hanabatake otoko.hanasu obaa.te
+7 mura yasai daikon onna.hanasu haha.kangae
+8 ima ocha obaa.te sofa otoko.kangae
+10 mura/asa hana obaa.te
+11 hanazono meishu.te hana hasami | mura hana onna.hanasu obaa.banzai
+12 mura yasai haha.te
+13 tanbo nae noufu.hataraku yasai otoko.hanasu
+14 ima haha.kanashii ocha
+15 ima haha.hanasu otoko.kangae mimi | ima haha.te otoko.ojigi batsu hon
+17 mura/yoru otoko.kangae ame | mura/asa otoko.miageru hikari hon obaa.te
+18 mura shinzo nae obaa.te otoko.hanasu | washitsu/yoru otoko.hanasu techo kagami tokei fuda:30秒
+20 mura genkan otoko.ojigi sumaho obaa.te< suuji:3分:みじかい動画
+21 mura card qr onna.te obaa.te sumaho
+23 mura genkan otoko3.komaru batsu
+24 mura genkan otoko3 onna.ojigi maru
+25 mura genkan haha.komaru tokei
+26 mura genkan haha otoko.te card
+27 mura genkan ojii.kangae hatena
+28 mura ojii.te otoko.hanasu card fuda:正直に答える
+29 mura genkan obaa.inoru butsuzo*0.6
+30 mura obaa.te onna.ojigi maru shinzo
+31 mura/kumori genkan otoko2.kanashii kusuri
+32 ima otoko2.hanasu onna.kangae mimi | byoshitsu isha.te otoko2.te
+34 byoshitsu kusuri isha.hanasu otoko.kangae bikkuri | kaigi batsu kuchi otoko.komaru kusuri
+35 mura/kumori kaminari batsu obaa.komaru otoko.kangae
+36 mura/yuu genkan otoko.ojigi obaa< | mura/yuu otoko.aruku> onna.aruku> taiyo
+37 mura/asa genkan otoko.te obaa.te< hana hikari kin:また会ってもいい

@@ -1,0 +1,79 @@
+2 hall kaicho.hanasu mure:12.ushiro | tera/yuu taishi.inoru kannon hasu kin:菩薩の国
+4 yoru2 bus hoshizora kaicho.te | hall mure:12.suwaru ame kaicho.ojigi fuda:平日の祭典
+5 nohara/kumori otoko.kangae hatena kareki | nohara/asa ki otoko.miageru onna.miageru fuda:根っこ
+6 kumo tenbin:理想/現実 otoko.kangae taiyo
+8 ima/yoru terebi:武器の輸出 kaicho.kangae juu | kaigi seijika.hanasu juu batsu fuda:落ちぶれていません
+9 umi/kumori tank missile seijika.yubi satsu ireihi*0.6@-2.8,-1
+10 koen ireihi batsu missile*0.6 trophy fuda:非核三原則
+11 kaigi chikyugi mure:8.te hata:jp hata:un
+12 kaigi hata:us hata:jp seijika.kangae amerika.yubi kaicho.komaru
+14 ima terebi:次の首相は？ graph otoko3.hanasu batsu
+15 kumo tobira hikari kaicho.yubi otoko.miageru onna.miageru
+16 hall kaicho.hanasu hatena mure:12.ushiro
+18 kyoto taishi kaicho.hanasu kofun*0.6 makimono fuda:飛鳥の150年 | sabaku/yuu katana samurai.ikari samurai.ikari< batsu
+19 nohara bus kaicho.aruku yama fuda:奈良・明日香
+20 tera2 kaicho.miageru bus*0.7 honoo*0.6 fuda:橘寺
+21 tera sanjunotou kaicho.miageru taishi.hanasu okyou fuda:法起寺
+22 tera kaidan taishi.hanasu mure:8.suwaru | tera/yuu kaidan kaicho.miageru sanjunotou hikari
+23 kyoto taishi hon:歴史 butsuzo canvas hato kaicho.yubi fuda:5つを語る
+25 yama/yuu taishi.kangae gouzoku.ikari samurai.ikari< katana | tera/yuu taishi.kanashii butsuzo fuda:四天王寺
+26 kyoto suiko.suwaru taishi.ojigi gouzoku fuda:20歳で摂政
+27 umi fune taishi.kangae nihon | yama/yuu gouzoku.ikari gouzoku.ikari< taishi.te fuda:国づくりの出発
+28 kyoto taishi.yubi makimono:十七条憲法 suiko mure:8 fuda:冠位十二階
+30 kyoshitsu hon:論語と算盤 kondo*0.5 pasokon canvas | toshokan hon:論語と算盤 daiku.hanasu soroban
+31 toshokan hon:論語 soroban meijin.hanasu
+32 =
+33 kumo hon:論語 shinzo hikari meijin.inoru fuda:理想・真善美
+34 shoten soroban okane otoko fuda:算盤
+35 shoten soroban okane gohan fuku fuda:現実・くらし
+36 yami hon:論語 soroban batsu otoko2.ikari | toshokan meijin.te hon:論語 soroban maru fuda:ふたつはひとつ
+37 nohara uma otoko.hashiru | nohara/asa uma otoko.te hikari maru fuda:馬に騎手がまたがる
+38 yama/asa pyramid3:理想/人/くらし taishi.yubi | kyoto/asa taishi.miageru taiyo
+40 kyoto taishi.suwaru makimono tsukue rousoku
+41 tera taishi.hanasu okyou mure:8.suwaru fuda:三経義疏
+42 tera kannon okyou:観音経 taishi.inoru kin:法華経
+43 tera taishi.yubi gojunotou mure:8.miageru fuda:見せて伝える
+44 nohara kofun noufu.miageru noufu.komaru | tera gojunotou kondo mure:10.banzai bikkuri | tera butsuzo kannon taishi suuji:約175cm:太子の背たけ
+45 tera kannon taishi obaa.inoru ojii.inoru | niwa taishi.te ikebana makimono:書 fuda:いけばなの祖
+46 butai canvas piano meshiazou geijutsu.hanasu hikari kin:芸術を通して伝わる
+48 kyoto taishi.yubi jiku:和をもって_貴しとなす mure:8.te koyomi:604年/
+49 kyoto gouzoku.ikari katana suiko taishi hatena | toshokan hon kaicho.kangae denkyu
+50 tera/asa taishi.te mure:10.inoru hasu kin:菩薩の国
+51 tera/asa butsuzo canvas hato taishi.hanasu fuda:仏法・芸術・平和
+52 tera/yoru honoo taishi.kanashii gouzoku.ikari | kyoto/yuu sou.ikari shinshu.ikari samurai.ikari< katana
+53 nohara/yuu nihon koujichuu*0.6 taishi.te kaicho.te fuda:やりかけの日本
+55 tera/yuu yumedono taishi.inoru kannon | yoru2 yumedono kannon hoshizora sunadokei suuji:1400年:時を待つ
+56 tera yumedono kannon meishu.inoru hikari | tera/kin kannon meishu.miageru tamashii
+57 kumo/kin taishi@-1.8,0 kannon@0,-0.6 meishu@1.8,0 kin:三位一体
+58 uchu chikyu meishu.te taishi@-2.2,0 yajirushi@0,0.8
+59 kumo/kin taishi@-1.8,0 meishu@1.8,0 fuda:めざす世界
+60 =
+61 kyoto taishi.te gojunotou*0.7
+62 kyoto/asa taishi.te sakura niji fuda:まほろば
+63 niwa meishu.te momiji
+64 tengoku meishu.te niji hanabatake fuda:地上天国
+65 tengoku tenshi mure:8.te | tatemono kaicho.hanasu baton hondo mure:8
+67 kaigi seijika.ikari tank dohyou kaicho.komaru | hall dohyou otoko3.ikari kaicho.kangae batsu
+68 hall dohyou kaicho.te onna.te fuda:信仰・芸術・平和
+69 uchu chikyu hoshi ko.miageru | uchu taiyo chikyu suuji:138億年:宇宙 suuji:45億年:地球 | nohara chikyu*0.6 ki inu ko.te haha.te
+70 kumo mure:10.miageru hikari fuda:人間を減らすな
+71 hanazono shinzo otoko.banzai obaa.banzai ko.hashiru fuda:健康をそこなうな
+72 nohara/asa otoko.te obaa ko.te kaidan fuda:より良い人になれ
+73 uchu chikyu hikari kami.te | machi/kumori dome seijika.kangae missile | kyoshitsu hakase.kanashii meijin.te fuda:許してください
+74 butai kashu.utau record batsu | butai piano ongaku.utau onpu hoshi kin:エバーグリーン
+76 mura/asa otoko.aruku kanebukuro sanagi | hanazono/asa otoko.miageru tenshi choucho
+77 yama taki sou.inoru batsu | daidokoro haha.te chichi.te ko fuda:いまいる場所で
+78 mura otoko.hanasu otoko3.ikari< genkan | mura/yuu otoko.hanasu obaa.te hikari kin:菩薩になる行
+79 nohara/yuu otoko.suwaru^ onna.aruku> isu kaicho.te
+80 kojo otoko.hataraku koyomi:お仕事/ haguruma
+81 hanazono/asa nae tenshi onna.miageru kaidan fuda:天使の種
+82 yuki kondo kyoukai kaicho.hanasu fuda:宗教の氷河期 | koen saigo tokei daiku.miageru
+84 umi samurai@-1.8,0 samurai@0,0 samurai@1.8,0 fune fuda:幕末の三舟
+85 kyoto shiro samurai.hanasu saigo.hanasu< te2 fuda:無血開城
+86 mura/asa fuji samurai.te ocha noufu.hataraku fuda:静岡のお茶
+87 kumo/kin meishu.hanasu katana batsu hato kin:無血革命
+89 hall kibidango otoko.te hatena kaicho.kangae
+90 tera taishi.te gojunotou mure:8.te | kumo taishi.inoru yajirushi meishu.inoru | tatemono/yuu meishu kaicho.miageru koyomi:昭和30年/1955年
+91 kumo/kin kaicho.te taishi hikari taiyo fuda:夢が現実を支配する
+92 koen museum ptower ireihi kaicho.hanasu | koen/asa museum shinzo mure:10.te kin:良心の証
+93 mura/yuu ojii.miageru obaa.miageru taiyo | kumo taishi yajirushi meishu | tatemono hondo mure:10.miageru kaicho.te

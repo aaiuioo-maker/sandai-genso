@@ -1,0 +1,68 @@
+2 koen museum ptower kaicho.hanasu | butai record piano ongaku.te | nohara hitsujis me hatena | kumo/kin nihon taiyo kin:天国に_いちばん近い国
+4 koen ptower nuno kaicho.miageru | kumo/kin kannon.inoru nuno yajirushi meishu.te kin:メシアたる王
+5 kojo geijutsu.hanasu kaicho.kangae< choukoku nuno
+6 kojo senpuki nuno shoumeiki geijutsu.yubi kaicho
+7 koen/asa ptower nuno kaicho.miageru geijutsu.miageru
+9 hall kaicho.hanasu mure:12.ushiro koyomi:3年前/から fuda:信者に忖度しない
+10 hall kaicho.ojigi mure:8 shita graph:down
+11 ima terebi:視聴率 shita otoko2.suwaru^ graph
+12 butai kaicho.te terebi batsu mure:8 fuda:ハードルは下げない
+13 hall kaicho.yubi chikyugi mure:12.ushiro hata:un fuda:社会の問題に正面から
+14 jinja otoko.kangae saisen omikuji | uchu chikyu otoko.miageru onna.miageru bikkuri
+16 tatemono omikuji batsu kaicho.hanasu suuji:100円:ころっと
+17 jinja omikuji:大吉 omikuji:凶 onna.komaru | tatemono hondo kaicho.te fuda:自分で解決してください
+18 washitsu meishu.hanasu kami.kangae@2,-0.6
+19 kumo/asa kami.te otoko.hataraku onna.hataraku hikari
+20 jinja otoko.inoru saisen kami.ikari@2,-0.8 fuda:あれも、これも…
+21 uchu kami.miageru chikyu mure:8 | hall kaicho.ojigi hikari koyomi:3年/たちました
+23 sabaku tank haikyo | machi/yoru robot missile graph nihon | kaigi seijika.ojigi amerika.te
+24 nohara ko.ojigi otoko2.te | nohara/asa ko.te ko2.te haha.te denkyu fuda:弱いものの勝ち方
+25 kaigi hata:us touhyou seijika.komaru kaicho.kangae | hall kaicho.hanasu mure:10.ushiro hatena fuda:わたしたちは何をする？
+27 machi zasshi fuku onna3.hashiru | sancho/asa kaicho.miageru ki ishi kin:本質を追う
+28 butai kashu.utau record koyomi:10年/続かない
+29 machi/yoru sumaho otoko2.hashiru> tokei batsu
+30 sancho kondo*0.6 sou.hashiru> kaicho.kangae
+31 kyoto inu kondo sou | tera kanban:標語 onna.aruku> otoko.aruku>
+32 tera/kumori kareki robot sou.komaru | uchu hoshi taiyo kaicho.miageru kin:普遍
+34 butai ongaku.te piano gakufu koyomi:1750年/ kaicho
+35 mura/yuu ongaku ohaka | butai geijutsu.te piano mure:8.te fuda:人気は息子たち
+36 toshokan gakufu geijutsu.banzai | butai geijutsu.te piano mure:12.utau koyomi:100年後/復活
+37 butai gakufu trophy piano kin:第九 kin:ミサ曲ロ短調
+38 uchu voyager record:1 chikyu*0.5
+39 ima kaicho.suwaru record onpu | daidokoro gohan pan kaicho.te fuda:バッハとモーツァルトが主食
+40 butai/kin maku hikari ongaku.te piano kin:本物は_いつか出番が来る
+42 yami meijin.te kinkai otoko2.banzai mekki mure:8
+43 shoten mise otoko3.hanasu okane mure:8 suuji:3つ:買わせる方法
+44 shoten present otoko3.banzai kanban:新発売！ onna.kangae
+45 shoten/yoru tokei otoko3.hanasu onna.komaru kanban:いまだけ！
+46 machi zasshi otoko3.banzai okane tenbin:罰金/もうけ
+47 byoshitsu zasshi terebi otoko.suwaru obaa.hanasu
+49 nohara/kumori hitsujis mise*0.6 otoko3.te okane terebi
+50 toshokan mushimegane okane tokei otoko.kangae hikari
+51 tanbo gohan kusuri otoko3.te^ fuda:食 fuda:医療
+52 byoshitsu isha.hanasu kusuri otoko.kangae
+53 sabaku tank okane otoko3 batsu | yami mure:10.kanashii honoo
+54 nohara hitsujis otoko3.te gohan mizu | nohara hitsujis me bikkuri fuda:まず「気づく」
+56 machi/kumori hitsujis me batsu biru | nohara hitsujis me hatena
+57 yama/asa hitsuji taki hanabatake ki ringo | nohara/asa otoko.te onna.te choucho inu hitsuji
+58 machi mure:8.aruku kareki | machi/asa nae otoko.miageru haha.te aka
+59 daidokoro sumaho robot otoko.komaru gohan batsu
+60 tanbo nae ine noufu.miageru ame@2.6,-1
+61 machi/yoru kuchi okane graph otoko.kangae | uchu hoshi mimi hikari otoko.inoru kin:宇宙の声
+62 tanbo pan otoko.miageru batsu | mura/yuu ojii.suwaru^ sunadokei hatena
+64 uchu hon flasco kondo*0.4 chikyu kaicho.hanasu fuda:教＝学問
+65 washitsu meishu.hanasu jiku:人は本然に_立ち返り_真理は行われ_善は栄え_悪は滅びる
+66 mori chikyu*0.6 otoko.suwaru^ inu hikari
+67 nohara haha.daku aka shinzo | nohara/asa ko.yubi hikari denkyu fuda:直感でわかる力
+68 nohara hitsujis hanabatake | mura/asa otoko.hataraku onna.hataraku hana ki kin:新文明の創造
+69 tengoku canvas onpu hatos mure:10.te taiyo
+71 toshokan kaicho.suwaru hon:医術 tsukue | niwa meishu.te canvas ikebana kin:芸術家
+72 hanazono meishu.te hasami hana | washitsu meishu.hataraku ikebana otoko3.miageru onna2.miageru
+73 niwa/yuu kaicho.miageru meishu.te hana
+74 machi otoko2.hanasu kaicho.te hondo*0.4 | hall/asa kaicho.banzai mure:8 fuda:いまだからこそ
+76 hall kaicho.hanasu hon hakase.te mure:10.ushiro | umi/asa nihon hikouki fune mure:8.te
+77 uchu nihon ko.yubi hoshi aka
+78 kumo/asa nihon taiyo tenshi fuji*0.7
+79 kyoto/kumori ikebana otoko2.miageru eiffel*0.6 kareki
+80 nohara dohyou ko.te otoko2.komaru | nohara/asa hana ishi ko.banzai taiyo
+81 uchu chikyu nihon mure:8.te | kyoto/asa canvas ikebana piano mure:10.te kaicho.te kin:芸術の立場に立とう

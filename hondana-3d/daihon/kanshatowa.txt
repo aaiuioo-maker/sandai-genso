@@ -1,0 +1,39 @@
+2 hall kaicho.hanasu mure:12.ushiro ikebana | mura/asa present otoko.te onna.te ko.banzai
+4 daidokoro gohan fuku ie*0.5 haha.te ko.inoru fuda:衣・食・住 | tanbo taiyo noufu.hataraku ine otoko.ojigi
+5 mura/asa kazokuie shinzo kane te2 haha.te fuda:健・富・和 | sabaku/kumori obaa.kanashii ko.kanashii tank
+6 kumo/asa pillar3:真/善/美 tamashii otoko.miageru hikari
+7 uchu chikyu mure:8.miageru hikari | tatemono meishu.te otoko.te onna.inoru hon:御教え | tengoku tengokumon mure:8.te
+8 kumo/kin meishu.te otoko.ojigi onna.inoru hikari kin:明主様との出会い
+10 hall hon:地上天国 mure:12.utau onpu piano
+11 yami otoko.kanashii tobira hikari | nohara/asa otoko.banzai taiyo
+12 byoshitsu/asa bed obaa.banzai hikari | hall tegami tegami kaicho.te bikkuri
+13 yama/yuu obaa.miageru ojii.miageru hikari kaidan
+14 kumo otoko.inoru onna.kanashii hikari kami.te@0,-1.6
+15 hall mure:14.utau onpu shinzo hikari
+17 shoten tenbin:品物/お金 otoko.te onna.te | kumo tenbin:命/？ otoko.kangae hatena
+18 kumo tenbin:御恵み/手柄 trophy otoko3.komaru batsu
+19 jinja otoko.ojigi onna.ojigi | mori/asa torii sou.kanashii hikari
++ 西行の歌です。なにごとの おはしますかは 知らねども かたじけなさに 涙こぼるる。 || mori/asa torii sou.inoru jiku:なにごとの_おはしますかは_知らねども
+20 kumo/asa otoko.inoru onna.inoru shinzo hikari kin:感謝の原点
+21 mori inu batsu otoko.inoru | nohara/asa taiyo mure:8.miageru bikkuri | tanbo saidan ine tawara noufu.inoru fuda:収穫祭
+23 kyoshitsu kaicho.yubi kokuban:恩＝_返しきれない借り amerika.kangae
+24 yoru2 present hatena ko.kangae
+25 uchu chikyu hatena mushimegane ko.kangae
+26 mura present otoko.te ojii.te batsu
+27 yuki/yoru santa.te tree present | ima/asa tree present ko.banzai ko2.banzai | ima ko.kangae kane hatena
+28 yuki/yoru otoko.te present ko.banzai yajirushi | hanazono otoko.te present onna.te ko.te kin:贈る側になる
+29 yuki santa.komaru present ko.te batsu | koen ball otoko.te ko.hashiru> onna.te<
+31 uchu chikyu suuji:1100億人:生きてきた人 | mura/yuu noufu.hataraku noufu.hataraku suuji:15歳:縄文時代 suuji:45歳:江戸時代 | sancho/asa mure:12.miageru taiyo
+32 mura/asa haha.daku aka hon:御教え hikari | tatemono otoko.ojigi hondo hikari
+33 kumo meishu.te present batsu | washitsu hon:地上天国 kaicho.hanasu lamp
+34 yami maku hikari otoko.te mure:8.miageru
+35 yami tomoshibi onna.te mure:8.miageru kin:光の友
+36 mura otoko.te hikari obaa.inoru mizu fuda:御浄霊
+38 kaigi kigyou graph:down koyomi:30年後/ | tatemono hondo baton kaicho.te otoko.te koyomi:半世紀/
+39 kawa mizu shizuku otoko.kangae | tanbo ojii.te baton ko.te ine fuda:作り手
+40 mura/yuu obaa.miageru ojii.miageru taiyo chikyu*0.4 hato
+41 yoru2 tomoshibi otoko.te onna.te mure:8.te | nohara/asa otoko.te hikari ko.te taiyo kin:光の友
+43 niwa/asa meishu.te hikari hana koyomi:御生誕祭/半月後 | sancho/asa otoko.miageru taiyo onna.miageru
+44 washitsu/yoru tegami onna.hataraku tsukue lamp
+45 hall tree mure:14.utau onpu piano
+46 machi/asa present otoko.hanasu obaa.te hikari | koen/asa museum ptower mure:12.te

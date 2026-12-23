@@ -1,0 +1,54 @@
+1 yakusho card onna.te haha.hanasu | yakusho card obaa.banzai suuji:無料:はじめてのカード
+3 machi mure:8 nihon suuji:12けた:ひとり1つの番号
+4 yakusho card onna.te shoumeiki | byoshitsu card isha.te obaa.te fuda:健康保険証にも
+5 yakusho card yajirushi hatena otoko.yubi maru
+7 machi sumaho pasokon post shoumeiki onna.kangae
+8 mura post hagaki obaa.te koyomi:1か月/〜1か月半
+9 ima denwa hagaki haha.hanasu koyomi:予約/
+10 yakusho onna.te card kanban:窓口 obaa.te
+12 ima tegami:申請書 haha.te tsukue | yakusho onna.te tegami:申請書 ojii.te
+13 machi sumaho pasokon post shoumeiki fuda:4つの方法
+14 =
+15 ima sumaho otoko.te fuda:スマホ
+16 ima sumaho qr:申請用 otoko.yubi | ima sumaho camera otoko.tatsu maru
+17 ima pasokon onna3.te fuda:パソコン
+18 ima pasokon onna3.hataraku camera suuji:23けた:申請書ID
+19 mura post obaa.te fuda:郵便
+20 washitsu tegami:申請書 obaa.hataraku camera | mura post tegami obaa.te
+21 machi shoumeiki ko2.te fuda:証明写真機
+22 machi shoumeiki qr:申請用 onna.yubi | machi shoumeiki onna.banzai maru
+23 yakusho onna.te ojii.te kanban:窓口 | mura post card ojii.banzai
+24 machi shoumeiki sumaho otoko.banzai maru bikkuri fuda:いちばん_かんたん
+26 mura/asa hagaki otoko.aruku> koyomi:期限/までに | yakusho otoko.te hagaki
+27 ima haha.kangae kibukuro:持ち物 tsukue
+28 ima hagaki haha.te
+29 ima card:免許証 fuda:1つでOK haha.te | ima techo hon:年金手帳 fuda:2つ obaa.te
+30 ima card:通知カード haha.te
+31 ima card:住基カード ojii.te
+32 yakusho card onna.te yajirushi haha.te
+33 byoshitsu bed obaa.neru haha.te denwa | yakusho haha.hanasu onna.te tegami
+35 washitsu kagi techo haha.kangae tsukue | yakusho kagi haha.te techo onna.te
+36 yakusho kagi card fuda:暗証番号
+37 =
+38 =
+39 yakusho kagi pasokon fuda:署名用
+40 ima pasokon otoko.hataraku zeimu suuji:e-Tax:確定申告
+41 ima techo otoko.kangae suuji:6〜16文字:英字と数字
+42 yakusho kagi card fuda:利用者証明用
+43 shoten card onna.te kanban:コンビニ | ima sumaho card onna.te
+44 ima kagi onna.kangae suuji:4けた:数字
+45 yakusho kagi card fuda:住民基本台帳用
+46 mura ie truck danbooru haha.te
+47 yakusho kagi card fuda:券面事項入力補助用
+48 yakusho tegami onna.hataraku maru
+49 ima kagi suuji:4けた:3つとも同じでOK otoko.te maru | ima cake batsu koyomi:誕生日/ otoko.komaru
+51 yakusho kagi kusari card otoko.komaru batsu | yakusho kagi onna.te otoko.banzai
+52 yakusho koyomi:10回目/の誕生日 card | ima cake koyomi:5回目/の誕生日 hagaki obaa.te
+53 byoshitsu haha.daku aka card suuji:1週間:特急発行
+54 machi card otoko.komaru bikkuri | ima denwa otoko.hanasu suuji:0120−95−0178:24時間
+55 yakusho card yajirushi card koyomi:2029年度/予定
+56 ima pasokon haha.kangae mushimegane | yakusho haha.hanasu onna.te
+58 ima otoko.kangae mushimegane suuji:12けた:自分の番号
+59 yakusho otoko.te tegami:住民票 onna.te
+60 ima card:通知カード mushimegane obaa.te maru
+61 yakusho onna.ojigi pamphlet koyomi:2026年/12月

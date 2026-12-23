@@ -1,0 +1,80 @@
+2 butai kaicho.hanasu ume koyomi:2月4日/立春 | butai maku kunitoko kannon fuda:7つの幕のお芝居
+4 niwa/asa ume kaicho.hanasu taiyo fuda:信仰のすべて
+5 kyoto/yuu hakase.hanasu batsu obaa.inoru ojii.inoru | jinja otoko.inoru onna.inoru ko.inoru
+6 jinja saisen otoko.inoru present@2,0 | yama/asa otoko.aruku> kaidan taiyo | niwa/asa otoko.inoru denkyu ume
+7 niwa/asa ume taiyo onna3.inoru kin:立春に入り_立春に終わる
+8 butai kaicho.yubi isu mure:10.ushiro fuda:心がまえ
+9 sabaku/hiru kofun mushimegane hakase.kangae batsu | butai maku susano ama shinshu
+10 kumo kami.hanasu yajirushi otoko.kangae onna.kangae fuda:人間の物語
+11 mura taiyo obaa.yubi ko.miageru | nohara momo momotaro inu oni.kanashii
+12 mura/yuu kazokuie chichi.te haha.te otoko2.ojigi | niwa/yuu jiku:勧善懲悪 hon obaa.hanasu ko.suwaru
+14 butai maku kaicho.yubi hatena
+15 butai kunitoko.te izunome.te chikyu*0.6 kin:天地創造物語
+16 butai hon:旧約聖書 hon:新約聖書 kunitoko izunome fuda:律法と慈悲
+17 butai tokei enma.ikari oni kin:勧善懲悪物語
+18 butai ringo adam.kanashii eve.kanashii kin:失楽園からの復活
+19 kumo kami@0,-0.6 kunitoko.ikari@-1.9,0 izunome.inoru@1.9,0 fuda:さばく力 fuda:許す力
+20 sancho/asa taiyo kunitoko izunome hatos kin:光立つ春
+22 butai kunitoko.hanasu nihon fuda:主人公_国常立尊様
+23 kumo kunitoko.yubi> adam.te< jiku:律法 | mura chichi.ikari ko.kanashii ie
+24 butai kunitoko.ikari enma maru batsu fuda:善をすすめ_悪をこらす
+26 butai kunitoko.ikari susano.ikari< shinshu.ikari kami.ikari kaminari fuda:クーデター
+27 yuki kunitoko.aruku yama fuda:艮（うしとら）へ
+28 mura/yoru mame otoko.te onna.te oni.hashiru | niwa mame batsu kaicho.hanasu
+29 yami enma.yubi oni jigokumon*0.7 tamashii otoko.kanashii
+30 yami jigokumon enma tomoshibi otoko | koen batto kunitoko.suwaru otoko.ikari otoko2.ikari fuda:二軍監督
+31 butai enma yajirushi kunitoko kin:本当の名は_国常立尊様
+33 yoru2 tsuki oni kareki gouzoku.ikari fuda:夜の時代
+34 butai otoko.banzai gouzoku.banzai tengokumon | yami adam.kanashii eve.kanashii tengokumon*0.7
+35 mori/yoru mise:料理店 otoko3 otoko2 | daidokoro/yoru gohan otoko3.komaru nabe hatena
+36 butai hon:聖書 maku kaicho.yubi
+37 butai biru maku otoko.kangae
+38 mori ringo adam eve hebi fuda:禁断の木の実
+39 byoshitsu bed kusuri isha otoko.komaru fuda:病気
+40 nohara/yuu adam.ikari noah.kanashii hitsuji fuda:カインとアベル
+41 sabaku tank hei.ikari missile fuda:戦争
+42 sabaku/yuu babel adam.hataraku fuda:バベルの塔
+43 machi/yoru biru robot hakase.banzai genshi fuda:思い上がった科学
+44 sabaku/yuu haikyo honoo kaminari fuda:ソドムとゴモラ
+45 machi/yoru otoko2.ikari onna3.ikari kuchi fuda:自由だ！ fuda:権利だ！
+46 butai kunitoko.aruku maku | machi shinkansen biru hikouki robot fuda:物質の文化
+48 yami chikyu*0.7 missile kusuri robot kunitoko.kangae
+49 butai sunadokei kunitoko.te hikari izunome@1.8,0 kin:伊都能売の大神様
+50 kumo izunome.inoru yajirushi kannon.inoru hasu fuda:許しと慈悲
+51 mura kunitoko.ikari izunome.daku ko ie fuda:お父さん役 fuda:お母さん役
+52 mura/yuu otoko2.kanashii izunome.te hashi kunitoko
+53 butai kunitoko maru batsu izunome shinzo fuda:分ける神 fuda:許す神
+54 nohara kofun ie*0.7 koyomi:3000年前/〜 noufu.hataraku
+56 umi/yoru fune susano.ikari gouzoku.ikari izunome.kangae
+57 umi/yuu fune izunome.te zou@3,-0.4 yajirushi
+58 kawa/asa fuji kinryu@-0.4,-1.2 izunome.inoru kagi biwako@0,-1
+59 tera izunome.inoru yajirushi kannon.inoru hasu fuda:化仏
+60 mori zou kannon.hanasu shaka.suwaru^ hasu | mori/kin shaka.inoru kannon hikari kin:悟り
+61 mori shaka.hanasu kannon.inoru hasu | tera/yuu butsuzo kannon.hanasu shaka.ojigi tokei
+62 umi/asa fune sou butsuzo nihon | hanazono/asa sakura hana ringo makimono:観音経 kin:三華結実
+64 sancho/asa taiyo otoko.miageru onna.miageru koyomi:3000年ぶり/夜明け | yami otoko.kanashii onna.kanashii jiku:原罪
+65 sancho/asa tokei tobira hikari kunitoko izunome hatos
+66 kumo kunitoko fuda:国常立尊様
+67 kumo izunome fuda:伊都能売の大神様
+68 butai kunitoko izunome fuda:役目
+69 butai kunitoko.ikari tenbin fuda:最後の審判
+70 butai izunome.daku shinzo fuda:最後の救い
+71 butai kunitoko.te izunome.te fuda:出られ方
+72 kumo kunitoko tamashii taki fuda:霊として_浄化作用
+73 kumo izunome yajirushi meishu.inoru hikari fuda:神人合一
+74 =
+75 koen batto kunitoko.yubi fuda:一軍監督にもどる
+76 tatemono meishu.te otoko.inoru onna.inoru fuda:許し主
+77 kawa/asa fuji kinryu@-0.4,-1.2 meishu.inoru kannon kin:三位一体 | hall meishu.miageru koyomi:昭和25年/2月4日 mure:10.te
+78 washitsu meishu.hanasu kannon.inoru@-2,-0.4 enma@2,-0.4
+79 kumo tenbin:さばき/許し kunitoko izunome yajirushi hanabatake
+80 washitsu meishu.inoru torii*0.6@-2.4,-1 koyomi:14年間/ | kumo kunitoko.hanasu meishu.ojigi< hondo | hall hon:旧約 yajirushi hon:新約 izunome
+81 tatemono hondo baton kaicho.kangae otoko.te onna.te
+83 kumo/asa kirisuto.hanasu otoko.inoru onna.inoru ume fuda:悔い改めよ
+84 niwa otoko.ojigi onna.ojigi kunitoko fuda:まずお詫びから
+85 tatemono mure:8.te otoko.inoru onna.inoru fuda:神とともに生きる
+86 washitsu jiku:御神体 ikebana chichi.inoru haha.inoru ko.inoru
+87 ima otoko.te hikari onna3.inoru fuda:浄霊
+88 tera/asa hondo koujichuu daiku.hataraku kunitoko.miageru fuda:神の館を建てる
+89 hall mure:14.utau onpu@-2.6,0 piano*0.8@3,0
+90 niwa/asa ume kaicho.hanasu taiyo hon mure:8 kin:信仰は立春から

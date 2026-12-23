@@ -1,0 +1,20 @@
+{
+ "name": "感謝と不平（御神書拝読 2026年12月4日）",
+ "short_name": "感謝と不平",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#1c120c",
+ "theme_color": "#1c120c",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

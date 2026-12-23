@@ -1,0 +1,64 @@
+2 kaigi kaicho.hanasu mure:10.ushiro koyomi:12月/10日 | hall kaicho.hanasu tokei mure:12.ushiro
+4 yuki/yuu hondo kaicho.ojigi koyomi:12月/感謝祭
+5 kumo kami.te chikyu*0.6 hikari | daidokoro/asa gohan shinzo haha.inoru ko.inoru | kumo tenbin:恵み/お返し otoko.komaru
+6 kumo/asa kami.te otoko.inoru shinzo hikari kin:感謝だけでいい
+7 hall kaicho.hanasu hatena mure:10.ushiro | nohara yajirushi present otoko.te denkyu ko.te
+9 daidokoro gohan haha.te chichi.inoru ko.inoru fuku fuda:衣食住
+10 mura/asa kazokuie shinzo kane te2 obaa.te fuda:健・富・和
+11 kumo tamashii hikari otoko.miageru pillar3:真/善/美 | daidokoro gohan otoko2.te tamashii batsu
+12 hall saidan yasai matsu sou.inoru | kumo ki fuku ie*0.6 hikari
+13 uchu suuji:369:みろく hoshi chikyu*0.5 kaicho.yubi
+14 kumo pyramid3:魂/心/精霊 otoko.miageru hikari
+15 kumo shinzo honoo@-2.2,0.4 mizu@2.2,0.4 nae@0,1 fuda:火・水・土
+16 yama/asa kaidan3 otoko.kangae hatena hikari
+18 butai pillar3:美/善/真 kaicho.yubi | kyoshitsu kokuban:真善美_偽悪醜 kaicho.hanasu
+19 kyoshitsu kokuban:真善美_偽悪醜 fuda:反対
+20 =
+21 butai canvas hana fuda:美
+22 butai garakuta gomibukuro fuda:醜
+23 shoten ringo hana onna.te kagami
+24 mura/asa otoko.te obaa.te fuda:善
+25 machi/yoru otoko3.hashiru> bikkuri fuda:悪
+26 yakusho kusari otoko3.komaru batsu kanban:つかまる
+27 kumo/asa hikari hoshi fuda:真
+28 yami mekki kuchi fuda:偽
+29 machi/yuu tokei otoko2.hanasu kuchi onna.komaru
+30 nohara/asa kaidan otoko.kangae kagami denkyu
+31 tengoku tengokumon kaidan otoko.miageru hikari kin:真理の具現
+33 machi mure:14.yubi otoko.kangae megane hikari suuji:100人中99人:そうだ、と言っても
+34 ima/yoru terebi:未来に賭ける otoko.suwaru | machi/yoru okane graph otoko3.banzai amerika touhyou | kaigi/yoru hakase.te okane pasokon hata:jp
+35 yami okane otoko3 shinzo batsu onna.komaru fuda:それこそ「偽」
+36 kumo/kin meishu.te otoko.inoru onna.inoru hikari | tengoku tengokumon mure:8.te kin:奇跡
+37 washitsu otoko.te hikari obaa.inoru | nohara/asa obaa.miageru taiyo megane bikkuri
+39 hall hon:地上天国 mure:12.te kaicho.te
+40 washitsu meishu.hataraku tsukue makimono:讃歌 | kumo meishu.te otoko.kanashii shinzo
+41 byoshitsu/asa bed obaa.banzai hikari | hall tegami kaicho.te onpu
+42 machi okane otoko3.hashiru> | nohara/asa otoko.te obaa.te ko.banzai hana
+43 kumo otoko.inoru onna.kanashii hikari hatena
+44 mori/asa torii sou.aruku> | mori/asa torii sou.inoru hikari
++ なにごとの おはしますかは 知らねども かたじけなさに 涙こぼるる。 || mori/asa torii sou.kanashii jiku:なにごとの_おはしますかは_知らねども
+45 kumo/asa otoko.ojigi onna.ojigi shinzo hikari kami.te@0,-1.6
+47 kyoshitsu kaicho.hanasu kokuban:感謝 tokei
+48 kyoshitsu kaicho.yubi kokuban:謝＝_言＋射 | nohara yajirushi otoko.hanasu shinzo kuchi
+49 mura/asa otoko.hanasu haha.te kuchi hana
+50 kyoshitsu kaicho.yubi kokuban:有り難い | kumo kami.te present hikari otoko.ojigi fuda:無いはずが、有った
+51 kumo/asa otoko.ojigi onna.te kami.te@0,-1.6 tamashii
+52 mura kazokuie haha.te ko.te ojii.te | kumo kami.te mure:8.te shinzo kin:人を大切にする
+54 kyoshitsu amerika.hanasu kokuban:unpayable_debt inu | kumo tenbin:恩/お返し otoko.komaru
+55 yuki/yoru santa.te present ko.kangae hatena | ima/yoru tree otoko.te present ko.neru
+56 kaigi kaicho.hanasu santa.te techo | hall ko.te tree kaicho.te shinzo
+57 nohara/asa otoko.te present onna.te ko.te yajirushi
+58 machi megane kuruma shinkansen*0.6 aka | tatemono otoko.ojigi meishu.te hon:真理 hikari
+60 washitsu hon:地上天国 kaicho.hanasu meishu.te
+61 yami maku hikari mure:8.miageru onna.te
+62 yami tomoshibi otoko.te mure:8.miageru kin:光の友
+63 washitsu onna.te hikari ojii.inoru mizu fuda:浄霊
+64 yoru2 tomoshibi otoko.te present ko.te | nohara/asa mure:10.te taiyo hikari kin:次の人へ
+66 yuki/yoru tree mure:12.utau onpu | yoru2 meishu.te hikari hoshi yajirushi taiyo
+67 hall mure:14.utau onpu piano kin:ハレルヤ | uchu chikyu hoshi otoko.banzai onna.banzai | hall saidan yasai sou.inoru
+68 hall cake meishu.te mure:10.banzai | tatemono otoko.aruku> hondo | kyoshitsu kaicho.hanasu hon:御神格 meishu.te
+69 jinja kami.te kannon.te@2,0 | kumo/kumori kunitoko.ikari kaminari
+70 kumo kunitoko.yubi ko.komaru ko2.hashiru> | yami kunitoko.kangae kusari
+71 yami enma jigokumon*0.6 mizu tamashii | tengoku enma mure:8.te tengokumon
+72 mura/asa ie kunitoko.te otoko.ojigi haha.inoru hikari
+73 washitsu/yoru tegami onna.hataraku lamp | hall tree mure:14.utau onpu cake

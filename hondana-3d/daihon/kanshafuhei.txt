@@ -1,0 +1,18 @@
+2 hall/yuu kaicho.hanasu hon:御神書 mure:12.ushiro | kumo kannon.te otoko.inoru onna.inoru hasu
+4 hanazono/asa otoko.ojigi obaa.te onna.te ko.banzai hana | machi/kumori otoko3.ikari onna3.ikari< otoko2.ikari kaminari
++ 感謝の心は、神に通じて、自然に幸福者になります。不平の心は、悪魔に通じて、不幸者になります。 || kumo/asa otoko.inoru shinzo hikari kami.te@0,-1.4 fuda:感謝→幸福 | yami otoko3.ikari oni kanebukuro fuda:不平→不幸
+5 washitsu makimono:お筆先 obaa.banzai ojii.banzai hana jiku:喜べば_喜び事が来る
+7 kumo kannon.te hikari mure:8 hasu
+8 mura batsu otoko3.banzai kagami kannon
+9 kumo/asa kannon.te onna.ojigi otoko.inoru hikari
+10 mura/asa otoko.inoru onna.te kannon.te@0,-1.2 hikari
+11 mura/kumori batsu otoko3.yubi trophy kannon
+12 kumo kannon.te mure:14 | koji otoko.hataraku onna.hataraku daiku.hataraku kannon.te@0,-1.8
+14 butai maku mekki otoko3.banzai kannon.kangae batsu
+15 nohara/asa hana ishi mizu otoko.inoru onna kin:真実
+16 machi/kumori kannon.kangae obaa.kanashii ko.kanashii | uchu chikyu kannon.te hikari | kumo/asa kannon.te@0,-1.2 otoko.hataraku onna.hataraku hikari
+17 yama/kumori otoko3.banzai trophy yajirushi shita hatena
+19 butai kagami otoko3.banzai nuno fuda:空虚
+20 mura/asa otoko.te obaa.te ko.te hikari | nohara/asa otoko.te ki taiyo
+21 mura/kumori otoko3.kangae okane batsu
+22 kumo/asa otoko.inoru tamashii hikari | sancho/asa otoko.te onna.te taiyo kannon.te@0,-1.6 kin:本当の働き

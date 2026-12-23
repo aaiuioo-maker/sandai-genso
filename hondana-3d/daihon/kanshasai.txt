@@ -1,0 +1,29 @@
+2 hall mure:14.inoru kaicho.inoru okyou | hall mure:14.utau onpu ikebana hikari fuda:サンクスギビング
+4 hall sou.inoru makimono:祝詞 mure:10.ushiro koyomi:0〜2分/
+5 hall sou.inoru okyou:天津祝詞 mure:10.ushiro koyomi:2〜4分/
+6 hall sou.inoru okyou:善言讃詞 mure:10.ushiro koyomi:4〜6分/
+7 hall mure:12.inoru hikari koyomi:6〜7分/
+8 hall mure:14.utau piano onpu koyomi:8〜10分/
+9 hall mure:12.suwaru kaicho.te hikari hon:御神書 koyomi:11〜17分/
+11 kumo/asa kami.te hikari mure:8.miageru | tanbo ine tawara yasai otoko.inoru onna.inoru
+12 hanazono/asa ai hikari haha.daku aka present
+13 nohara/asa nae ki tamashii ko.banzai
+14 hall kaicho.hanasu makimono:誓い mure:10.te
+15 tengoku hanabatake niji mure:8.te nae
+16 koen koujichuu museum daiku.hataraku ptower
+17 uchu chikyu yajirushi taiyo fuda:ユートピア・プロジェクト
+18 tanbo kondo*0.5@-2.6,-1 noufu.hataraku yasai canvas@2.6,0
+19 hall mure:14.te kaicho.te hikari | yama/asa fuji hikari taiyo kin:末広がり
+21 kawa taki mizu otoko.inoru onna.inoru hikari fuda:祓い清め
+22 kumo kannon.te hikari hasu mure:8.inoru kin:慈悲
+23 kumo kannon.te doku batsu mizu hikari
+24 uchu chikyu hatos mure:8.te te2
+25 tanbo tawara ine noufu.banzai taiyo
+26 machi/asa otoko.hataraku onna.te shinzo hikari kannon.te@0,-1.8
+28 hall mure:14.inoru kaicho.inoru hikari jiku:守りたまえ_さきはえたまえ
+29 hall mure:14.utau piano onpu hon:地上天国
+30 kumo/asa present otoko.inoru onna.kangae hikari hatena | tanbo/yuu taiyo ine otoko.miageru
+31 hall/yuu mure:14.utau onpu shinzo
+33 hall/yuu kaicho.te hikari mure:12.suwaru
+34 hall/yuu hon:御神書 kaicho.hanasu mure:10.ushiro
+35 toshokan record mimi hon:御神書

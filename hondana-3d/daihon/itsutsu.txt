@@ -1,0 +1,88 @@
+2 hall kaicho.hanasu mure:12.ushiro hatena | yama/asa hakobune noah.hataraku | kaigi gaku:5つの言葉 kaicho.miageru
+4 hall otoko.te onna.te ko.te kaicho.hanasu hatena
+5 koen museum koujichuu amerika.kangae pamphlet
+6 nohara/kumori otoko.kangae kagami yama
+7 butai mure:12.utau onpu shinzo
+8 niwa onna.ojigi hana hatena
+9 kaigi otoko.te te2 onna3.te chikyugi
+10 machi/yoru sumaho shinbun terebi onna.kangae mushimegane
+11 hall/yuu kaicho.banzai onpu tokei mure:10.ushiro
+13 koen kaicho.kangae koujichuu*0.7 kanban:変わらず | kaigi kaisha.komaru denwa koyomi:2025年/まで
+14 umi koujichuu crane daiku.komaru biru*0.4
+15 umi/yoru manshon crane suuji:IR:万博のあとに
+16 mura/kumori ie jishin obaa.kanashii haha.kanashii mizu
+17 koji koyomi:2026年/春 kaitai kaicho.te kaisha.ojigi
+19 nohara/asa kaicho.hanasu me shinzo fuda:ふつうに見て_ふつうに感じる
+20 butai trophy mise | shoten mise:そば屋 otoko.kangae gohan fuda:お客が来るまで待つ
+21 umi gomibukuro crane kaitai | mura/kumori obaa.kanashii mizu batsu kaicho.yubi
+22 kaigi touhyou:投票 otoko.komaru suuji:50％:投票率 | kaigi touhyou:投票 mure:10.te suuji:98％:罰金のある国 | kaigi seijika.komaru touhyou me
+23 koen/yuu dome ireihi obaa.inoru | machi/yuu haikyo honoo obaa.kanashii | koen ireihi missile otoko2.yubi batsu
+24 kaigi zeimu kane yajirushi kusuri missile
+25 nohara/asa ko.yubi otoko.kangae bikkuri fuda:すなおに感じる
+27 kaigi zeimu.hataraku soroban hontaba koyomi:半年/ | tatemono zeimu.aruku> koyomi:7年ごと/3回目
+28 tatemono zeimu.kangae mure:10 | shoten pan suuji:100円:売店 zeimu.kangae
+29 machi nihon bus zeimu.aruku>
+30 kaigi zeimu.komaru satsu suuji:8万円:罰金ぜんぶで pan
+31 niwa zeimu.miageru momiji kaicho.hanasu | niwa techo batsu ki hana | niwa/asa zeimu.banzai matsu mizuumi fuda:庭はごまかせない
+32 machi/kumori kondo kanebukuro zeimu.yubi | kaigi mushimegane kane hatena otoko.kangae
+34 mura/kumori hon:御教え otoko.kangae hatena | sancho hakobune noah.hataraku kaicho.hataraku
+35 yama hakobune otoko2.yubi haha.ikari ie noah.komaru
+36 umi/kumori hakobune:1 ame | umi/asa hakobune:1 niji hato
+37 nohara/yuu donki.te uma:shiro kaicho.kangae
+38 sancho tokei kaicho.kangae kami.te fuda:時の調節
+39 koji batsu koujichuu koyomi:約束の年/ | koen/yuu kaicho.kangae sunadokei museum hato
+41 koen ptower shocho.te batsu | machi mokei daiku.yubi makimono:条例
+42 kyoto kanban:広告 batsu shocho.yubi | koen ptower kanban:宣伝？ shocho.kangae
+43 kaigi shocho.hanasu kaicho.hanasu< tsukue suuji:10回:半年のやりとり
+44 koen ptower tenshi kaicho.te fuda:落ちついた金色に
+45 koen ptower kaicho.banzai suuji:14m:きまり suuji:13m:うちのタワー
+46 koen/asa ptower tegami:許可 kaicho.banzai geijutsu.banzai maru
+47 machi tokyotower fuda:経済＝東京 | kyoto gojunotou fuda:芸術と歴史＝奈良・京都 | koen ireihi ptower fuda:平和＝広島
+49 uchu tsubu sen hoshizora kaicho.yubi
+50 hall choukoku piano onpu fuda:メインホール
+51 hall tengokumon kaicho.miageru fuda:ワールドホール
+52 hall sekaiga geijutsu.yubi fuda:Aホール
+53 niwa meshiazou onna.miageru fuda:美術館
+54 koen ptower museum ko.miageru fuda:広島平和美術館
+55 koen/yuu ptower tamashii hikari kaicho.miageru
+57 tatemono hondo mure:12.inoru chokinbako | koji mure:8.hataraku koujichuu
+58 daidokoro gohan tofu ocha hatena kaicho.kangae
+59 tanbo pan batsu kaicho.miageru hikari kin:人はパンのみにて_生くるにあらず
+60 toshokan kaicho.suwaru hontaba lamp suuji:6000冊:50年で | toshokan/yoru hiraki kaicho.kangae meijin.hanasu fuda:メンター
+61 yuki kaicho.daku inu | mura obaa.te ko.te te2 fuda:愛とは、捨てないこと
+62 byoshitsu onna.te otoko.miageru hikari fuda:その人を生かすこと
+63 mura/yuu kazokuie genkan haha.te ko.hashiru fuda:居場所を作ること
+64 hanazono otoko.te obaa.te present ko.banzai fuda:幸せに生きる場
+65 kaigi gaku:5つの言葉 kaicho.te
+67 kaigi/asa jiku:幸福とは_美しく生きる_魂の喜び kaicho.miageru tamashii
+68 mura otoko.te hana kagami fuda:美しいか？
+69 hall dohyou otoko2.te otoko3.ojigi
+70 koen batto otoko.banzai mure:8.banzai fuda:ホームラン！
+71 mura/yuu otoko.miageru tamashii tsuki
+72 hall kaicho.hanasu hikari mure:10.ushiro fuda:意味はある
+74 kaigi/asa jiku:人のために_生きると決めたとき_自分を超える kaicho.miageru
+75 kaigi/yuu kaicho.te shinzo lamp
+76 ima otoko.suwaru^ terebi sofa | mura onna.hanasu obaa.komaru otoko.kangae | mura/asa otoko.te obaa.te hikari fuda:わかった、手伝うわ
+77 hanazono/asa otoko.miageru tenshi hikari kin:自分を超える
+78 mori imomushi | mori sanagi | hanazono/asa choucho tenshi.te
+79 kumo kaidan kami@0,-1.4 otoko.kangae ryu*0.5@2.8,0.6
+80 yami otoko.kangae kane kagami batsu
+81 kyoshitsu nou batsu shinzo honoo kaicho.hanasu | tatemono hondo shinzo mure:8.te
+83 kaigi/asa jiku:人を生かし_喜びと勇気と_希望を与える kaicho.miageru
+84 koji truck kanban:来てくれて_ありがとう daiku.ojigi | hall kaicho.ojigi mure:12.ushiro | tatemono kaicho.kangae present hatena
+85 hanazono onna3.te obaa.banzai hana trophy
+86 hall kaicho.hanasu sunadokei suuji:あと30回:着工まで mure:10.ushiro
+87 hall/yuu kaicho.hanasu suuji:1000回:50年の講義 mure:10.ushiro
+89 kaigi/asa jiku:万人に_頭を下げうる人 kaicho.ojigi
+90 kojo meijin.hataraku otoko.miageru suuji:100人:やって見せる | kojo meijin.inoru mure:14 suuji:1万人:拝む
+91 kaigi seijika.ojigi mure:8 | butai mure:10.te trophy fuda:主人公はあなたがた
+92 hall kaicho.ojigi mure:14 shinzo | tatemono hondo mure:12.te kaicho.te
+94 kaigi/asa jiku:共に歩む人を_心から愛する kaicho.miageru | nohara/asa saigo.te inu mure:8.te | mura/yuu otoko.te onna.te sunadokei
+95 butai maku mure:12.te | hall chikyugi hondo*0.5 museum*0.5 maku mure:10.te
+96 kaigi kaicho.hanasu gaku:この5つ
+98 koen/yoru ptower kuruma hikari | koen/asa ptower otoko.miageru
+99 kojo/yuu otoko.hataraku | koen/yuu ptower mure:16.te suuji:3000人:集まったら
+100 mura/asa otoko.te obaa.te shinzo kin:喜びと勇気と希望
+101 koen/yuu kuruma kaicho.miageru ptower
+102 sancho/asa pan otoko.miageru onna.miageru taiyo kin:理想に向かって生きる
+103 hall mure:14.utau onpu piano kaicho.utau

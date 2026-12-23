@@ -1,0 +1,65 @@
+2 hall kaicho.hanasu hon:医学の革命 mure:12.ushiro | kyoto gojunotou taishi.te | nohara/asa otoko.inoru onna.inoru hana kin:置かれた場所で
+4 hall otoko.hanasu onna.te kaicho.te hon:医学の革命 koyomi:6回/シリーズ
+5 nohara/asa nae ki kaidan otoko.miageru
+6 mura otoko.hanasu kusuri onna.kangae hatena
+7 yami otoko.komaru tobira hatena
+8 ima otoko.kangae haha.hanasu kokoro hatena
+9 byoshitsu/yuu bed onna.kanashii hon
+10 washitsu meishu.hanasu hon | machi/asa shinbun onna.banzai bikkuri koyomi:100年/ちかく前
+11 tatemono kaicho.yubi ue mure:8 | hall kaicho.hanasu mure:10.ushiro mimi
+12 toshokan hontaba kaicho.te fuda:御指針_6冊
+13 toshokan hon:医学の_革命@0,0.6 hon:農業の_革命@-1.8,0 hon:芸術の_革命@1.8,0 trophy@0,-1
+14 kyoshitsu hon koyomi:3分の1/ otoko.kangae | toshokan/yoru hon:医学の革命 otoko.suwaru lamp mushimegane
+16 byoshitsu hon:医学の革命 meishu.yubi kusari bed fuda:病・貧・争
+17 byoshitsu bed otoko.neru batsu | ima otoko.te mizu hikari kin:浄化作用
+18 kumo/asa jiku:病気とは_健康を保証する_神の恩恵 otoko.miageru hikari
+19 kumo kami.te otoko.hataraku chikyu*0.5 | kojo garakuta daiku.hataraku haguruma maru
+20 byoshitsu isha.te kusuri batsu mizu doku
+21 yami kusuri doku isha.kangae kusari jiku:医学迷信
+23 mura onna.hanasu otoko.komaru< | machi mure:8.komaru bikkuri byouin
+24 mura otoko.hanasu onna3.kangae hatena kuchi me
+25 hall kaicho.hanasu tokei koyomi:半年/かけて mure:10.ushiro
+27 hall mure:14.suwaru kaicho.kangae kami.kangae@2.2,-0.8
+28 hall kaicho mure:14 suuji:約500名:降りた人 suuji:約3000名:いまの人
+29 hall/yuu kaicho.te otoko.te baton onna.te
+30 tatemono hondo bus chokinbako otoko.te | kumo tenbin:体/霊 kaicho.yubi
+31 hall otoko3.banzai trophy ue kaicho.komaru
+32 yuki otoko.aruku> koyomi:20年/たっても kareki
+33 machi pasokon okane otoko.te | kojo otoko2.hataraku mokei honoo fuda:当事者
+34 toshokan/yoru kaicho.suwaru pasokon hontaba | tatemono/asa kaicho.inoru okyou:善言讃詞 hondo
+36 washitsu okyou:善言讃詞 kaicho.inoru
+37 tanbo tawara ine noufu.banzai | umi/asa fune sakana otoko.banzai | tengoku mure:8.te hato kusuri batsu
+38 tera shaka.inoru kannon okyou:観音経 | washitsu meishu.hataraku okyou:観音経 yajirushi okyou:善言讃詞
+39 mura/asa haha.inoru chichi.hataraku ko hikari kin:高い知恵と_真の悟り
+40 hall mure:12.kangae hatena kaicho.hanasu
+41 kyoto/yuu taishi.te okyou:善言讃詞 kaicho.inoru
+43 toshokan hakase.kangae batsu | toshokan taishi.te kaicho.suwaru hontaba
+44 kyoto taishi.yubi suiko makimono:十七条憲法 | kyoto/yuu taishi nihon koyomi:49歳/
+45 nohara uma taishi.te sanjunotou suuji:約20km:橘寺から法隆寺 | tera kaidan kaicho.miageru sanjunotou
+46 kyoto butsuzo torii taishi.te mure:8.te te2
+47 tera kondo*0.6 taishi.hataraku | tera yumedono taishi.te makimono
+49 toshokan hon:精神の森 kaicho.hanasu lamp
+50 mori/asa gojunotou taishi.te butsuzo kin:希望
+51 shoten okane kinkai fuku otoko3.banzai | kumo tamashii butsuzo hikari jiku:世間は虚仮_唯仏是真
+52 kyoto taishi.hataraku hontaba mure:8.suwaru | yama sou.inoru batsu taki
+53 machi/kumori taishi.te seijika mure:8 | mori/kin gojunotou kondo taishi.miageru kin:精神の森
+54 kyoto dezain taishi.yubi nihon mure:8.inoru fuda:国のデザイナー
+55 uchu chikyu hatena | nohara/asa otoko.aruku> onna.aruku> kaidan hana kin:菩薩の道
+56 shoten mise takoyaki otoko.hataraku mure:8 | shoten hon:論語と算盤 tofu soroban otoko.te
+58 tatemono hondo kaicho.te hon gojunotou*0.5
+59 machi kigyou batsu | tatemono/asa hondo hikari mure:10.te kin:希望
+60 machi/kumori otoko.komaru biru | nohara gojunotou onna.miageru hikari
+61 tera kondo sou.hanasu butsuzo isha.te@2.6,0.6 taiyo tsuki@-2.8,-1 | tera sou.te okyou kaicho.te bikkuri fuda:完成したら国宝
+62 yuki otoko.miageru tamashii | umi/yuu onna.miageru tamashii | tatemono hondo tamashii hikari mure:8.inoru
+64 tera/yoru yumedono kannon nuno hoshizora koyomi:1400年/の眠り
+65 tera yumedono meishu.inoru hikari | kumo/kin kannon taishi@0,0 meishu yajirushi@-1.3,1
+66 uchu chikyu meishu.te nihon hikari
+67 washitsu taishi.te okyou:観音経 meishu.te | hall mure:12.inoru okyou:善言讃詞
+68 umi/asa yama kintou*0.6 taiyo mure:8.te kin:東方の光
+70 yama taki sou.inoru batsu | jinja saisen batsu kaicho.hanasu
+71 hanazono/asa otoko.te hana haha.te ko hikari | mura kami.te@0,-1.4 nae otoko.inoru onna.inoru kin:置かれた場所で_咲いてください
+72 sancho/asa otoko.miageru honoo shinzo fuda:必ずなってみせる
+73 tera ama.inoru meijin.inoru< | machi/asa otoko.inoru onna.inoru kaidan fuda:在宅の出家者
+74 machi fuku onna.kangae batsu | mura/asa onna.te obaa.banzai ko.banzai otoko.te shinzo
+75 uchu chikyu kusuri doku kaicho.hanasu | machi pamphlet otoko.hanasu onna.te
+76 sancho/asa kaicho.miageru taiyo | hall kaicho.ojigi okyou:善言讃詞 mure:10.ushiro

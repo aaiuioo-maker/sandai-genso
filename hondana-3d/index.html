@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja" data-v="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="3D講話の本棚">
+<title>3D講話の本棚</title>
+<meta name="description" content="講話の本棚の20冊を、立体の絵と声で見る3D動画の本棚">
+<meta name="theme-color" content="#2a1a10">
+<link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="hondana-3d.webmanifest">
+<style>
+:root{--bg:#2a1a10;--fg:#fff3e0;--sub:#d8bfa2;--accent:#f0a050;--wood1:#a86a3a;--wood2:#7a4824;--back:#4a2c18}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:radial-gradient(120% 60vh at 50% 0,#5a3820,var(--bg) 75%) no-repeat var(--bg);color:var(--fg);font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic UI",Meiryo,sans-serif;padding:calc(12px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom));min-height:100vh}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto}
+header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-bottom:12px}
+h1{font-size:21px;margin:0;text-align:center;letter-spacing:.06em}
+#cc{width:30px;height:32px;image-rendering:pixelated}
+.lead{grid-column:1/-1;margin:4px 0 0;text-align:center;font-size:13px;color:var(--sub);line-height:1.6}
+h2{font-size:15px;margin:26px 0 10px;letter-spacing:.05em}
+.hero{display:block;position:relative;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.45);aspect-ratio:16/9;background:#4a2c18}
+.hero img{width:100%;height:100%;object-fit:cover;display:block;animation:yoru 16s ease-in-out infinite alternate}
+@keyframes yoru{to{transform:scale(1.07)}}
+.hero div{position:absolute;left:0;right:0;bottom:0;padding:54px 18px 16px;background:linear-gradient(rgba(24,12,4,0),rgba(24,12,4,.86));display:flex;align-items:flex-end;gap:14px}
+.hero p{flex:1;min-width:0;margin:0}.hero b{display:block;font-size:clamp(17px,3.2vw,25px);line-height:1.4;text-wrap:balance}.hero small{display:block;font-size:13px;color:#ffe2ba;margin-top:4px}
+.hero i{flex:none;width:58px;height:58px;border-radius:50%;background:#d8752e;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.45)}.hero svg{width:28px;height:28px;fill:#fff;margin-left:3px}
+.row{display:flex;gap:10px;margin-top:14px}.row a{flex:1;text-align:center;font-size:14px;font-weight:700;border-radius:99px;padding:13px 8px;background:#d8752e;color:#fff}.row a.s{background:rgba(255,235,205,.13);border:1.5px solid rgba(255,220,170,.45)}
+/* 木の本棚：奥の板・横の板・棚板 */
+.tana{border:12px solid var(--wood2);border-image:linear-gradient(100deg,#b87842,#7a4824 45%,#9a5f33) 12;background:linear-gradient(#3a2212,#54331c);box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 10px 24px rgba(0,0,0,.55);padding:18px 0 0}
+.dan{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 12px;padding:0 14px;position:relative}
+.dan+.dan{margin-top:20px}
+.hon{display:block;min-width:0;perspective:700px;position:relative}
+.hon .k{display:block;position:relative;border-radius:4px 9px 9px 4px;transform-origin:50% 100%;transform:rotateX(-3deg);transition:transform .25s;box-shadow:0 10px 14px rgba(0,0,0,.45),-1px 0 0 #fff3 inset}
+.hon .k::before{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.28) 4%,rgba(0,0,0,.18) 7%,transparent 11%,transparent 92%,rgba(0,0,0,.12));pointer-events:none}
+.hon img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:inherit}
+.hon .d{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(110,30,22,.93);color:#ffe9b8;font-size:12px;font-weight:700;text-align:center;padding:4px 0 5px;border-radius:0 0 9px 4px;font-variant-numeric:tabular-nums}
+.hon .dot{position:absolute;z-index:3;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;background:#e8483a;border:2.5px solid #fff3e0}
+.hon .mi{position:absolute;z-index:3;top:-7px;right:-7px;font-size:11px;font-weight:800;font-style:normal;background:#4a9a58;color:#fff;border-radius:99px;padding:3px 7px;border:2px solid #fff3e0}
+.hon .bar{position:absolute;z-index:3;left:6px;right:6px;bottom:26px;height:5px;border-radius:3px;background:rgba(0,0,0,.5);overflow:hidden}.hon .bar u{display:block;height:100%;background:#ffb040}.hon .nod+.bar{bottom:7px}
+@media(hover:hover){.hon:hover .k{transform:rotateX(0) translateY(-7px) scale(1.03)}}.hon:active .k{transform:scale(.96)}
+/* 棚板と、その前の名札 */
+.ita{margin:0 0 0;height:14px;background:linear-gradient(#c98a52,#8a5530);box-shadow:0 8px 12px rgba(0,0,0,.45);position:relative}
+.na{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:7px 14px 16px}
+.na a{font-size:13px;font-weight:700;line-height:1.35;text-align:center;min-width:0;overflow-wrap:anywhere;word-break:auto-phrase;text-wrap:balance}.na small{display:block;font-weight:400;font-size:12px;color:var(--sub);margin-top:1px}
+.note{font-size:12.5px;color:var(--sub);text-align:center;line-height:1.8;margin:16px 0 0}
+.links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:12px;font-size:14px}.links a{color:#ffd39a;padding:8px 4px}
+@media(max-width:620px){.dan,.na{gap:10px;padding-left:10px;padding-right:10px;grid-template-columns:repeat(3,minmax(0,1fr))}.na{padding-top:6px;padding-bottom:14px}.tana{border-width:9px;border-image-width:9px}.hero i{width:50px;height:50px}.hero div{padding:44px 13px 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><canvas id="cc" width="48" height="52" aria-hidden="true"></canvas><h1>3D講話の本棚</h1><span></span><p class="lead">本を押すと、立体の動画がはじまります</p></header>
+<main>
+<h2 id="hh">新着</h2><a class="hero" id="hero" href="#"></a>
+<div class="row" id="row"></div>
+<h2>講話（録音した日の順）</h2><div class="tana" id="t1"></div>
+<h2>くらしの本</h2><div class="tana" id="t2"></div>
+<p class="note">赤い点：まだ見ていない本　緑の「見た」：最後まで見た本<br>オレンジの線：とちゅうまで見た本（つづきから見られます）</p>
+<p class="links"><a href="../hondana/">📚 読むほうの講話の本棚</a><a href="../tana-3d/">🎬 3D動画棚</a></p>
+</main>
+</div>
+<noscript>この本棚を見るには JavaScript をオンにしてください。</noscript>
+<script type="module">
+import { BOOKS, NEWEST, hiduke, load } from './js/hon.js?v=1';
+const $ = s => document.querySelector(s), esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const V = document.documentElement.dataset.v; let J = {};
+const KUR = BOOKS.findIndex(b => b[0] === 'houmon'); // ここから下は録音ではない本
+function tana(id, L, cols, read, pos) {
+  let h = ''; for (let i = 0; i < L.length; i += cols) { const R = L.slice(i, i + cols);
+    h += `<div class="dan">${R.map(b => { const d = hiduke(b[1]), n = J[b[0]], p = pos[b[0]], mi = read.includes(b[0]); return `<a class="hon" href="${b[0]}/" aria-label="${esc(b[1])}${mi ? '（見た）' : ''}"><span class="k"><img src="${b[0]}/hyoshi.jpg?v=${V}" alt="" width="400" height="400">${d ? `<span class="d">${d}</span>` : '<span class="nod"></span>'}${p && n ? `<span class="bar"><u style="width:${Math.max(4, p / n[1] * 100)}%"></u></span>` : ''}</span>${mi ? '<em class="mi">見た</em>' : p ? '' : '<i class="dot"></i>'}</a>`; }).join('')}</div><div class="ita"></div><div class="na">${R.map(b => `<a href="${b[0]}/" tabindex="-1" aria-hidden="true">${esc(b[2])}<small>${J[b[0]] ? '約' + J[b[0]][0] + '分' : ''}</small></a>`).join('')}</div>`; }
+  $(id).innerHTML = h;
+}
+function render() {
+  const read = load('hondana3dRead', []), pos = load('hondana3dPos', {}), cols = matchMedia('(max-width:620px)').matches ? 3 : 5, n = BOOKS.find(b => b[0] === NEWEST), t = J[n[0]];
+  $('#hero').href = n[0] + '/'; $('#hero').innerHTML = `<img src="${n[0]}/e.jpg?v=${V}" alt=""><div><p><b>${esc(n[1])}</b><small>${t ? '約' + t[0] + '分' : ''}</small></p><i><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i></div>`;
+  $('#row').innerHTML = `<a href="${BOOKS[0][0]}/?tsuzuki=1">▶ はじめの本から、つづけて見る</a>`;
+  tana('#t1', BOOKS.slice(0, KUR), cols, read, pos); tana('#t2', BOOKS.slice(KUR), cols, read, pos);
+}
+render(); fetch('jikan.json?v=' + V).then(r => r.json()).then(j => { J = j; render(); }).catch(() => {});
+matchMedia('(max-width:620px)').addEventListener('change', render); addEventListener('pageshow', e => e.persisted && render());
+// 左上を歩くオレンジのキャラクター
+const c = $('#cc'), g = c.getContext('2d'), q = 4, oy = 5, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function draw(now) {
+  const t = now / 1400, R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(Math.round(x * q), Math.round(y * q), Math.round(w * q), Math.round(h * q)); }; g.clearRect(0, 0, 48, 52);
+  const col = '#d97757', f = Math.floor(t * 6) % 4, y0 = oy + (f % 2 ? -1 : 0), up = [f === 1, f === 3, f === 3, f === 1]; [2, 4, 7, 9].forEach((x, i) => R(x, oy + 6, 1, up[i] ? 1 : 2, col)); R(2, y0, 8, 6, col); R(0, y0 + 2, 12, 2, col);
+  const b = t % 3 > 2.85; for (const x of [3, 8]) R(x, y0 + 1 + (b ? .6 : 0), 1, b ? .4 : 1, '#1a1612'); if (!still) requestAnimationFrame(draw);
+})(0);
+</script>
+</body>
+</html>

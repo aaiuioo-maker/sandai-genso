@@ -1,0 +1,18 @@
+2 koen koujichuu museum kaicho.hanasu koyomi:2026年/建設の年 | uchu chikyu yajirushi taiyo mure:8.te kin:新文明へ
+4 koji crane koujichuu daiku.hataraku koyomi:のこり/2ヶ月
+5 koen museum mokei dezain kaicho.yubi suuji:6つ:重大な使命
+6 tengoku museum hanabatake niji ko.te fuda:地上天国の雛形
+7 kumo/asa kondo*0.5 kyoukai*0.5 yajirushi taiyo otoko.te fuda:新文明の誕生
+8 koen chikyu*0.7 hatos mure:10.te te2 fuda:世界平和の型
+9 =
+11 machi/yoru robot shinkansen biru | machi/kumori otoko.kanashii obaa.kanashii byouin
+12 nohara/yuu otoko.komaru tenbin:物質/幸福 kagaku fuda:跛行的な文明
+13 uchu chikyu graph hatena kaicho.kangae
++ 世界の1年の医療費は、1600兆円。極度の貧困の中で暮らす人は、12億人。膨らんだ軍事費は、460兆円です。 || byoshitsu kusuri okane suuji:1600兆円:世界の1年の医療費 | sabaku mure:12.kanashii suuji:12億人:極度の貧困 | sabaku missile tank suuji:460兆円:膨らんだ軍事費
+15 umi hikouki missile hata:us seijika.yubi
+16 yuki haikyo tank obaa.kanashii | sabaku haikyo hei honoo ko.kanashii
+17 byoshitsu/yoru chusha kusuri doku otoko2.kanashii
+18 uchu pasokon kusari chikyu*0.6 bikkuri kagi
+19 umi/kumori kaminari nami ame | mura/yuu jishin honoo taifu
+21 yami kusuri juu mure:8.miageru tobira | nohara/asa taiyo mure:8.te hanabatake kin:真の文明
+22 koen/asa museum ptower canvas onpu mure:10.te | uchu nihon chikyu hikari kin:芸術を通じた救済

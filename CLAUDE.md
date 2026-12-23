@@ -20,6 +20,10 @@
 - `tana-3d/`：3D動画棚。`3d/<名前>/` の 3D版の動画が並ぶ。元の動画と `tana/` から `rittai/tsukuru.py` が作るページなので、手で直さない（声の mp3 は元の動画のものをそのまま使う）。
   - 元の動画を足した・直したときは、`rittai/tsukuru.py` をもう一度動かす（Python は下の「声」と同じもの）。3D の絵は `rittai/rittai.js`（直したら `tsukuru.py` の `V` を1つ上げる）。
   - 3D用のアイコンは `3d/<名前>/icon-180.png`・`icon-512.png`。無いときは元のアイコンになる。
+- `hondana-3d/`：3D講話の本棚。`hondana/`（講話の本棚）の本を、立体の絵の動画にしたもの。元の本と `hondana/` は変えない。
+  - 台本は `hondana-3d/daihon/<本>.txt`（書き方は `tsukuru.py` の頭）。直したら `hondana-3d/tsukuru.py` を動かす。`<本>/data.json`・`index.html` は手で直さない。
+  - 声は `hondana/yomi/` の mp3 をそのまま使う。台本で足した文だけ `hondana-3d/koe_tsukuru.py`（AivisSpeech）で作り、もう一度 `tsukuru.py` を動かす。
+  - 本を足すときは `js/hon.js` の `BOOKS` に1行、台本、アイコン（`icon-180.png`・`icon-512.png`・棚の `hyoshi.jpg` 400・横長の `e.jpg`）を足す。絵は `js/`（人 `hito.js`・もの `mono.js`・場所 `basho.js`）。直したら `tsukuru.py` の `V` を1つ上げる。
 
 ## 声
 

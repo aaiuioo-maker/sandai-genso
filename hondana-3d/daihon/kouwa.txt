@@ -1,0 +1,23 @@
+1 hall kaicho.hanasu mure:12.ushiro | tengoku otoko.te onna.te ko.te niji
+3 machi/kumori tank byouin kanebukuro | tengoku taiyo hanabatake mure:10.te niji kin:地上天国
+4 kumo meishu.te kami@0,-1.4 hikari | tatemono hondo mure:12.te kaicho.te
+6 hall card:資格 otoko.te onna.te kaicho.hanasu hikari
+7 koji daiku.te otoko.hataraku onna.hataraku tengokumon | tengoku otoko.te te2 onna.te kin:自ら作り上げる
+9 umi/kumori hakobune:1 ame noah.te | sancho hakobune otoko.te obaa.te ko.te fuda:他の人を救う存在に
+10 ima otoko.suwaru^ sofa batsu
+11 koji hondo*0.6 koujichuu daiku.hataraku onna.te ko.miageru
+12 nohara/asa otoko.hashiru> baton onna.te< ko.hashiru
+13 mura/asa otoko.te obaa.te onna.te hikari
+15 byoshitsu isha.hanasu kaicho.kangae bed | byoshitsu/yoru chusha batsu kaicho.miageru tsuki
+16 byoshitsu/yoru kagami kaicho.kanashii lamp
+17 ima/yuu kaicho.daku ko shinzo hikari kin:真の感謝
+18 kumo/asa present tamashii kaicho.miageru hikari
+20 nohara uma ko.banzai | hanazono hana hanabatake taiyo | toshokan meijin.hataraku techo tsukue
+21 mura nou yajirushi otoko.hashiru> bikkuri
+22 machi/asa otoko.te onna.hanasu ko.te shinzo koyomi:資格/審査
+23 #
+24 tengoku chikyu*0.6 mure:8.te niji fuda:病・貧・争のない世界
+25 kumo card:約束 otoko.te onna.te tengokumon
+26 umi/asa fune otoko.te onna.te te2 niji
+27 hanazono/asa present kaicho.daku ko hikari
+28 sancho/asa mure:12.te taiyo kaicho.te kin:行動で示す

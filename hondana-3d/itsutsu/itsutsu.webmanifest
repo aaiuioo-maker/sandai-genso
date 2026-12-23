@@ -1,0 +1,20 @@
+{
+ "name": "人はパンのみにて生くるにあらず（2024年7月5日）",
+ "short_name": "5つの言葉",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#1c120c",
+ "theme_color": "#1c120c",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "name": "置かれた場所で菩薩になる（2024年10月4日）",
+ "short_name": "置かれた場所で",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#1c120c",
+ "theme_color": "#1c120c",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

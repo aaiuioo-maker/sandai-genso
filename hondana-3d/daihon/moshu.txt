@@ -1,0 +1,130 @@
+1 saijo saidan hana otoko.ojigi mure:10.ushiro | washitsu/yoru techo otoko.hanasu tsukue lamp
+3 washitsu techo otoko.kangae tokei tsukue koyomi:1分/〜3分
+4 saijo saidan otoko.ojigi mure:10.ushiro fuda:名のる・お礼
+5 mura/yuu ojii hana ko fuda:故人のこと
+6 mura ojii.te mure:8.te fuda:生前のお礼
+7 mura/yuu haha otoko.ojigi genkan fuda:これからのお願い
+8 saijo gohan ocha otoko.ojigi fuda:結び・案内
+9 saijo techo otoko.hanasu mure:10.ushiro shinzo
+11 ima sumaho otoko.te kagi
+13 washitsu/yoru techo otoko.hanasu kagami hatena lamp
++ 例文1。通夜、基本（父、入院のすえに）。通夜の終わりに。病気で入院していた父を送るときの、いちばん基本の形です。 || saijo/yoru saidan haha.kanashii otoko.ojigi
++ 喪主の○○でございます。本日はお忙しいなか、父 ○○の通夜にお集まりいただき、まことにありがとうございました。 || saijo/yoru saidan mure:10.ushiro otoko.ojigi
++ 父は昨年の春に病気が見つかり、入院して治療にはげんでまいりましたが、去る○日の朝、家族に見守られながら、静かに息を引き取りました。○○歳でした。 || byoshitsu/yuu bed ojii.neru otoko haha
++ 入院中は、たくさんの方にお見舞いをいただき、父もたいへん喜んでおりました。生前、みなさまからいただいたご厚情に、父にかわりまして心よりお礼申し上げます。 || byoshitsu hana ojii onna otoko
++ 明日の葬儀・告別式は、午前○時より、この会場でとり行います。ご都合がよろしければ、お見送りいただければ幸いです。 || saijo/asa saidan koyomi:明日の/ご案内 otoko.hanasu
++ ささやかではございますが、別室にお食事を用意しております。父の思い出話などお聞かせいただければ、父も喜ぶと存じます。本日は、まことにありがとうございました。 || saijo/yoru gohan ocha tsukue otoko.inoru mure:8.inoru
++ 例文2。通夜、短め（母、長生きして）。1分ほどで終わる短い形。長生きした母を送るときに。 || saijo/yoru saidan otoko.ojigi rousoku
++ 本日はお寒いなか、母 ○○のためにお集まりいただき、ありがとうございました。 || saijo/yoru saidan mure:10.ushiro otoko.ojigi
++ 母は○○歳まで、大きな病気もなく元気に過ごし、最後は眠るように穏やかに旅立ちました。長いあいだ、本当によくがんばってくれたと思います。 || mura/yuu obaa hana taiyo
++ みなさまに支えていただいたおかげでございます。生前のご厚情に、心よりお礼申し上げます。 || saijo/yoru mure:10.inoru otoko.ojigi
++ 別室にささやかなお食事を用意しております。お時間のゆるす方は、どうぞ母をしのんでいただければと存じます。本日は、ありがとうございました。 || saijo/yoru gohan ocha otoko.inoru rousoku
++ 例文3。通夜、会社や地域の方が多いとき（父）。会社の方や町内会の方など、仕事や地域でお世話になった方が大勢来られたときに。 || saijo/yoru mure:12.ushiro otoko.ojigi saidan
++ 故人の長男の○○でございます。本日はご多用のところ、父 ○○の通夜にご弔問いただき、まことにありがとうございました。 || saijo/yoru saidan mure:10.ushiro otoko.ojigi
++ 父は○○会社に四十年近くつとめ、退職してからは町内会のお世話をさせていただくなど、多くの方にお世話になりながら日々を過ごしてまいりました。 || machi kigyou ojii.te mure:8.te
++ 今日こうして、会社の方々、町内のみなさま、たくさんの方々にお集まりいただき、父がどれほど人に恵まれていたかを、あらためて知る思いでございます。 || saijo/yoru mure:14.inoru otoko.inoru saidan
++ まだ至らない私どもではございますが、残された家族にも、これまでと変わらぬおつきあいをいただければ幸いです。 || mura/yuu haha.ojigi otoko.ojigi genkan
++ 明日の告別式は午前○時からでございます。本日は、まことにありがとうございました。 || saijo/yoru saidan koyomi:明日の/ご案内 otoko.hanasu
++ 例文4。告別式、基本（父、病気とたたかって）。告別式の終わり、出棺の前に。いちばん基本の形です。 || saijo saidan otoko.hanasu hana
++ 遺族を代表いたしまして、ひとことごあいさつ申し上げます。故人の長男、○○でございます。 || saijo saidan mure:10.ushiro otoko.ojigi
++ 本日はご多用のところ、父 ○○の葬儀・告別式にご会葬いただき、まことにありがとうございました。おかげさまで、とどこおりなく式をとり行うことができ、これより出棺の運びとなりました。 || saijo saidan hana mure:12.ushiro otoko.ojigi
++ 父は二年前に病気が見つかってから、つらい治療にも弱音をはかず、最後まで前を向いておりました。「みんなに心配をかけたくない」と、病室でも笑顔を見せてくれたのが思い出されます。 || byoshitsu/asa bed ojii haha hikari
++ 生前、父がみなさまからいただいたご厚情に、あらためて深くお礼申し上げます。 || saijo saidan mure:10.inoru otoko.ojigi
++ 残された母と私ども家族に、これからも変わらぬご指導をたまわりますよう、お願い申し上げます。 || mura/yuu haha otoko genkan
++ 本日は、まことにありがとうございました。 || saijo hana otoko.ojigi rousoku
++ 例文5。告別式（母、長生きして大往生）。長生きして、穏やかに亡くなった母を送るときに。 || mura/yuu obaa hana hikari
++ 本日はお忙しいなか、母 ○○の葬儀に、このように大勢の方々にご会葬いただき、まことにありがとうございました。喪主の○○でございます。 || saijo saidan mure:12.ushiro otoko.ojigi
++ 母は○○歳で、家族に見守られて、穏やかに旅立ちました。若いころに父を亡くしてから、女手ひとつで私たち兄弟を育ててくれました。朝早くから夜おそくまで働きながら、つらい顔を見せたことは一度もありませんでした。 || mura/asa haha.hataraku ko.te ko2.te | mura/yoru haha.hataraku lamp ko.neru
++ 晩年は、ひ孫の顔を見るのを何よりの楽しみにしておりました。母の人生は、苦労も多かったと思いますが、最後は「しあわせだった」と言ってくれました。 || ima/yuu obaa.daku aka sofa hikari
++ これもひとえに、みなさまに支えていただいたおかげでございます。生前のご厚情に、心より感謝申し上げます。 || saijo saidan mure:10.inoru otoko.ojigi
++ 今後とも、残された私どもに変わらぬおつきあいをいただきますよう、お願い申し上げまして、ごあいさつとさせていただきます。本日は、まことにありがとうございました。 || saijo hana saidan otoko.ojigi haha
++ 例文6。告別式（夫を亡くした妻が喪主）。妻が喪主になって、夫を送るときに。 || saijo saidan haha.kanashii hana
++ 本日は、夫 ○○の葬儀・告別式にご参列いただき、まことにありがとうございました。妻の○○でございます。 || saijo saidan mure:10.ushiro haha.ojigi
++ 夫は○月に体調をくずし、入院しておりましたが、○日、○○歳で永眠いたしました。 || byoshitsu/yuu bed haha hana
++ 夫は口数の少ない人でしたが、休みの日には庭の手入れをし、季節の花を咲かせては、私に見せてくれるやさしい人でした。四十年あまり、いっしょに歩んでこられたことを、今は感謝の気持ちでいっぱいでございます。 || niwa ojii.te hana hanabatake haha.te
++ 生前、夫がみなさまからいただいたご厚情に、心よりお礼申し上げます。 || saijo saidan mure:10.inoru haha.ojigi
++ これからは子どもたちと力を合わせて暮らしてまいります。どうか、これまでと変わらぬおつきあいをお願い申し上げます。本日は、まことにありがとうございました。 || mura/asa haha.te ko.te ko2.te genkan
++ 例文7。告別式（妻を亡くした夫が喪主）。夫が喪主になって、妻を送るときに。 || saijo saidan ojii.kanashii hana
++ 本日はお忙しいなか、妻 ○○のためにお集まりいただき、まことにありがとうございました。夫の○○でございます。 || saijo saidan mure:10.ushiro ojii.ojigi
++ 妻は、病気がわかってから一年あまり、治療にはげんでまいりましたが、○日、○○歳で旅立ちました。 || byoshitsu/yuu bed ojii hana
++ 家のことはすべて妻にまかせきりで、私はずいぶん甘えてまいりました。ひとりになって、妻がどれだけ家族のために心をくだいていたかを、今になって思い知っております。 || daidokoro/yoru ojii.kanashii gohan lamp | daidokoro/asa haha.te gohan ojii hikari
++ 妻と親しくしてくださったみなさまには、生前、本当にお世話になりました。妻にかわりまして、深くお礼申し上げます。 || saijo saidan mure:10.inoru ojii.ojigi
++ 至らない私ではございますが、これからも子どもたちとともに、ご指導をいただければ幸いです。本日は、まことにありがとうございました。 || mura/asa ojii.te otoko.te onna.te genkan
++ 例文8。告別式（突然のことで）。事故や急な病気で、思いがけず亡くなったときに。 || machi/yuu otoko.kanashii byouin
++ 本日は、突然のことにもかかわらず、兄 ○○の葬儀にご会葬いただき、まことにありがとうございました。喪主の○○でございます。 || saijo saidan mure:10.ushiro otoko.ojigi
++ 兄は○日、仕事の帰りに倒れ、病院に運ばれましたが、そのまま帰らぬ人となりました。○○歳でした。前の日まで元気に話をしていただけに、家族一同、いまも信じられない思いでおります。 || ima/yuu otoko.kanashii terebi sofa haha.kanashii
++ そのような中、みなさまから温かいお言葉や、たくさんのお力ぞえをいただきました。おかげさまで、本日こうして兄を送り出すことができます。心よりお礼申し上げます。 || saijo mure:10.inoru hana otoko.ojigi
++ 兄がやり残したことを思うと、胸がつまりますが、家族みんなで力を合わせて、前を向いて歩んでまいります。 || nohara/asa otoko.aruku haha.aruku ko.te taiyo
++ 生前のご厚情に感謝申し上げるとともに、残された家族にも、どうか変わらぬお力ぞえをお願い申し上げます。本日は、まことにありがとうございました。 || saijo saidan hana otoko.ojigi rousoku
++ 例文9。告別式（長い介護のあとで、母）。家で長く介護したり、施設でお世話になったりしたあとに。 || ima/yuu obaa sofa haha
++ 本日は、母 ○○の葬儀・告別式にご参列いただき、まことにありがとうございました。長男の○○でございます。 || saijo saidan mure:10.ushiro otoko.ojigi
++ 母は七年前に倒れてから、家と施設でお世話になりながら過ごしてまいりましたが、○日、○○歳で静かに息を引き取りました。 || byoshitsu bed obaa.neru otoko kango
++ 思うように話せなくなってからも、私たちが顔を見せると、目をほそめて笑ってくれました。その笑顔に、私たちのほうが力をもらっていたように思います。 || byoshitsu/asa bed obaa otoko hikari
++ 長いあいだ、母を支えてくださった施設のみなさま、お医者さま、看護師さま、そして見守ってくださったご近所のみなさまに、この場をお借りして心よりお礼申し上げます。 || saijo isha.inoru kango.inoru mure:8.inoru otoko.ojigi
++ これからも変わらぬおつきあいをお願い申し上げまして、ごあいさつとさせていただきます。本日は、まことにありがとうございました。 || saijo hana saidan otoko.ojigi
++ 例文10。告別式（信仰を大切にしていた故人）。信仰をもち、祈りを大切にしていた人を送るときに。 || washitsu obaa.inoru ikebana hikari
++ 本日はご多用のところ、母 ○○のためにお集まりいただき、まことにありがとうございました。喪主の○○でございます。 || saijo saidan mure:10.ushiro otoko.ojigi
++ 母は○日、○○歳で、安らかに旅立ちました。 || kumo/asa obaa.te hikari hana
++ 母は若いころから信仰を心のよりどころにし、毎朝かかさず手を合わせておりました。自分のことよりも、まわりの人の幸せを祈り、家にはいつも季節の花を美しく生けておりました。「感謝の心で生きれば、どんなことも喜びに変わる」というのが、母の口ぐせでございました。 || washitsu/asa obaa.inoru ikebana hikari | mura obaa.te hana ko.te
++ 信仰のお仲間をはじめ、母を温かく見守ってくださったみなさまに、心より感謝申し上げます。 || saijo mure:10.inoru otoko.ojigi saidan
++ 母が大切にしてきた感謝の心を、私どもも受けついでまいりたいと思います。これからも、どうぞよろしくお願い申し上げます。本日は、まことにありがとうございました。 || washitsu/asa otoko.inoru onna.inoru ikebana hikari
++ 例文11。告別式（孫が喪主になって、祖母）。子どもがいない・高齢などで、孫が喪主をつとめるときに。 || mura/yuu obaa ko2 hana
++ 本日は、祖母 ○○の葬儀にご会葬いただき、まことにありがとうございました。孫の○○でございます。若輩ではございますが、遺族を代表してごあいさつ申し上げます。 || saijo saidan mure:10.ushiro onna.ojigi
++ 祖母は○日、○○歳で、穏やかに永眠いたしました。 || saijo/yoru saidan rousoku hana onna.kanashii
++ 両親が仕事でいそがしかったため、私は小さいころ、ほとんど祖母に育てられました。学校から帰ると、いつも温かいおやつを用意して待っていてくれたことを、きのうのことのように思い出します。 || ima/yuu obaa ko2 pan ocha
++ 祖母が長いあいだ、元気に、楽しく暮らせたのは、ここにお集まりのみなさまのおかげでございます。生前のご厚情に、心よりお礼申し上げます。 || saijo saidan mure:10.inoru onna.ojigi
++ 至らないところばかりでございますが、これからもご指導いただけますよう、お願い申し上げます。本日は、まことにありがとうございました。 || saijo hana onna.ojigi haha.inoru
++ 例文12。家族葬（身内だけで）。家族や親せきだけの小さなお葬式で。少しやわらかい言い方です。 || ima ojii.te kazokuie*0.4 haha.te
++ みなさん、今日は父 ○○のために集まってくれて、本当にありがとうございました。 || ima haha.te ko.te otoko.ojigi onna.te
++ 父の希望で、家族と親しい親せきだけで、ゆっくりお別れをすることにしました。みなさんに見送ってもらえて、父もきっと喜んでいると思います。 || washitsu saidan otoko haha hana
++ 父はにぎやかなことが好きで、お正月にみんなが集まるのを、何よりの楽しみにしていました。今日もこうしてそろった顔を見て、そのころのことを思い出しています。 || ima/yuu ojii ko ko2 gohan
++ これからも母のことを気にかけてもらえると、ありがたいです。どうぞよろしくお願いします。今日は、本当にありがとうございました。 || mura/yuu haha otoko onna genkan
++ 例文13。出棺のあいさつ、とても短く（1分）。時間がないとき、外で出棺を待っていただいているときに。 || saijo otoko.inoru kuruma:kuro hana
++ 遺族を代表いたしまして、ひとことごあいさつ申し上げます。 || saijo saidan otoko.hanasu mure:10.ushiro
++ 本日は、父 ○○のために最後までお見送りいただき、まことにありがとうございました。 || saijo mure:10.inoru kuruma:kuro otoko.ojigi
++ 生前、みなさまからいただいたご厚情に、心より感謝申し上げます。今後とも、残された家族に変わらぬおつきあいをお願い申し上げます。 || mura/yuu haha otoko onna genkan
++ 本日は、まことにありがとうございました。 || saijo saidan hana otoko.ojigi
++ 例文14。精進落とし、はじめ（食事の前に）。火葬や葬儀のあと、お世話になった方と食事をするときのはじめに。 || saijo gohan ocha otoko.inoru
++ 本日は、最後までお見送りいただき、まことにありがとうございました。おかげさまで、葬儀をとどこおりなく終えることができました。 || saijo mure:10.inoru otoko.ojigi hana
++ ささやかではございますが、お礼のしるしに、お食事を用意いたしました。お時間のゆるすかぎり、ごゆっくりお召しあがりください。そして、父の思い出話などお聞かせいただければ幸いです。 || washitsu gohan ocha otoko haha ojii
++ それでは、献杯のごあいさつを、父の古くからの友人の○○さまにお願いしたいと存じます。 || washitsu ojii ocha otoko.ojigi
++ 例文15。精進落とし、おわり（お開きに）。食事の終わりに、お開きにするときに。 || washitsu gohan ocha haha otoko
++ みなさま、本日はお忙しいなか、長い時間おつきあいいただき、まことにありがとうございました。 || washitsu mure:8.suwaru otoko.ojigi
++ みなさまから父の思い出をたくさんうかがうことができ、家族の知らなかった父の姿にふれることができました。 || washitsu ojii.hanasu hiraki otoko haha
++ まだごゆっくりしていただきたいところではございますが、お疲れのことと存じますので、このあたりでお開きにさせていただきます。 || washitsu ocha otoko.ojigi obaa
++ これからも、どうぞよろしくお願い申し上げます。本日は、まことにありがとうございました。お気をつけてお帰りください。 || mura/yuu genkan otoko.ojigi obaa haha
++ 例文16。四十九日の法要。四十九日（満中陰）の法要・納骨のときに。 || tera/asa ohaka otoko.inoru hana
++ 本日はお忙しいなか、亡き父 ○○の四十九日の法要にお集まりいただき、まことにありがとうございました。 || tera sou.inoru mure:10.ushiro otoko.ojigi
++ おかげさまで、無事に法要と納骨をすませることができました。葬儀の折には、みなさまにたいへんお世話になり、あらためてお礼申し上げます。 || tera ohaka hana haha.inoru otoko.inoru
++ 父が亡くなってから、家の中がずいぶん静かになりましたが、家族みんなで支えあい、ようやく少しずつ落ち着いてまいりました。 || ima/yuu haha otoko ko sofa
++ ささやかではございますが、お食事を用意いたしました。父をしのびながら、ごゆっくりお過ごしください。本日は、まことにありがとうございました。 || washitsu gohan ocha otoko haha
++ 例文17。一周忌の法要。亡くなって一年の法要のときに。 || tera sakura ohaka otoko.inoru
++ 本日はご多用のところ、母 ○○の一周忌の法要にお集まりいただき、まことにありがとうございました。 || tera sou.inoru mure:10.ushiro otoko.ojigi
++ 母が亡くなって、早いもので一年がたちました。季節がめぐるたびに、母と過ごした日々を思い出しております。 || niwa/yuu momiji haha.te otoko.miageru | niwa sakura otoko.miageru hana
++ この一年、私ども家族を何かと気にかけていただき、心より感謝申し上げます。おかげさまで、みな元気に暮らしております。 || mura/asa kazokuie otoko.te haha.te ko.banzai
++ これからも、母がつないでくれたご縁を大切にしてまいりたいと思います。今後とも、どうぞよろしくお願い申し上げます。 || mura/asa otoko.te obaa.te ojii.te hana
++ 心ばかりの席を用意いたしました。どうぞ、ごゆっくりお過ごしください。本日は、まことにありがとうございました。 || washitsu gohan ocha otoko.ojigi haha
+15 washitsu hon kuchi batsu otoko.kangae
+16 kyoshitsu kokuban:さける言葉 batsu haha.yubi
+17 kyoshitsu kokuban:言いかえ maru haha.yubi
+18 kyoshitsu kokuban:重ね重ね_たびたび batsu otoko.komaru
+19 kyoshitsu kokuban:あらためて_深く maru haha.te
+20 kyoshitsu kokuban:再び_引き続き batsu otoko.komaru
+21 kyoshitsu kokuban:このあと_これからも maru haha.te
+22 kyoshitsu kokuban:死亡 batsu otoko.komaru
+23 kyoshitsu kokuban:亡くなる_旅立つ maru haha.te
+24 kyoshitsu kokuban:急死 batsu otoko.komaru
+25 kyoshitsu kokuban:突然のことで maru haha.te
+26 kyoshitsu kokuban:九_四 batsu otoko.kangae
+27 saijo tokei otoko.hanasu mure:8.ushiro
+28 tera sou.inoru butsuzo fuda:浄土真宗
+29 jinja kami2.inoru otoko.ojigi fuda:神式
+30 machi kyoukai kirisuto.inoru haha.inoru fuda:キリスト教
+31 saijo onna3.kangae otoko.hanasu hatena
+33 washitsu mimi otoko.kangae tokei suuji:300字:1分の目安
+34 washitsu/yoru techo otoko.hanasu suuji:3回:声に出して lamp
+35 washitsu tokei otoko.hanasu techo
+36 mura/yuu ojii ko shinzo hana
+37 saijo saidan otoko.ojigi mure:10.ushiro
+38 saijo saidan otoko.kanashii hikari mure:10.ushiro
+39 saijo hana saidan rousoku techo

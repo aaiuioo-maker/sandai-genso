@@ -1,0 +1,88 @@
+2 hall kaicho.hanasu mure:12.ushiro | sancho/asa otoko.miageru onna.miageru gaku:敬天愛人 | tatemono hondo kaicho.te koyomi:立教/50年
+4 kyoshitsu kaicho.hanasu kokuban:科学と宗教 koyomi:3年目/ mure:10.ushiro
+5 uchu me nami2 hatena otoko.miageru fuda:見えるものの先
+6 jikken mizu hakase.yubi genshi | uchu genshi tsubu suuji:17種類:素粒子
+7 uchu hoshi chikyu*0.5 bouenkyo hakase.miageru fuda:宇宙の果て
+8 yoru2 me mimi otoko.kangae niji tsuki
+9 yami otoko.kangae batsu | jikken hakase.te hikari maru fuda:見えなくても、ある
+10 uchu tamashii hikari kaicho.hanasu fuda:霊界 | jikken/yoru hakase.hanasu hoshizora fuda:神秘の世界
+12 toshokan kaicho.hanasu hon sen | jikken hakase.yubi tsubu fuda:科学は「点」
+13 jikken nami2 yajirushi tsubu hakase.yubi fuda:波→粒
+14 uchu me shinzo tsubu otoko.miageru
+15 nohara uma:shiro kumo otoko.miageru | mura kazokuie tamashii obaa.te hikari
+16 toshokan hontaba kaicho.hanasu yama hatena | jikken hakase.kangae sunadokei suuji:1000年:科学がそこまで行くには
+17 yoru2 otoko.te onna.inoru hikari | sancho/asa taiyo onna.te kaicho.te fuda:夜昼転換
+19 butai kaicho.hanasu canvas taishi maku kin:宗教と芸術
+20 tera2 kaicho.aruku fuda:橘寺 | nohara uma taishi.te sanjunotou*0.6 | tera sanjunotou taishi.hanasu okyou mure:8.suwaru fuda:法起寺
+21 tera/yoru taishi.hanasu okyou rousoku mure:8.suwaru fuda:仏法
+22 tera gojunotou kondo ikebana canvas taishi.yubi fuda:芸術
+23 kyoto/asa taishi.te hatos mure:8.te fuda:平和
+24 kyoto/asa pillar3:宗教/芸術/平和 taishi.yubi suiko
+25 tera yumedono meishu.inoru kannon taishi | niwa/asa meishu.te museum momiji | koen museum ptower kaicho.te fuda:3回目は広島で
+27 tera gojunotou kaicho.hanasu geijutsu.banzai | tera gojunotou meishu.miageru | koen gojunotou canvas ko.miageru
+28 koji/kumori kaicho.kangae hatena crane | umi crane jishin koujichuu fuda:うちの番はまだ
+29 koen makimono:新しい決まり yakusho shocho.yubi
+30 koen kanban:看板？@-2.2,-0.4 choukoku@2.2,-0.4 ptower@0,-1 shocho.kangae@0,1
+31 kojo choukoku geijutsu.hataraku gojunotou*0.5 fuda:どこかに必ず
+33 hall kaicho.kangae mure:12.ushiro suuji:400名以上:資格者を降りた人 | tatemono hondo koyomi:50年/→100年 kaicho.te
+34 mura/yuu obaa.suwaru^ ojii.suwaru^ sunadokei
+35 mura ojii.hanasu otoko.inoru onna.inoru | mura/yuu ojii.miageru kareki
+36 tatemono hondo mure:14 graph:down kaicho.kangae
+37 hall mure:14.utau onpu kaicho.kangae | hall mure:14 kaicho.komaru suuji:2割:歌っていた人
+38 tera gojunotou gojunotou sou.ojigi terebi:薬師寺 | ima terebi:家内安全 kaicho.komaru bikkuri
+39 kaigi tenbin:量/質 kaicho.yubi
+40 kyoshitsu kaicho.yubi techo ko.komaru | hall kaicho.te batsu mure:10.ushiro
+42 tatemono/asa koyomi:立教/1年目 otoko.hashiru hondo | hall/yuu kaicho.miageru mure:10 suuji:70歳:この3月で
+43 hall terebi:教団50年 mure:12.ushiro hashira
+44 koen/yuu ireihi ojii.hanasu shinbun | koen/kumori ojii.kanashii isu isu
+45 tatemono/kumori mure:14.te kaicho.te fuda:先生、立ち上がって
+46 umi/yuu hikouki hei.te | mura/yuu kane2 hakase.hanasu ko.suwaru ko2.suwaru
+47 sabaku ido otoko.te mizu | mura ido ojii.hataraku hatena ko.kangae
+49 butai kaicho.utau momotaro hana ko.utau onpu
+50 umi onigashima momotaro.te kibidango inu
+51 mura ojii.hataraku kinkai inu | mura/kumori ojii.komaru garakuta
+52 butai otoko.utau onna.utau onpu present
+53 uchu chikyu kaicho.kangae | machi/asa kaicho.te otoko.miageru denkyu fuda:今日会った人は変えられる
+55 toshokan meijin.hanasu gaku:最後の5年間 | mura/yuu ojii.miageru taiyo mure:8.te fuda:いい人生だった
+56 hall/yuu kaicho.hanasu sunadokei mure:10.ushiro
+57 mura/yoru kagami otoko.kangae hatena
+58 tera/yuu taishi.kangae honoo hatena | tera gojunotou sou.inoru ikebana ocha gohan taishi
+60 ima terebi:防衛費_倍増 otoko.suwaru hatena juu
+61 sabaku hei fuda:兵隊の数
+62 umi hei hata:jp fuda:日本の自衛隊
+63 umi hei hata:jp suuji:20万人:日本
+64 sabaku hei hei hei fuda:中国
+65 sabaku mure:16 suuji:260万人:中国
+66 kojo juu missile amerika.yubi okane seijika.ojigi
+67 byoshitsu chusha kusuri kane isha graph
+68 kaigi soroban otoko3.banzai kane makimono:ルール otoko.komaru
+69 yuki kyoukai@-2.6,-2 kyoukai@2.6,-2 hei.ikari hei.ikari< batsu
+70 machi/yoru biru mushimegane otoko.kangae onna.kangae kin:文明を疑え
+72 toshokan hon:敬天愛人 kaicho.hanasu | sancho/asa saigo.miageru taiyo jiku:敬天愛人
+73 kojo otoko3.komaru buhin otoko.hataraku onna.hataraku fuda:町工場の2階
+74 kojo otoko2.te jiku:敬天愛人 otoko3.kanashii
+75 kojo/yoru gaku:敬天愛人 otoko3.miageru hikari
+76 kojo kigyou gaku:敬天愛人 | kojo/asa gaku:敬天愛人 otoko3.hanasu mure:8.te
+77 sancho/asa onna.miageru otoko.miageru kumo hikari
+78 kumo otoko.miageru meishu.te hikari jiku:至誠神を動かす | mura ai batsu shinzo | nohara buta otoko.miageru taiyo fuda:理想・あこがれ
+79 nohara/asa trophy nae ki ko.te | kyoshitsu/yuu ojii.suwaru lamp | sancho/yuu ojii.miageru hoshi
+81 tatemono/yoru hondo otoko.aruku kareki kaicho.kangae | hall kaicho.yubi koyomi:7月/から
+82 kaigi nihon kaicho.yubi koyomi:2か月/に1回
+83 hanazono sakura tree koyomi:お祭り/そのまま onpu
+84 machi/yoru bus kazokuie*0.5 kane suuji:往復24時間:九州から
+85 ima shoumeiki terebi:祭典の録画 obaa.inoru ojii.inoru koyomi:3日間/
+86 kojo otoko.hataraku sumaho batsu
+87 umi bus otoko.te kaicho.hanasu | kaigi mure:8.te kaicho maru fuda:広島は毎月
+88 mura otoko.te obaa.inoru hikari fuda:実行する
+90 hall koyomi:土日祝/に1日 kaicho.yubi mure:10.ushiro
+91 yuki otoko.aruku kareki | washitsu hon:太陽の世紀 meishu.hanasu
+92 butai kami.kangae kane batsu saisen
+93 washitsu okyou:観音経 yajirushi hiraki meishu.te suuji:30分 suuji:3分
+94 mura tokei okane shinzo otoko.te fuda:実行のために
+95 nohara/asa imomushi sanagi choucho kaicho.hanasu fuda:進化
+96 hall kaicho.te mure:14.te suuji:400名:土日なら来られる人
+98 shoten meijin.hanasu onna.te present | shoten kaicho.te hontaba mure:8.te fuda:良いものを_安く_大勢に
+99 shoten hontaba suuji:1300円:本1冊 suuji:30円:パンフレット
+100 daidokoro gohan pan ocha zeimu.kangae suuji:100円:朝ごはん
+101 koen koujichuu kinkai kaicho.kangae suuji:1億8千万円:建設費の目標
+102 mura/yuu obaa.miageru ojii.miageru hikari | sancho/asa mure:12.miageru taiyo kaicho.miageru

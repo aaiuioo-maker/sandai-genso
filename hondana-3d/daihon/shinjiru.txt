@@ -1,0 +1,52 @@
+2 hall kaicho.hanasu terebi:全国放送 mure:12.ushiro | hall mure:14.utau piano onpu | hall tengokumon kaicho.miageru
+4 tatemono biwako otoko2.te onna3.te hondo | koen dome otoko.te onna.te
+5 koen ireihi amerika.inoru hato | kaigi chikyugi missile seijika.hanasu amerika.hanasu otoko.kanashii
+6 koen museum mure:8.aruku kaicho.te
+7 koen ireihi orizuru otoko.inoru onna.inoru | koen/hiru gohan orizuru mure:8.suwaru
+8 koen museum ptower otoko.miageru shinzo
+9 hall kaicho.hanasu ireihi*0.5 mure:12.ushiro
+11 ima kaicho.hanasu record onpu lamp
+12 butai pillar3:文学/美術/音楽 kaicho.te | ima/yuu kaicho.suwaru record onpu shinzo
+13 butai mure:14.utau onpu ongaku.te
+14 ima/yuu otoko2.suwaru record guitar | nohara/yuu otoko2.utau guitar hoshi chikyu*0.4 koyomi:15、6歳/のころ
+15 nohara/yuu otoko2.kangae gakufu guitar | butai kaicho.utau mure:12.utau onpu
+17 butai kashu.hanasu piano record kaicho.kangae
+18 kumo kashu.utau hikari onpu kami.te@0,-1.6 fuda:縦のメッセージ
+19 kumo otoko.utau onna.miageru hikari onpu kami.te@0,-1.6
+20 hanazono otoko.te shinzo onpu onna.utau hikari
+21 kyoshitsu ko.utau ko2.utau piano onpu | kaigi seijika.utau onpu kaicho.kangae
+22 hall kaicho.kangae mure:10.ushiro hatena
+24 butai piano megane kashu.utau onpu chikyu*0.4 | ima techo onna2.kangae hoshi onpu
+25 machi/yuu tank otoko3.banzai okane hatos otoko.te onna.te fuda:戦争産業 fuda:平和産業
+26 kaigi otoko.ikari onna3.ikari< hato kuchi
+27 machi otoko.te hana onna.te obaa.hataraku ojii.ojigi fuda:ありがとう
+28 nohara/asa nae otoko.te onna.te te2
+29 kaigi sou.ojigi gakufu onna2.te batsu | butai gakufu kaicho.kangae hatena
+30 butai mure:12.utau hikari onpu | nohara/asa hatos mure:8.te te2
+32 koji kaicho.miageru daiku.hataraku koujichuu | kaigi/yoru kaicho.kangae tengokumon*0.5 mokei koyomi:1年/から1年半
+33 hall tengokumon okyou:善言讃詞 kaicho.te
+34 butai/yoru jigokumon kaicho.miageru fuda:地獄の門 | toshokan hon:神曲 kaicho.kangae
+35 yami otoko2.miageru onna2.te@1.8,0 honoo | yama/yuu otoko2.aruku onna2.te kaidan | kumo/kin otoko2.miageru onna2.te hikari hoshi fuda:神の愛
+36 kojo/yoru jigokumon*0.8 geijutsu.kangae ishi
+37 kojo geijutsu.te kaicho.te te2 tengokumon*0.7 bikkuri
+38 tengoku hato hanabatake ine | tengoku mure:8.te chikyu*0.5 hana kusuri batsu | kojo geijutsu.hataraku tengokumon*0.8
+39 hall tengokumon hikari onna.aruku kaicho.te fuda:開いた門
+40 hall/kin tengokumon jiku:万教は帰一し_人は本然に_立ちかえり kaicho.miageru
+42 hall tengokumon kaicho.aruku yajirushi | hall sekaiga kaicho.miageru
+43 kumo enogu kondo*0.4 kyoukai*0.4 torii*0.4 | kumo/kin canvas izunome.te enogu hikari kin:地上天国
+44 hall sekaiga kaicho.yubi fuda:世界画の完成 fuda:神の芸術
+45 koji chikyugi crane daiku.hataraku daiku.miageru
+46 hall/yuu sekaiga kaicho.miageru onna.miageru hikari
+47 ima/yoru kaicho.suwaru gakufu onpu tsukue lamp
+49 butai kaicho.te record onpu hato hikari
+50 sancho/asa otoko.miageru shinzo honoo onna.miageru kin:信じる勇気
+51 hall tengokumon otoko.kangae | hall tengokumon kaidan onna.aruku hikari | hall sekaiga otoko.miageru onna.miageru
+52 yami otoko2.kanashii kareki | umi/asa tengokumon*0.8 hoshi houou otoko2.miageru niji
+53 uchu chikyu hoshi onpu | uchu tobira hikari chikyu
+54 hall gakufu kaicho.hanasu mure:10.ushiro denkyu
+56 hall mure:16.utau onpu koyomi:8月/ suuji:280名:みんなで歌う
+57 hall gakufu mure:14.utau onpu kaicho.te fuda:最後の3か所
+58 kumo onna.utau hikari onpu tenshi
+59 hall kaicho.hanasu nae onpu otoko.kangae
+60 sabaku tank juu batsu | koen/asa museum ptower hatos mure:8.te kin:平和の基地
+61 hall sekaiga mure:14.utau onpu | koen/yuu chikyu*0.6 hatos mure:10.utau

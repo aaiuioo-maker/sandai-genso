@@ -1,0 +1,57 @@
+2 tera sanjunotou kaicho.hanasu museum*0.7@-3.2,-3 | koen museum ptower kaicho.kangae hatena
+4 kaigi kaicho.hanasu hatena@-2.4,0 mure:12.ushiro fuda:生きるということ | hall kaicho.hanasu hontaba mure:14.ushiro
+5 koen kaicho.hanasu koyomi:2031年/3月ごろ sunadokei
+6 koen/kumori kaicho.kangae sunadokei koyomi:2031年/3月
+7 kaigi denwa tsukue@0,-0.4 kaisha.hanasu< kaicho.komaru@-2.2,0
+8 koji/kumori kouba crane daiku.hataraku truck
+10 sabaku/yuu tank missile hei onna.kanashii | sabaku haikyo haha.kanashii ko.kanashii
+11 machi/kumori ue graph haha.komaru fuda:物価が高い
+12 machi/kumori graph suuji:150%:物価 otoko.komaru
+13 butai hasami canvas piano kashu.kanashii
+14 koji/kumori koujichuu daiku.komaru hatena
+16 kaigi kaicho.hanasu hyou:2月:立春祭/6月:地上天国祭/10月:建設祈願祭/12月:クリスマス mure:12.ushiro
+17 niwa/asa ume koyomi:2月4日/立春祭 kaicho.hanasu
+18 hanazono koyomi:6月15日/地上天国祭 onna.banzai ko.banzai
+19 tatemono momiji bus koyomi:10月/建設祈願祭 obaa.te
+20 yuki/yoru tree koyomi:12月23日/クリスマス ko.banzai ko2.banzai present
+21 hall mure:16.te fuda:あと5回か6回
+23 kaigi mokei tsukue@0,-0.6 kaicho.kangae shocho.hanasu otoko3.yubi | kaigi canvas batsu kaicho.hanasu
+24 kaigi paina yajirushi matchbako kaicho.komaru
+25 koen nihon kaicho.yubi fuda:土地_40m×25m fuda:建物_36m×22m
+26 machi manshon kaidan tobira daiku.yubi
+27 ima canvas gohan piano ki onna.banzai
+29 koen museum ptower kaicho.miageru | koen ptower kaicho.kangae otoko3.hanasu
+30 kaigi dezain kaicho.kangae geijutsu.yubi shocho otoko3
+31 koen ptower kaicho.yubi suuji:案1:外に立てる
+32 koen museum ptower*0.35@0,1 kaicho.kangae suuji:案2:正面に付ける
+33 koen museum ptower*0.4@0,0.6 kaicho.kangae suuji:案3:ガラスの中
+34 kojo choukoku geijutsu.hanasu fuda:どちらでも構いませんよ
+36 kyoshitsu kaicho.hanasu makimono mure:12.ushiro | tera gojunotou bus kaicho onna3 otoko2 onna
+37 tera2/yuu taishi@-1.4,0 ishi*0.8 fuda:聖徳太子誕生地 honoo@1.8,-0.6
+38 nohara taishi@-2,0 uma:kuro@0.4,0 fuda:太子道_22キロ
+39 tera sanjunotou suiko.suwaru taishi.hanasu makimono
+40 tera yumedono gojunotou butsuzo onna3.inoru otoko.inoru
+42 tera2/kumori ishi kaicho.kangae hatena | tera gojunotou kaicho.miageru bikkuri
+43 machi shinkansen tokyotower | machi/yuu tokyotower otoko.miageru onpu
+44 machi skytree tokyotower otoko.yubi maru@2.6,0.8
+45 machi/asa eiffel otoko.miageru otoko2.yubi hikouki
+46 tera gojunotou kaicho.miageru fuda:塔があるから_法隆寺
+47 tera kondo yajirushi gojunotou fuda:お寺＝塔
+48 machi/yoru hachiko:d mure:12 fuda:ハチ公がなければ_渋谷じゃない
+49 koen museum*0.8@-2.2,-3 ptower@1.4,-1.5 kaicho.miageru onna.miageru
+51 tera/kin gojunotou shaka.suwaru hikari
+52 kumo kintou kin:希望 kin:理想 kin:未来
+53 nohara mure:10.te ptower trophy otoko2.banzai fuda:掲げるもの
+54 sancho/asa kintou otoko.miageru onna.miageru ko.yubi hoshi
+55 tera koujichuu gojunotou taishi.yubi daiku.hataraku
+56 tera/kin gojunotou taishi.miageru nihon
+58 tera2 kaicho.hanasu gojunotou*0.6@1.8,-0.6 fuda:いっそのこと
+59 umi/asa fune meishu.miageru ptower fuda:立教から50年
+60 kumo/kin kami@-2.6,0 ue@-1.3,0 otoko.kangae shita@1.3,0 oni@2.6,0
+61 kojo/kin kinkai mekki otoko.kangae fuda:魂の純度
+62 machi/yuu oji choucho ptower kinkai onna.motsu+kinkai | koen/kin kintou mure:12.te
+63 koen/kin ptower onna.inoru kaicho.inoru otoko.inoru shinzo:gold
+64 tatemono hondo museum tsurigane mure:10.te
+65 kumo tamashii tenshi otoko.miageru fuda:約束して生まれてきた
+66 koen/yuu ptower kaicho.miageru ki
+67 koen kaicho.hanasu canvas hatena | koen/asa ptower kaicho.banzai mure:12.te kin:塔を立てよう

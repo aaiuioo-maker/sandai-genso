@@ -1,0 +1,48 @@
++ 伏見のごみの分け方 ||
++ 京都市伏見区の、ごみの分け方と出し方をまとめました。もとは、京都市のちらし、令和5年11月のものです。 || mura haha.te gomibukuro:ki/燃やす gomibukuro:toumei/資源 kibukuro:紙 | machi truck otoko.te
++ 1 まず、これだけは ||
++ ごみは、収集日の朝8時までに出します。年末年始は、日がかわります。 || mura/asa gomibukuro:ki/燃やす otoko.te koyomi:朝8時/まで tokei
++ 種類は、全部で8つ。燃やすごみ、缶・びん・ペットボトル、プラスチック類、リサイクルできる紙、小型金属類とスプレー缶、大型ごみ、回収拠点へ持っていくもの、市では集めないものです。 || kyoshitsu haha.yubi kokuban:ごみは_8種類 | mura gomibukuro:ki/燃やす petto toray danbooru | mura nabe sofa denchi reizoko
++ 醍醐槙ノ内町の収集日は、こうです。燃やすごみは、火曜と金曜。缶・びん・ペットボトルは、木曜。プラスチック類は、水曜。小型金属類とスプレー缶は、第4水曜。雑がみは、第2と第4の火曜です。 || mura koyomi:火・金/燃やすごみ gomibukuro:ki/燃やす truck | mura koyomi:木/缶びんペット koyomi:水/プラ | mura koyomi:第4水/金属 koyomi:第2・4火/雑がみ
++ 2 燃やすごみ ||
++ 燃やすごみは、黄色の「燃やすごみ用」の指定袋に入れます。袋は有料です。収集は、週に2回です。 || mura gomibukuro:ki/燃やすごみ haha.te koyomi:週/2回
++ 生ごみ、レシートや写真などのリサイクルできない紙、割れたガラス、せともの、紙おむつ、マスクは、ここです。 || daidokoro namagomi gomibukuro:ki/燃やす haha.te
++ 生ごみは、出す前に、しっかり水を切りましょう。 || daidokoro namagomi mizu haha.hataraku yajirushi
++ 割れたガラスや刃物は、厚紙で全体を包んで、袋のまん中に入れます。刃物は、できれば回収拠点へ持っていきます。 || daidokoro hasami danbooru gomibukuro:ki/燃やす otoko.te bikkuri
++ マッチやたばこの吸い殻は、水につけてから。ライターは、ガスを使い切って、水につけてから出します。 || daidokoro honoo batsu mizu otoko.te
++ 3 缶・びん・ペットボトル ||
++ 缶とびんとペットボトルは、同じ袋でだいじょうぶ。透明の「資源ごみ用」の指定袋に入れます。収集は、週に1回です。 || mura petto kanzume gomibukuro:toumei/資源 onna.te koyomi:週/1回
++ 中身を空にして、軽くすすぎます。つぶさずに出します。 || daidokoro petto mizu onna.hataraku kanzume
++ ふたとラベルは、はずします。プラスチックのふたとラベルは、プラスチック類へ。金属のふたは、燃やすごみへ。 || daidokoro petto yajirushi gomibukuro:toumei/プラ gomibukuro:ki/燃やす onna.yubi
++ たばこの吸い殻や、くぎなどを、中に入れてはいけません。 || daidokoro kanzume batsu otoko.komaru
++ 4 プラスチック類 ||
++ プラスチック類も、透明の「資源ごみ用」の指定袋です。缶・びん・ペットボトルとは、別の袋にします。収集は、週に1回です。 || mura toray gomibukuro:toumei/プラ haha.te koyomi:週/1回
++ 「プラ」のマークがついた入れ物や包みと、プラスチックでできた品物の、両方が入ります。トレイ、レジ袋、シャンプーのボトル、歯ブラシ、ハンガー、CD、電池のないおもちゃなどです。 || daidokoro toray spray hukuro haha.te | ima record batto toray ko.te
++ 食べ物の汚れは、軽く水で洗います。ひどく汚れて取れないものは、燃やすごみへ。 || daidokoro toray mizu haha.hataraku | daidokoro toray yajirushi gomibukuro:ki/燃やす haha.te
++ 電池や電気で動くもの、刃物、ライター、いちばん長いところが50センチ以上のものは、入れてはいけません。 || ima denchi sumaho hasami batsu otoko.komaru bikkuri
++ 5 リサイクルできる紙 ||
++ 新聞、ダンボール、紙パック、雑がみに分けます。紙袋に入れるか、ひもでしばって出します。 || ima shinbun danbooru kibukuro:雑がみ otoko.hataraku
++ 地域のコミュニティ回収や、古紙の回収業者へ出します。むずかしいときは、月2回の、雑がみの収集日に出しましょう。 || mura danbooru shinbun truck ojii.te koyomi:月/2回
++ 紙パックは、スーパーなどの店の前にある、回収箱へ。 || shoten danbooru onna.te mise
++ においや汚れのついた紙、レシート、写真、防水加工の紙は、リサイクルできません。燃やすごみへ出します。 || daidokoro shinbun batsu yajirushi gomibukuro:ki/燃やす haha.te
++ 6 小型金属類・スプレー缶 ||
++ なべ、やかん、フライパン、スプレー缶は、市販の透明の袋に入れて、「金属」と書きます。指定袋はいりません。収集は、月に1回です。 || mura nabe spray gomibukuro:toumei/金属 haha.te koyomi:月/1回
++ いちばん長いところが、およそ30センチまでの金属です。取っ手の長さは、入れません。 || daidokoro nabe suuji:30cm:以下のもの otoko.yubi
++ スプレー缶やカセットボンベは、中身を使い切って、穴をあけずに出します。キャップとノズルは、はずします。 || daidokoro spray otoko.te batsu bikkuri
++ 7 大型ごみ ||
++ ふとん、いす、つくえ、自転車、たんすなどは、大型ごみです。先に申しこんで、お金をはらいます。 || mura sofa jitensha isu haha.kangae denwa
++ 電話は、大型ごみ受付センター、0120-100-530。携帯電話からは、075-330-6100です。朝8時30分から夕方4時30分まで。土日と祝日も受け付けています。年末年始はお休みです。 || ima denwa haha.hanasu suuji:0120−100−530:家の電話から | ima sumaho haha.hanasu suuji:075−330−6100:携帯電話から
++ インターネットなら、24時間いつでも申しこめます。 || ima/yoru pasokon otoko.hataraku suuji:ogomi-kyoto．jp:24時間
++ 手数料のシールをコンビニなどで買って、品物ごとにはります。そして、収集日の朝8時までに、言われた場所へ出します。 || shoten card:手数料券 otoko.te | mura/asa sofa card:手数料券 otoko.te truck
++ 横大路の南部クリーンセンターへ、自分で持ちこむこともできます。前の日までに、0120-100-959へ予約します。 || kojo truck sofa otoko.te suuji:0120−100−959:持ちこみの予約
++ 8 回収拠点へ持っていくもの ||
++ 電池、蛍光管、小型の家電、てんぷら油、古着などは、ごみの日には出しません。区役所や支所のエコまちステーションなどへ、持っていきます。 || yakusho denchi denkyu fuku otoko.te onna.ojigi
++ とくに気をつけたいのが、充電式の電池が入ったもの。スマホ、携帯扇風機、電子たばこ、ゲーム機などです。火事のもとになるので、ぜったいに、ごみに出さないでください。 || mura sumaho denchi honoo truck batsu bikkuri
++ エコまちステーションの電話は、伏見区役所が、075-366-0196。深草支所が、075-366-0198。醍醐支所が、075-366-0311です。 || yakusho denwa onna.te suuji:075−366−0196:伏見区役所 | yakusho denwa onna.te suuji:075−366−0198:深草支所 | yakusho denwa onna.te suuji:075−366−0311:醍醐支所
++ 9 市では集めないもの ||
++ テレビ、エアコン、冷蔵庫、洗濯機、パソコン、消火器、タイヤ、土や石は、ごみの日にも、大型ごみにも出せません。 || mura terebi reizoko pasokon ishi batsu otoko.komaru
++ テレビや冷蔵庫などは、買った店か、買いかえる店へ。パソコンは、メーカーの回収へ。消火器やタイヤや土は、販売店や専門の業者へ出します。 || shoten reizoko terebi otoko3.ojigi haha.te | kojo truck ishi daiku.te
++ 10 わからないとき ||
++ 迷ったときは、伏見まち美化事務所、075-601-7161へ聞きましょう。 || ima denwa obaa.hanasu hatena suuji:075−601−7161:伏見まち美化事務所
++ きちんと分ければ、ごみは資源に変わります。朝8時までに、気持ちよく出しましょう。 || mura/asa haha.te ko.te gomibukuro:toumei/資源 ki niji taiyo
++ 京都市のちらし、令和5年11月をもとにまとめたものです。決まりや収集日は、変わることがあります。 || owari

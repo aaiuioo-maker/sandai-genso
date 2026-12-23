@@ -1,0 +1,60 @@
+2 hall kaicho.hanasu koyomi:2024年/1月8日 mure:12.ushiro | koen museum ptower kaicho.yubi hatena
+4 yuki/kumori jishin otoko.komaru haha.kanashii ko.kanashii | kaigi kaicho.kangae terebi:中継_延期？ shocho.komaru
+5 kaigi kaicho.hanasu terebi:全国放送 tokei bikkuri
+6 kaigi chokinbako bus batsu kaicho.hanasu fuda:いまは見送る
+7 hall kaicho.yubi mure:12.ushiro fuda:予定の変更 fuda:献金の目標の変更
+9 kyoshitsu kaicho.hanasu kokuban:脱宗教＝_宗教からの卒業 mure:10.ushiro denkyu
+10 nohara/kumori otoko.kangae tobira hatena onna3.kangae
+11 yama kanban:どこにいる@-2.6,0 kanban:どこに行く@-0.7,0 kanban:なぜ建てる@1.2,0 kaicho.hanasu@2.9,0
+12 washitsu kaicho.hanasu hon:御教え jiku:御歌 onna.inoru
+14 yami otoko.kangae hatena chikyu*0.7 fuda:どこにいる？
+15 yami bed kanebukuro hei.ikari fuda:病・貧・争
+16 kyoto/yoru onna2 fuku@1.6,0 garakuta fuda:新しい衣_古い中身
+17 machi/yoru babel hakase.hanasu robot kaminari
+18 yami biru haikyo otoko.kangae onna.kangae fuda:とてもあやしい文明
+19 sancho/asa otoko.miageru onna.miageru taiyo fuda:どこに行く？
++ 御歌には、こうあります。長き世の 仮の文明 打ち砕き 誠の文明 打ち建てむかも。人知もて 創りし文明 神知もて 全くするぞ わが使命なる。 || washitsu/asa jiku:長き世の仮の文明_打ち砕き誠の文明_打ち建てむかも meishu.inoru jiku:人知もて創りし文明_神知もて全くするぞ_わが使命なる
+20 machi/yoru haikyo babel*0.7 kaminari meishu.yubi | tengoku kintou hanabatake taiyo meishu.miageru kin:誠の文明
++ 芸術を もてひらく教えは 昔より メシヤの教えの 他になかりき。芸術の 伴わざれば 天国を 創る教えに あらじとぞ思う。芸術の なき宗教は 天国に いざなう力 あらじとぞ思う。 || washitsu jiku:芸術の伴わざれば_天国を創る教えに_あらじとぞ思う meishu.inoru ikebana | tengoku canvas onpu choukoku meishu.miageru
+22 tengoku tengokumon canvas@-2.8,0.3 piano@3.2,-0.8 tenshi@1.6,1.2
+23 kyoshitsu hontaba kagaku seijika.hanasu hakase.hanasu | butai hon yajirushi canvas onpu geijutsu.hataraku
+24 kumo kirisuto.inoru shaka.inoru hon fuda:よい目標 | hanazono/asa nihon ikebana fuji*0.7 kin:美の国
+25 koen/asa museum canvas onna.te ko.te chikyu*0.5
+27 kaigi tokei sunadokei daiku.hanasu mokei
+28 =
+29 =
+30 kaigi kaisha.hanasu dezain daiku.kangae fuda:設計・見積もり・契約
+31 kaigi koyomi:約1年/あまり dezain kaisha
+32 koji kaitai daiku.hataraku fuda:古い建物の解体
+33 koji kaitai koyomi:まる/1年 daiku.hataraku
+34 koji koujichuu crane daiku.yubi fuda:建設
+35 koji koujichuu crane koyomi:まる/2年
+36 koen/asa museum senpuki daiku fuda:乾燥・準備
+37 kojo canvas senpuki choukoku koyomi:半年/ onna3.hataraku
+39 ima terebi:万博の工事 otoko.kangae haha.komaru | koji crane kaisha.komaru denwa
++ 工事に参加することに「興味はない」と答えた会社が89.4パーセント。「興味がある」と答えた会社は11.8パーセント。答えた建設会社は775社でした。 || kaigi suuji:89．4％:興味はない suuji:11．8％:興味がある suuji:775社:答えた会社 kaisha.komaru
+40 koji/kumori daiku.komaru tokei hontaba ue fuda:人手不足・資材高 | machi/kumori koujichuu tank chusha crane daiku.komaru
+41 tatemono/yoru kaisha.ojigi kaicho.hanasu tree
+42 kaigi kaisha.komaru batsu koujichuu fuda:万博が終わるまでは…
+43 umi koyomi:2025年/4月 crane kaitai fuda:万博→IR | koen koyomi:2026年/春 crane daiku.banzai
+45 kaigi kaicho.yubi koyomi:予定/2026〜29
+46 =
+47 kaigi koyomi:2026年/契約 kaisha.ojigi kaicho.ojigi< | koji koyomi:2026年/解体 kaitai daiku.hataraku
+48 koji koyomi:2027年/〜 crane koujichuu
+49 koji crane koujichuu daiku.hataraku otoko.hataraku
+50 =
+51 koen koyomi:2028年/完成へ koujichuu daiku.hashiru
+52 =
+53 koen/asa museum ptower koyomi:2029年/春 mure:10.te
+54 koen sunadokei suuji:およそ5年:引き取りまで kaicho.hanasu
+56 kaigi dezain kaicho.kangae suuji:35億円:めざした額 suuji:50億円:見積もり
+57 koji/kumori graph daiku.komaru ue suuji:約1．5倍:人・物・時間
+58 kaigi paina mokei batsu geijutsu.hanasu fuda:特別なデザイン
+59 kaigi dezain geijutsu.yubi manshon*0.5@2.6,-0.6 suuji:45〜50億円:いまの見積もり
+60 koji kaitai truck suuji:5億円:解体費 daiku.hataraku
++ 建設費と解体費を合わせて、およそ55億円です。 || koen koujichuu kinkai suuji:55億円:建設費＋解体費
+62 hall kinkai suuji:30億円:いまの預金 kaicho.hanasu mure:10.ushiro
++ たりない分は、55億円から30億円を引いて、約25億円。献金は、年に3回、3月・6月・11月。5年で15回あります。1回の目標は、25億円を15回で割って、約1億7000万円です。 || kaigi soroban suuji:約25億円:たりない分 zeimu.hanasu | kaigi koyomi:年3回/3・6・11月 suuji:15回:5年で | hall suuji:約1億7000万円:1回の目標 kaicho.hanasu mure:10.ushiro
+63 kaigi mushimegane hiraki kaisha kaicho.kangae koyomi:2年後/見直し
+64 kaigi graph:down kaicho.hanasu otoko.banzai
+65 hall kaicho.hanasu shocho otoko3 onna3 te2 fuda:今日からスタート

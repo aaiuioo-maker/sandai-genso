@@ -1,0 +1,85 @@
+2 hall/asa kaicho.hanasu ume mure:12.ushiro | kumo/asa kyoukai@-2.4,-2 torii@2.4,-2 otoko.kangae hatena
+4 kaigi otoko.te onna.te otoko3.te kaicho.kangae fuda:みんなの質問
++ 地震や飛行機の事故など、心がいたむニュースが続く中で、まわりの人にどう伝えていけばいい？ || ima/kumori terebi:ニュース jishin haha.kanashii
++ 真理の具現者として、もっと強く思い、実行できるようになるには？ || nohara otoko.kangae shinzo hatena fuda:真理の具現者
++ 変わっていく研究所の中で、自分はまずどんな一歩をふみ出せばいい？ || tatemono onna2.aruku> kaidan hatena
+5 nohara/yoru kaicho.miageru hatena hoshizora | koen/kumori otoko.kangae hatena batsu
+6 nohara/asa kaicho.hanasu denkyu ko.banzai haguruma fuda:わからないを楽しむ
+7 hall kaicho.hanasu koyomi:2024年/1月3日 hatena mure:12.ushiro
+9 machi/yuu kyoukai mosque kondo kareki kaicho.hanasu
+10 tatemono hondo hashira:人/社会/平和 kaicho.yubi
+11 hanazono otoko.ojigi onna.inoru ko.te kin:良き人間を作る
+12 kyoto canvas ikebana onpu mure:8 kin:良き社会・文化を作る
+13 koen ireihi hatos chikyu*0.7 kin:平和の中心
+14 jikken hakase.komaru flasco robot kaicho.yubi kin:科学の暴走をいましめる
+15 sabaku kyoukai mosque hei@-0.8,0 hei<@0.9,0 tank
+16 tera butsuzo sou.inoru kyoukai*0.5@-2.8,-1 mosque*0.5@2.8,-1 fuda:日本に根づいたのは仏教 | machi/kumori kanebukuro kondo otoko.komaru
+17 machi terebi:スキャンダル zasshi otoko2.yubi onna3.hanasu | yami otoko.kangae kareki hatena fuda:何にすがれば？
+19 kaigi touhyou:投票 otoko.te onna.te ojii.te obaa.te fuda:多数決
+20 machi/yoru sumaho otoko2.yubi pasokon onna3.yubi | machi/yoru sumaho honoo otoko2.ikari
+21 kyoto/yoru canvas otoko2.hataraku fuda:昔はらくがき | uchu chikyu sumaho otoko2.ikari kuchi
+22 yami ori otoko.kanashii | kumo tenbin:社会主義/資本主義 kaicho.yubi hikari
+24 tatemono kaicho.hanasu gakkou*0.6 tobira onna.aruku< fuda:卒業＝超宗教
+25 toshokan hon:太陽の救い kaicho.hanasu | uchu kagaku kyoukai*0.6@-2.2,0 yajirushi hon:本当の_学問
+26 kyoshitsu kaicho.yubi kokuban:たとえば…
+27 =
+28 =
+29 kyoto gakkou fuda:大学
+30 kyoto kondo*0.7 sou.hanasu fuda:これまで：仏教大学
+31 machi biru gakkou kondo*0.5@2.4,-0.6 fuda:これから：総合大学の仏教学部
+32 machi byouin fuda:病院
+33 mura ie isha.te mimi fuda:これまで：町の耳鼻科
+34 machi byouin mimi isha.te kango.te fuda:これから：総合病院の耳鼻科
+35 kumo kyoukai kondo torii fuda:宗教
+36 mura kondo kanban:○○教 sou.hanasu fuda:これまで：宗教の団体
+37 uchu chikyu kyoukai*0.3@-2,0.4 kondo*0.3@0,1 torii*0.35@2,0.4 fuda:これから：大きなものの一部
+38 tera/yuu ohaka sou.komaru kareki | nohara/asa taiyo gakkou kondo*0.5@2.4,-0.8 yajirushi fuda:夜昼転換
+39 kumo/kin hon:メシア教 kyoukai*0.4@-2.4,0 kondo*0.4@2.4,0 kaicho.hanasu kin:超宗教
+40 yami sou.ikari otoko3.ikari< kyoukai kondo batsu
+42 jikken hakase.hanasu genshi denkyu | jikken hakase.kangae amerika.kangae hatena hikari
+43 uchu nami2 tsubu fuda:光は「波」 fuda:光は「粒」
+44 uchu me nami2 tsubu otoko.miageru fuda:見ようとした瞬間に粒
+45 nohara ko.kangae^ ko2.hashiru> tsubu | nohara ko.yubi ko2.tatsu nami2 bikkuri
+46 kumo nami2 yajirushi ishi*0.8 | tera sou.hanasu jiku:色即是空_空即是色 nami2
+47 uchu chikyu*0.8 tamashii hikari fuda:ゼロポイントフィールド | kumo tamashii tenshi kin:霊界
+48 hanazono shinzo yajirushi otoko.banzai onna.banzai fuda:心のもち方で変わる
+49 jikken hakase.hanasu buhin fuda:進化論 | sabaku/kumori buhin ame@0,-1 tokei batsu | kumo tamashii hikari nae imomushi yajirushi choucho@2.6,0
+51 kumo/asa flasco@-2,0 kondo*0.55@2,-0.6 te2 hakase.hanasu kaicho.hanasu<
+52 kumo mosque@-2.8,-3 torii@2.6,-3 te2 kannon.inoru kin:たてよこ結び
+53 nohara/asa kanban:理解する道@-1.8,-0.6 kanban:思いこむ道@1.8,-0.6 otoko.kangae
+54 jikken hakase.yubi otoko.hanasu denkyu fuda:知ればいい
+55 sancho/asa onna.banzai shinzo honoo taiyo fuda:わたしは信じる！
+56 toshokan kaicho.hanasu flasco hontaba te2 fuda:信じる→知る
+57 sabaku hei.ikari hei.ikari< hon | hanazono otoko.te onna.te te2 hato ue
+59 butai kaicho.hanasu canvas onpu kin:芸術宗教
+60 nohara/kumori hon senpuki kaicho.kangae | butai hon te2 canvas piano geijutsu.hanasu
+61 tengoku tengokumon canvas@-2.8,0.4 meshiazou@2.8,0.4 geijutsu.miageru@1.4,1.2
+63 machi bus kaicho.hanasu ue kin:バス代の値上がり | machi bus nihon fuda:1人約3000円（約30％）
+64 =
+65 machi bus nihon fuda:全国の平均
+66 machi bus satsu fuda:いままで_約1万円
+67 machi bus satsu ue fuda:これから_約1万3000円
+68 yuki bus fuda:東北
+69 yuki bus satsu fuda:いままで_約2万円
+70 yuki bus satsu ue fuda:これから_約2万3000円
+71 umi bus yama*0.6 fuda:九州
+72 umi bus satsu ue fuda:約1万6000円
+73 koen bus fuda:広島
+74 koen bus satsu fuda:いままで_約9000円
+75 koen bus satsu ue fuda:これから_約1万2000円
+76 machi/kumori mise:パン屋 pan ue otoko.komaru | kaigi tenbin:黒字/赤字 zeimu.kangae soroban
+77 kaigi/yoru kaicho.kangae tsukue lamp denkyu
+78 koen koujichuu museum koyomi:2029年/春 shita kaicho.hanasu fuda:目標を30％下げる
+79 kaigi chokinbako suuji:80万円:募金の積み立て kaicho.kangae | umi bus kaicho.hanasu te2 kane fuda:九州の支えに
+80 hall kaicho.ojigi mure:12.ushiro
+82 nohara/yuu ojii.miageru obaa.miageru taiyo fuda:これでよかった
+83 tengoku chikyu mure:8.te fuda:全人類が幸福を分かち合う | nohara/asa otoko.hashiru onna.hashiru> ko.hashiru
+84 tanbo pan yajirushi tamashii otoko.miageru kin:魂の糧
+85 kumo otoko.ojigi present onna.te takara fuda:もっていけるのは与えたもの
+86 mura haha.te chichi ko.banzai mura kin:人生の誇り
+87 yama/yuu otoko.aruku> ishi kaidan hatena
+88 nohara/yoru hoshizora tenbin otoko3.inoru fuda:正直者は_むくわれる
+89 butai choukoku geijutsu.hataraku canvas onna3.hataraku kin:人生は芸術
+90 tanbo ushi buta niwatori yasai@2.6,0.4 haha.inoru | tengoku otoko.inoru onna.inoru hikari kin:知命 kin:立命
+91 nohara/asa baton otoko.hashiru> onna.te< mure:8.te taiyo fuda:いま、あなたが走っている
+92 sancho/asa kaicho.te taiyo ki mure:8
