@@ -1,0 +1,511 @@
+<!doctype html>
+<!-- rittai/tsukuru.py が動画棚（tana/）から作ったページ。直すときは tana/ か rittai/tsukuru.py を直して、作り直す -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="3D動画棚">
+<title>3D動画棚</title>
+<link rel="apple-touch-icon" href="icon-180.png?v=1">
+<link rel="manifest" href="tana-3d.webmanifest?v=1">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#05040d">
+<link rel="icon" href="icon-180.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#05040d; --fg:#f3ead6; --accent:#d97757; --card:#12101f; --line:#2a2540; --dim:#b0a8c8; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); }
+  /* iPhone で ほかの画面から戻ったときなどに、文字が勝手に大きくならないようにする */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif; font-weight: 500; padding: calc(12px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom)); min-height: 100vh; }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  button { font-family: inherit; color: var(--fg); cursor: pointer; }
+  /* タイトルは真ん中。オレンジのキャラクターは左はしに小さく（動画と同じ） */
+  h1 { font-size: 18px; font-weight: 400; margin: 0 0 4px; letter-spacing: .08em; position: relative; text-align: center; }
+  #ccTitle { position: absolute; left: 36px; top: 50%; transform: translateY(-58%); width: 24px; height: 26px; }
+  .sub { font-size: 11px; opacity: .6; margin: 0 0 14px; text-align: center; }
+  .koeRow { margin: -8px 0 14px; text-align: center; }
+  .koeLink { font-size: 13px; color: #ffcf8a; text-decoration: none; }
+  h2 { font-size: 13px; font-weight: 400; color: #8a84a8; margin: 18px 0 8px; letter-spacing: .08em; }
+  /* 新着：いちばん新しい動画を大きく */
+  .hero { display: flex; gap: 14px; align-items: center; padding: 14px; background: linear-gradient(135deg, #2a1a30, #12101f); border: 2px solid var(--accent); border-radius: 10px; }
+  .hero img { width: 84px; height: 84px; border-radius: 18px; flex-shrink: 0; }
+  .hero .k { font-size: 11px; color: var(--accent); }
+  .hero b { display: block; font-weight: 400; font-size: 17px; color: #ffcf8a; margin: 2px 0 4px; }
+  .hero span { display: block; font-size: 11px; color: var(--dim); }
+  .hero .play { margin-top: 8px; }
+  .play { font-size: 14px; background: var(--accent); color: #05040d; border: none; border-radius: 99px; padding: 6px 18px; }
+  .play:active { transform: translateY(1px); }
+  /* 棚：アイコンを4つずつ並べる */
+  .shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px; padding: 14px 8px 10px; background: var(--card); border: 2px solid var(--line); border-radius: 10px; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; border: none; padding: 0; min-width: 0; position: relative; }
+  .app img { width: 100%; max-width: 68px; aspect-ratio: 1; border-radius: 16px; box-shadow: 0 2px 0 #000; }
+  .app:active img { transform: scale(.94); }
+  .app .n { font-size: 10.5px; line-height: 1.25; text-align: center; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .app .dot { position: absolute; top: -3px; right: calc(50% - 38px); min-width: 10px; height: 10px; border-radius: 99px; background: #ff5a5a; border: 2px solid var(--card); }
+  .app .dot.newl { height: auto; font-size: 8px; color: #fff; padding: 1px 4px; background: var(--accent); }
+  .note { font-size: 10px; color: #8a84a8; text-align: center; margin-top: 8px; }
+  /* 並べかえ */
+  .head { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 8px; }
+  .head h2 { margin: 0; }
+  .head button { font-size: 12px; background: #1c1930; border: 2px solid #3a3358; border-radius: 6px; padding: 3px 10px; color: var(--dim); }
+  .head button.on { border-color: var(--accent); color: var(--fg); }
+  .playrow { display: flex; gap: 6px; margin: -2px 0 10px; }
+  .playrow button { flex: 1; min-width: 0; font-size: 12px; background: #1c1930; border: 2px solid var(--accent); border-radius: 6px; padding: 5px 4px; white-space: nowrap; }
+  .playrow.hide { display: none; }
+  .sortbox { display: none; flex-direction: column; gap: 6px; }
+  .sortbox.on { display: flex; }
+  .sortbox .row { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: var(--card); border: 2px solid var(--line); border-radius: 8px; font-size: 13px; }
+  .sortbox .row.moved { border-color: var(--accent); }
+  .sortbox .row img { width: 36px; height: 36px; border-radius: 8px; }
+  .sortbox .row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sortbox .row button { width: 36px; height: 32px; font-size: 14px; background: #1c1930; border: 2px solid #5a5478; border-radius: 6px; padding: 0; flex-shrink: 0; }
+  .sortbox .row button:disabled { opacity: .3; }
+  .sortbox .row button.rm { border-color: #8a3a3a; }
+  .sortbox .reset { font-size: 12px; background: none; border: 2px dashed #3a3358; border-radius: 8px; padding: 6px; color: var(--dim); }
+  .shelf.hide { display: none; }
+  /* 削除 */
+  .sheet .del { display: block; width: 100%; margin-top: 14px; padding: 8px; background: none; border: 2px solid #8a3a3a; border-radius: 8px; font-size: 13px; color: #ff8a8a; }
+  .trash { display: block; margin: 10px auto 0; font-size: 12px; background: none; border: 2px dashed #3a3358; border-radius: 8px; padding: 5px 12px; color: var(--dim); }
+  .trash.hide { display: none; }
+  .sheet .hrow { display: flex; align-items: center; gap: 10px; padding: 6px 8px; background: var(--card); border: 2px solid var(--line); border-radius: 8px; font-size: 13px; margin-top: 8px; }
+  .sheet .hrow img { width: 36px; height: 36px; border-radius: 8px; }
+  .sheet .hrow span { flex: 1; min-width: 0; }
+  .sheet .hrow button, .sheet .allback { background: #1c1930; border: 2px solid var(--accent); border-radius: 6px; padding: 4px 10px; font-size: 12px; }
+  .sheet .allback { display: block; width: 100%; margin-top: 12px; padding: 7px; }
+  .sheet h3 { font-weight: 400; font-size: 15px; color: #ffcf8a; margin: 0 0 4px; }
+  .sheet .hint { font-size: 11px; color: var(--dim); margin: 0; }
+  /* 説明のシート（下から出る） */
+  .sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.6); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10; }
+  .sheet-bg.on { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 480px; background: #16132a; border: 2px solid var(--line); border-bottom: none;
+           border-radius: 16px 16px 0 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .25s; z-index: 11; max-height: 85vh; overflow-y: auto; }
+  .sheet.on { transform: none; }
+  .sheet .top { display: flex; gap: 14px; align-items: center; }
+  .sheet .top img { width: 96px; height: 96px; border-radius: 20px; flex-shrink: 0; }
+  .sheet .top b { display: block; font-weight: 400; font-size: 18px; color: #ffcf8a; }
+  .sheet .top span { display: block; font-size: 11px; color: var(--dim); margin: 3px 0 8px; }
+  .sheet .desc { font-size: 13px; line-height: 1.6; margin: 14px 0 6px; }
+  .sheet .facts { display: flex; border: 2px solid var(--line); border-radius: 8px; margin-top: 10px; }
+  .sheet .facts div { flex: 1; text-align: center; padding: 6px 2px; font-size: 10px; color: #8a84a8; }
+  .sheet .facts div + div { border-left: 2px solid var(--line); }
+  .sheet .facts em { display: block; font-style: normal; font-size: 13px; color: var(--fg); margin-top: 2px; }
+  .sheet .parts { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .sheet .parts button { display: flex; align-items: center; gap: 10px; text-align: left; padding: 8px 10px; background: var(--card); border: 2px solid var(--line); border-radius: 8px; font-size: 13px; }
+  .sheet .parts img { width: 40px; height: 40px; border-radius: 9px; }
+  .sheet .parts small { display: block; font-size: 10px; color: var(--dim); }
+  .sheet .close { display: block; width: 100%; margin-top: 14px; padding: 8px; background: #1c1930; border: 2px solid #3a3358; border-radius: 8px; font-size: 13px; color: var(--dim); }
+  /* 再生の画面：棚の中で動画を開く */
+  .player { position: fixed; inset: 0; background: var(--bg); z-index: 20; display: none; flex-direction: column; }
+  .player.on { display: flex; }
+  .player .bar { display: flex; align-items: center; gap: 8px; padding: calc(6px + env(safe-area-inset-top)) 10px 6px; border-bottom: 2px solid var(--line); background: #0d0b18; }
+  .player .bar button { background: #1c1930; border: 2px solid var(--accent); border-radius: 6px; padding: 5px 12px; font-size: 13px; flex-shrink: 0; }
+  .player .bar span { flex: 1; min-width: 0; font-size: 13px; color: #ffcf8a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .player .bar .cont { border-color: #3a3358; color: #8a84a8; }
+  .player .bar .cont.on { border-color: #6fe0a0; color: #6fe0a0; }
+  .player iframe { flex: 1; width: 100%; border: none; background: var(--bg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><canvas id="ccTitle" width="48" height="52" aria-hidden="true"></canvas>3D動画棚</h1>
+  <p class="sub">3Dの動画を えらんで再生（声と音が出ます）</p>
+  <p class="koeRow"><a class="koeLink" href="../seiyu/">🎤 声の一覧（18人）</a>　<a class="koeLink" href="../hitokoto/">🎴 きょうの一言</a>　<a class="koeLink" href="../hanashi/">🗣 話し方道場</a>　<a class="koeLink" href="../hondana/">📚 講話の本棚</a></p>
+
+  <div id="heroArea"><h2>新着</h2>
+  <div id="hero"></div></div>
+
+  <div class="head"><h2>動画</h2><button id="sortBtn">⇅ 並べかえ・削除</button></div>
+  <div class="playrow" id="playRow"><button id="allBtn">▶ 全部 続けて</button><button id="rndBtn">🔀 ランダム</button><button id="newBtn">🆕 新しい順</button></div>
+  <div class="shelf" id="shelf"></div>
+  <div class="sortbox" id="sortBox"></div>
+  <p class="note" id="note">赤い点：まだ見ていない動画</p>
+  <button class="trash" id="trashBtn"></button>
+
+</div>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+
+<div class="player" id="player">
+  <div class="bar"><button id="backBtn">◀ 棚にもどる</button><span id="playTitle"></span><button id="contBtn" class="cont">🔁 連続</button></div>
+  <iframe id="frame" title="動画" allow="autoplay"></iframe>
+</div>
+
+<script>
+// ---------- 棚に並べるもの（作った順。新しい動画を作ったら、いちばん下に1行足す） ----------
+// [場所, 名前, アイコンの下の短い名前, ひとこと, 説明, 長さ, 作った日]
+const APPS = [
+  ['../3d/sandai/', '三大元素といのち', '三大元素', '火素・水素・土素', '火・水・土の三つの元素と、いのちのはたらき。', '約1分半', '10/22'],
+  ['../3d/shuchaku/', '我と執着', '我と執着', '争いのもと・霊的成長・機を待つ', '我（が）と執着が争いのもとになること、執着を離れて霊的に成長し、機を待つこと。', '約1分半', '10/23'],
+  ['../3d/hodo/', '程（ほど）', '程', '人間万事 この一字にあり', '何事も「程」が大切。山岡鉄舟の額の書「程」とともに。', '約1分半', '10/23'],
+  ['../3d/taiyo/', '太陽の救い', '太陽の救い', '常識と自由の「超宗教」', '迷惑な信仰・信仰地獄・常識と超宗教・天国的信仰・太陽の救い の5つの場面。', '約1分半', '10/24'],
+  ['../3d/jiki/', '時期を待て', '時期を待て', '時節には 神も敵わぬぞよ', 'あせらず、時期を待つことの大切さ。', '約3分', '10/25'],
+  ['../3d/sonen/', '人間は想念次第', '想念次第', '喜べば 喜び事が来る', '人間の運命は想念しだい。喜べば喜び事が来る。', '約3分', '10/25'],
+  ['../3d/sanson/', '三尊の弥陀', '三尊の弥陀', '観音・阿弥陀・釈迦の 三位一体', '観音・阿弥陀・釈迦の三尊が三位一体であること。3つの動画に分かれていて、全部まとめても見られます。', '約3分', '10/25', [
+    ['../3d/sanson/bunrui/', '① 三尊の分類', '日本・西洋・東洋／日・月・地／火・水・土（約1分）'],
+    ['../3d/sanson/sugata/', '② 三尊のお姿', '直毛と縮れ毛・王冠と白布・純金と唐銅（約1分）'],
+    ['../3d/sanson/sanjin/', '③ 三尊と三身', '法身は阿弥陀・報身は釈迦・応身は観音（約1分）'],
+    ['../3d/sanson/zenbu/', '①②③ 全部まとめて', '3つを続けて見る（約3分）'],
+  ]],
+  ['../3d/shu/', '主の字', '主の字', '万物の 正しい順序', '「主」の字が表す、万物の正しい順序。', '約2分半', '10/25'],
+  ['../3d/kannon/', '観音力とは何ぞや', '観音力', '火と水の十字・五六七・十八', '火と水の十字、五六七（ミロク）、十八 から観音力を説く。', '約3分', '10/25'],
+  ['../3d/shugo/', '守護神', '守護神', '本守護神・副守護神・正守護神', '本守護神・副守護神・正守護神と、心の善悪のしくみ。', '約3分', '10/26'],
+  ['../3d/jinzo/', '本医術の施法', '本医術', '腎臓の毒を溶かし 全身を浄化', '腎臓の毒結を溶かして尿として出し、全身を浄化する「腎臓医術」。', '約3分', '10/26'],
+  ['../3d/meishin/', '三大迷信とは何か', '三大迷信', '薬剤・肥料・法律の 三つの迷信', '薬剤迷信・肥料迷信・法律迷信。誤りだらけの文明を正し、新しい文明を創る。', '約3分半', '10/26'],
+  ['../3d/saijoka/', '信仰の合理性と再浄化', '再浄化', '感謝を 行動で示す 合理的な信仰', '病が治ったあとの「再浄化」のわけ、神様への借金と督促状、救われた命は神有物、信仰の筋道と正しい順序。', '約4分半', '10/28'],
+  ['../3d/risshun/', '立春と国常立尊', '立春', '押し込められた神が 世に出る日', '立春の意義、押し込められた国常立尊（艮の金神）と閻魔大王・観世音菩薩、夜昼転換と最後の審判、節分の「鬼は外」はあべこべ。', '約11分半', '10/28'],
+  ['../3d/sandoku/', '三毒とは', '三毒', '然毒・尿毒・薬毒 の三つの毒', '先祖から受け継ぐ然毒（天然痘・遺伝梅毒の誤認）、腎臓から出きらない余剰尿の尿毒（溜結・歯槽膿漏）、薬が生む薬毒（発熱・痛み・洋薬と漢方薬の痛みのちがい）。', '約3分', '10/28'],
+  ['../3d/toho/', '東方の光', '東方の光', '東の東に生まれ 西へ西へ', '西から東へ伝わった文化の限界、日蓮と鋸山の神事という霊的な夜明け、東京・浅草橋場に生まれ西へ十回移った著者の歩み、九州・支那を経てエルサレムに地上天国を築き世界を統一する予言、濁水を押し返す水晶世界。（一）（二）をまとめて1つに。', '約4分', '10/29'],
+  ['../3d/yakudoku/', '薬毒', '薬毒', '病気は浄化・薬は毒', '病気は毒を出す浄化作用、薬はそれを止める毒。薬を絶てば病人は半減し天寿を全うできる。著者の断薬の体験と、薬毒の三つの悪影響（不快感・頭脳が鈍る・動作が緩慢）。', '約3分半', '10/29'],
+  ['../3d/anshin/', '安心立命', '安心立命', '病なく 貧なく 争いなし', '真の安心立命は精神だけでなく、病気・貧乏・争いの三つの災厄がない状態。細菌の恐怖に縛られた現代社会、貧乏や争いの根本にある病気、そして病気を克服し世を救うために現れた救世教。', '約2分半', '10/29'],
+  ['../3d/reisen/', '霊線に就いて', '霊線', '目に見えない 魂の糸', '人と人、霊界、神仏、物までを結ぶ見えない糸「霊線」。関係の深さと感情で変わる太さ、霊線を通じて伝わる想いと情念、守護霊の危険信号、指導者の魂が多くの人に及ぼす影響。だから常に魂を清らかに。', '約3分半', '10/29'],
+  ['../3d/omakase/', '御任せする', '御任せ', '心配を手放し 神様に委ねる', '心配も一種の「執着」。欲望や恨み、取り越し苦労や後悔も執着で、神様の御守護の邪魔になる。欲しい時は手に入らず、生に執着すると病は悪化し、熱烈すぎると相手は冷める「皮肉の皮肉」。執着を捨てて頼り切れば、神様は責任を持って助けてくださる。', '約3分', '10/30'],
+  ['../3d/naosu/', '病気を治す方法', '病気を治す', '薬に頼らない 病の治し方', '少しの症状ですぐ薬を飲むのは「医学の迷信」で、体を薬毒の塊にする。行き過ぎた衛生と予防は人を弱くする。病気は恐ろしい病魔ではなく健康になるための「神の恩恵」。肉体に手を触れない「浄霊療法」の治癒率と、治らない少数は過去の薬毒のため、という著者の主張。', '約3分', '11/01'],
+  ['../3d/hitotsuki/', '日と月', '日と月', '負けるが勝ち 謙譲の心', '三種の神器の「玉」は太陽、「劔」は三日月、「鏡」は八方に広がる大地。月の働きは「突き」で国同士の衝突や攻撃的な姿勢、日の働きは「引き」で陣を退き腰を低くする謙譲。負けることを善とすれば争いは起こらない。玉のように円満に、「負けるが勝ち」の心を。', '約2分半', '11/01'],
+  ['../3d/hyoban/', '評判と感情', '評判と感情', '我を通さず 負けるが勝ち', '人の評判の良し悪しは運命や信仰の発展を大きく左右し、邪神は悪い噂を流して評判を落とそうとするので油断は禁物。人間は感情に左右されやすいので我を通さず、相手が少し間違っていても同調する度量を。絶対に負けられない例外をのぞけば、十中八九は「負けてやる」方が最後には勝ちになる。', '約2分半', '11/02'],
+  ['../3d/togamu/', '人を咎むる勿れ', '咎むる勿れ', '裁かず 待つのが 本当の愛', '人を咎めるのは神の地位を犯す慢心で、多くは反発を招く逆効果。坂を転がり落ちる大石を途中で止めれば自分が怪我をする。下まで落ちて本人が自ら目を覚まし、心から悔い改めるのを待つのが本当の愛。人間には本当の善悪は分からない。人の評価より天地の神に恥じない行いを。真の救いは楽々と行く「天的」なやり方で。', '約3分', '11/03'],
+  ['../3d/bijutsukan/', '大和民族美術館', '大和民族美術館', '美で 世界を 平和に', '日本の美術は世界一と確信する著者が、箱根に「大和民族美術館」、銀座にも新しい美術館を建てる計画を語る。琳派・土佐派・狩野派の絵画、蒔絵、仁清・乾山・柿右衛門・鍋島の陶器を集め、西洋の油絵に偏る芸術家を啓発し外国の人々にも日本の美を示す。武器や戦争を嫌う「絶対平和主義」と、宗教の枠を超える美の力で、日本を「世界の楽園」に。', '約3分', '11/03'],
+  ['../3d/kumitate/', '日本は文化の組立工場', '組立工場', '世界の 長所を 一つに', '日本の使命は「文化の組立工場」。自動車工場が部品を集めて完成車を作るように、アメリカの機械文明と民主政治、イギリスの保守的政治、フランスの芸術、インドの仏教、中国の漢字など各国の長所を採り入れ、一つの総合的な文化として世界へ送り出す。「猿真似」との批判は真の使命を知らないため。七色を回して白色にする「太陽の国」はまだ未完成で、回転の「軸」は救世教の教えだと著者は説く。自国の色だけで世界を染めようとするのは骨折り損。', '約3分', '11/03'],
+  ['../3d/kyubu/', '九分九厘と一厘', '九分九厘', '最後の 一厘で 大逆転', '人類の歴史は原始時代から善と悪（邪神）の闘争で、邪神の力が強い「夜の時代」が続いてきたと著者は説く。戦争や悪行の背後には動物霊など邪界の階級があり、悪が一時成功して見えても最後は必ず失敗する。邪神の最大の武器は唯物科学で、著者は現代医学や化学肥料の農業を強く批判する。邪神の計画は九分九厘まで進むが、神の絶対の「一厘」で形勢は大逆転し、浄霊法が示される。夜は終わり、いまは太陽が現れる「黎明期」だと結ぶ。', '約3分', '11/04'],
+  ['../3d/shinzenbi/', '真善美', '真善美', '地上天国の 三つの 柱', '理想の「地上天国」は真・善・美が完全に揃った世界。現代は進歩した文明と見なされるが、実際は病気・生活難・闘争に満ちた「地獄絵巻」で、多くの人は真理と偽りを区別できない。善は有神論から、悪は科学の根底にある無神論から生じ、科学の進歩は上辺だけ。美を享受できるのは一部の特権階級のみで「金持の天国、貧乏人の地獄」。人類全体が公平に真善美を享受できる真の文明世界を築くことが救世教の使命だと著者は説く。', '約3分', '11/03'],
+  ['../3d/eiyou/', '栄養学', '栄養学', '人体の 力を 信じる 粗食', '食物をカロリーやビタミンに細分化して計算する現代栄養学を、著者は「死体の解剖」のようだと批判する。人体には米や芋や菜っ葉を血・肉・骨に変える神秘的な「変化力」が備わり、ビタミンや肝油を摂りすぎると内臓が怠けて虚弱になる。牛が草から牛乳を作るように、人も自然の食物から体内で栄養を造れる。白飯と梅干しの粗食をよく噛むことが健康の要。大人の牛乳の常飲や不必要な肉食には反対し、栄養は内側から造るものと説く。', '約4分', '11/03'],
+  ['../3d/tengoku/', '天国的宗教と地獄的宗教（一）', '天国と地獄', '病気も 貧困も ない 信仰へ', '著者は自身の信仰を、病気や貧困を解決する「天国的宗教（救世教）」と位置づける。精神的にも肉体的にも大きな恩恵があり、医者も見放した病気さえ治す力があるとし、信者の家庭は健康で明るく経済的にも恵まれて「地上の天国」を体現する。芸術（真善美）も重んじる。一方、従来の宗教で熱心な信者ほど粗衣粗食や貧しい生活に耐えるのが本来の姿だと錯覚している状態を「信仰地獄」と呼び、打ち破るべき迷信と批判する。科学迷信や宗教迷信が蔓延する現代は「夜の世界」で、その迷信を打破して「昼の世界」へ転換させ、地上に天国を創るのが救世教の使命だと結ぶ。', '約3分', '11/04'],
+  ['../3d/ikizumari/', '行詰り', '行詰り', '行き詰まりは 成長の「節」', '世間の人は「行き詰まり」を悪く捉えがちだが、それは物事の真相を知らないから。何事もただ発展し続けるだけでは息が続かない。竹が伸びる途中で「節」を作るから頑丈に育つように、人間や物事も行き詰まり（一休み）があるから次へ進む強さが生まれる。大自然の教えをよく見つめれば解決策は見えるはずなのに、多くの人が困ってしまうのは「こうすればこうなる」という人間の浅はかな知恵だけで先を見通そうとし、人為的に行き詰まりを作り出しているから。壁に突き当たったら、この教えを心に留めてよく振り返れば、どこで間違っていたかに気づく。普段から心を磨き智慧を蓄え、神書を拝読することが勧められている。', '約2分半', '11/04'],
+  ['../3d/pragmatism/', 'プラグマチズム', 'プラグマチズム', '信仰を 行いに 表す', '筆者は若い頃、アメリカの哲学者ウィリアム・ジェームズの「プラグマチズム」に深く惹かれた。理論を語るだけでなく「哲学を行為に表す」その現実的な考え方に共鳴し、仕事や日常生活に取り入れた。のちに宗教を信仰すると、その考え方を宗教にも応用して「宗教行為主義」を唱える。政治家・実業家・教育家・芸術家など、どんな職業や境遇でも宗教的な信念を日々の行動に表せば、誠実な仕事や社会への大きな貢献につながり、自分の運命も良くなる。一方で、信仰を鼻にかける「宗教臭さ」や、熱心すぎて家庭を暗くし周りに迷惑をかける「泥臭い信仰」は人に不快感を与え、宗教そのものを疑われると戒める。理想は、少しも宗教臭さがなく普通の人と変わらないように見えながら、言動が立派で親切で周りに好感を与える「アク抜けした信仰」。', '約3分', '11/05'],
+  ['../3d/ganbari/', '頑張り（一）', '頑張り', '自力より 信仰と 時節', '世間でよく使う「頑張り」は、神様を忘れて人間の力に頼りすぎた執着や無理押しのことが多く、かえって逆効果になりやすい。人力を最大限に尽くしたうえで結果は神様にお任せして安心するのが正しい態度で、困難な時に自我で無理に頑張りを通そうとすると邪神に利用される危険がある。何より大切なのは「心の持ち方」。先の戦争やヒトラーの敗北も、無理な頑張りを貫こうとして悲惨な結末を招いた例（スポーツなどは例外）。自然界に春夏秋冬や種まきの時期があるように、人の運命や事業にも適切な時節がある。激しい変化を見極めず執着するのではなく、失敗の可能性も計算に入れ、行き詰まったら一度退いて考え直す柔軟さが必要。筆者も、美術館の建設予定地が台風で地崩れした時のように、始めてすぐ大きな障害が起きたら「神様が止めている」と捉え、あっさり計画や場所を変えている。', '約3分', '11/05'],
+  ['../3d/sukui/', '真の救いとは何ぞや', '真の救い', '物心 両面の 解決', '多くの人は宗教を精神的な救いだけと考え、病気治しのような物質的な救いは宗教の分野ではないと批判しがち。しかし従来の宗教は病気などの物質的な苦悩を救う力がなかったため、やむを得ず精神論で苦悩を減らそうとする「諦め」を説くにとどまっていた。物質面を無視した精神面だけの解決では、現実的な救いも真の安心も得られない。飢えには食べ物、病気の恐怖には本当に治る解決策があり、それが実際に解決できるという信頼があってこそ、初めて真の安心（物心両面の解決）に至る。どれほど地位や名誉、金銀財宝や美食に恵まれていても、病気に苦しんでいればすべての価値はゼロになる。だから人類を救う第一の条件であり根本は、病気を解消して健康を達成すること。最終的な目標は「病なき人間、病なき社会」を築くことだと結ぶ。', '約3分', '11/05'],
+  ['../3d/daigomi/', '信仰の醍醐味', '醍醐味', '御任せが もたらす 歓喜', '人生に生きる意欲をもたらす「味（楽しみや喜び）」は信仰にもある。神仏を極端に恐れ、厳しい戒律に縛られて怯えながら送る不自由な状態は「信仰地獄」で、本来の信仰ではない。本来の信仰は常に安心感の中にあり、生活を楽しみ歓喜に浸るもので、自然や動植物のすべてが自分を慰めてくれると感じ、万物に深い感謝と親しみが生まれる。人事を尽くしたら結果を神仏に「御任せ」するのが理想の境地。難問題も神様に委ねて時を待つと、予想や希望を上回る良い結果が得られ、一見悪い出来事もより良い結果のための布石だったと分かって深い感謝に包まれる。この奇跡に満ちた生き方こそ「信仰の醍醐味」だと結ぶ。', '約3分', '11/07'],
+  ['../3d/shujutsu/', '手術', '手術', '唯物科学への 疑念', '病気を取り除くために本来必要な身体の「機能」まで切り捨てる手術は、真の医学ではなく医学の無力を示すやむを得ない手段で、医学ではなく「技術」の進歩である。人間は造物主が創った最高傑作で、五臓六腑から皮膚まで無駄なものは一つもなく、盲腸や扁桃腺を安易に切り捨てるのは「大いなる暴力」。唯物科学そのものは全否定しないが越えてはならない境界線があり、無生物を扱う考え方を生きた人間に当てはめ人体を無生物扱いするのが根本の誤り。人間と動物を同一視してはならず、モルモットやネズミの動物実験の結果を人間に応用しても良い結果は得られない。（掲載125頁）', '約3分', '11/07'],
+  ['../3d/kannonshin/', '観音心と観音行', '観音心', '自由無碍な 魂の すがた', '「観音心」とは、既存の宗教・哲学・法律などの固定化された主義や戒律に縛られず、状況に応じて自在に対応できる自由で無碍な心のあり方で、魂が浄化された状態のこと。過去の経験や哲学の枠にはまらない純化された「明日の思想」で、一言で言えば「応変自在 融通無碍」。これまでの思想や宗教は法則や戒律に固執したため変化する現実に対応できず、国家の対立・階級闘争・宗教の派閥争いなど、あらゆる争いの根源となった。仏陀の慈悲、キリストの愛、孔子の人倫、モーゼの戒律も人類の向上に貢献したが一分野に過ぎず、真理の体現は「教えの無い教え」「戒律の無い戒律」であるべき。法をいくら細かく定めても人はかいくぐり、法が厳しくなっても犯罪は減らない。悪を正すのは外からの束縛ではなく「魂の工作（浄化）」で、天地の真理と共にある自由な魂こそが観音心だと説く。（掲載138頁）', '約3分', '11/07'],
+  ['../3d/chuya/', '霊界に於ける昼夜の転換', '昼夜の転換', '夜から 昼への 大転換', '世界は物象・空気・霊気から成り、目に見えない「霊界」では宇宙規模の「夜から昼への大転換」が起きている。この昼夜の転換は人間の五感や機械では捉えられないが、時間的な遅れ（遅差）を伴いながら、必ず現界の歴史的変化として現れる。大転換は一九三一年（昭和六年）六月十五日から始まり、約三十年後の一九六一年（昭和三十六年）に一段落する。現界では急に変わるのではなく徐々に進み、前後の準備や整理の期間を含めると約六十年を要する。これまでの時代は月が支配する「夜の世界」であったが、いよいよ「昼の世界」へと移行していく。これは釈迦やキリストといった大聖者が予言していた通りの事態である。（掲載202頁）', '約3分', '11/09'],
+  ['../3d/sakigake/', '広島 平和の先駆け', '平和の先駆け', '広島平和美術館 建設祈願祭', '2025年8月の広島平和美術館建設祈願祭のテーマは「世界都市 広島の名は世に広く 唱はれ平和の先駆けするらむ」。広島の名が世界に広まり、平和の聖地・シンボルになるという意味。医学・農業・芸術の三大革命で世界平和をつくり、その活動を社会に注目される形にするのが広島平和美術館で、真の世界平和実現にマストの建設。核兵器は開発から80年でいま1万2000発、その半分は潜水艦で海に沈みどこにあるのかわからない。核抑止の考え方が核のない世界への道を困難にし、広島で14万、長崎で7万の命が失われながら世界は核を軽く見ている。ムヒカ元大統領の「同じ石に2度つまずく馬はいない」、「平和は平和より来たる」、哲学者 芳村思風氏の「広島を原点に日本人には世界を平和にする使命がある」という言葉、そして明主様の「広島に平和の先駆けをしてみせる」というお言葉のもと、決意を持って建設する。（2025年8月 祈願祭）', '約3分', '11/09'],
+  ['../3d/kofuku/', '幸福の秘訣', '幸福の秘訣', '他人を 幸福に する事', '幸福の秘訣というと特別な魔法のように思うかもしれないが、至極当り前の話で、ただ世の人が気づかないだけ。その方法は「常に他人を幸福にする事」この一事で、筆者は長い間これを実行して素晴らしい好結果を挙げている。出来るだけ善事を行い、間さえあれば人を喜ばせ世の中の為になろうと心掛ける。妻は夫を気持よく働かせ、夫は妻を安心させ喜ばせ、親は子供の将来を思い、子供は親に快く心服する。政治家は自分の事を棚上げにして国民の幸福を第一とし、上役にも下役にも愛と親切と誠を尽す。善事を多くした人程幸福者になる事は請合いで、みんなが気を揃えれば世界一の理想国家となり、病貧争絶無の地上天国が出現する。自分が救われようとする小乗信仰でなく、多くの人を救おうとするのが大乗信仰で、自分だけ救われたいのは自己愛だから神様はあまり守護されない。自分の事を第二にし他人を良くするのが誠で、自分の国家や階級だけでなく人類愛を本として判断しなければならないと説く。', '約3分', '11/09'],
+  ['../3d/goshintai/', '御神体様御奉斎', '御神体様御奉斎', '観音様の 光を お祀りする', '霊体一致の法則に従って神仏の霊は文字・御鏡・絵画など何かの物質に憑られ、清浄な所に御神体を安置し恭しく礼拝すれば高貴な神仏も降下され、危急の時は一瞬で守護される。御神体は観世音菩薩の御直筆と言ってもよく、筆を通して墨に光が滲透し文字から光を放射する。御奉斎すると家の霊界の曇り（祖先以来の罪穢）が日に日に解け、愛が湧いて争いが無くなり健康になり、悪魔は光を恐れて退散し一家は栄えて天国となる。お祀りして初めて信仰の門の中に入り、一軒でも余計にお祀りすればそれだけ地上天国が早く来る。ただし想念の一致と御奉斎の順序が大切で、押しつけず本人が判って是非という時に祀り、反対者があれば時を待つ。（新パンフレットに基づく教修17）', '約3分', '11/11'],
+  ['../3d/ireisai/', '慰霊祭', '慰霊祭', '祖霊を お祀りする', '人間は肉体と霊体の二元素から成り、現界と霊界を交互に無窮に往来する。死ぬと霊は直ちに霊界の中間帯である八衢へ行き、三途の川で奪衣婆に白衣へ替えさせられ、罪穢の多少で黒・青・紅・黄・白に染まる。閻魔の庁では浄玻璃の鏡と閻魔の帳面で厳正公平に審判され、八衢で約三十年修行して改心すれば極楽へ振り替えられる。霊界は上中下三段の合計九段階で、天国の主宰神は天照大御神・月読尊と素盞嗚尊・稚姫君尊、仏界は一段低い。地獄の最下段は凍結の根底の国。霊界で何十年何百年と暮らして再び生まれる輪廻転生。遺族の誠心誠意と善徳で祖霊の浄化は進むので、祖霊を神霊として祀り毎月慰霊祭を執り行う。（新パンフレットに基づく教修22）', '約3分', '11/12'],
+  ['../3d/norito/', '天津祝詞・善言讃詞', '天津祝詞・善言讃詞', '言霊の 優れた 祝詞', '天津祝詞は、大祓詞の中の太祝詞から最も大切な言葉を選び、江戸時代に短縮した祝詞（禊祓祝詞）で、言霊が非常に優れている。伊邪諾尊の御禊祓いに御出現された祓戸の大神に、諸々の罪穢れを祓い浄めて下さいと、八百萬の神々と共に願う。善言讃詞は昭和10年、明主様が観音経（法華経 第25章 観世音菩薩普門品）を編集短縮し、仏教の良い点を神式にした祝詞。観世音菩薩は主神の夜の時代の仮の御姿で、夜昼転換と共に光明如来・弥勒・メシヤとなり、三毒五濁を浄め、五風十雨のみろくの世・天国浄土を生む。悪口・愚痴・偽りは霊界を曇らせ、善言は光となって曇りを解消する。魂の清い者程、言霊の偉力は発揮される。', '約5分', '11/11'],
+  ['../3d/hiru/', '昼の宗教・太陽の救い', '昼の宗教', '楽しみながら 浄まる 天国的宗教', '今日までの宗教は悉く地獄的宗教で、救世教こそ初めて生まれた天国的宗教である。入信すると家族も日を逐うて健康になり、凡てが順調に運び歓喜の生活者となる。夜の世界の宗教は苦しみの歴史で、難行苦行・粗衣粗食・厳しい戒律で浄めたが、昭和六年以降霊界は昼になりつつあり、天国を造る事が容易になった。救世教は苦しまないで楽しみながら浄化し、人生を楽しむ事を神の恵みとする。大乗的本教には宗教・哲学・政治・経済・教育・芸術・医学が悉く包含され、太陽が凡ゆる色を白一色にする如く、昼の宗教・太陽の救いである。天国は芸術の世界で、美術を楽しみながら魂が向上する。泣くが如く訴うるが如き祈りでなく言葉は簡単に、ニコニコ笑って救われてゆくのが本当の天国的宗教。（新パンフレットに基づく教修15）', '約3分', '11/12'],
+  ['../3d/risshunsai/', '立春祭と地上天国祭', '立春祭と地上天国祭', '神界の 年明け 光立つ春', '立春祭とは、長い夜の間 隠退・化仏されていた正しい神々が、夜昼転換に伴って元の神位神格に復帰され、偽悪醜の世を立て替え立て直される節目となる「神界の年明け、光立つ春」の祭典。罪の裁き主・国常立尊は、統治が窮屈だと節分の夜に艮（東北）の芦別山へ封じ込められ（炒り豆の「鬼は外」）、神の光なき夜の時代となった。国常立尊は霊界で閻魔大王となり、現界では罪の許し主・伊都能売大神となる。伊都能売大神は化仏してインドへ逃れ、富士山に兄の花姫尊・琵琶湖に伊都能売金龍を残し、インドで観世音菩薩として説法した。昼の時代には閻魔大王が霊で現れる最後の審判、伊都能売大神は明主様との神人合一による御神書・御浄霊の最後の救済となる。2月4日立春祭（霊）と6月15日地上天国祭（体）の節目に、先ず押し込めた罪を御詫びし、偽悪醜から真善美へ転換し、神様を迎えて御神業・浄霊実践へ立ち上がる。（新パンフレットに基づく教修16）', '約7分', '11/12'],
+  ['../3d/meshiya/', '神人合一・メシヤ降誕', '神人合一・メシヤ降誕', '明主様の お腹に 光の玉', '御主神の御働きは、国常立尊（艮の金神・閻魔大王として最後の審判）と、伊都能売大神（インドの観世音菩薩・富士山の兄の花姫尊・琵琶湖の伊都能売金龍）の二つ。明主様は最初は神憑りで、やがてお腹に神様が入られ、神と人との区別がない真の神人合一となった。メシヤは肉体のまま天から降るのではなく、特殊な神霊が選ばれた人間の肉体に宿る。麻邇の玉・如意宝珠とは観音様の身魂で、その一厘の御魂（ポチ）によって五六七の御代が生まれる。昭和4年に琵琶湖の金龍神が守護神となり、昭和9年の霊写真には千手観音が現れた。昭和25年、留置場で6月15日に光の玉へ高位の神様の魂が宿り、メシヤ降誕となった。', '約5分', '11/12'],
+  ['../3d/yoruhiru/', '夜昼転換と地上天国の誕生・最後の審判', '夜昼転換・最後の審判', '霊界の 夜が 昼に 変わった', '昭和6年6月15日、千葉県鋸山の山頂で、明主様は「夜昼転換」の天啓を得られた。凡ゆる事象は霊界に先に起こり現界に移写する（霊主体従）。今迄の霊界は夜で日が隠れ、月土日の順序だったが、日月地の正しい順序となり、悪主善従は善主悪従に、水主火従は火主水従に転換する。昼の世界では人は悪に趣味を持たなくなり、地上天国とは芸術の世界である。五六七世界の土台は霊界に既に築かれ、三災絶無の永遠の平和が来る。最後の審判とは夜昼を分ける世界的大浄化作用で、火素の増量によって罪穢（薬毒と曇り）は清算され、汚れた者は衰え清き者は栄える。数千年の暗黒時代の罪悪は太陽の光で暴露され、善は栄え万人生を楽しむ時代となる。', '約7分', '11/13'],
+  ['../3d/keshin/', '観世音菩薩の化身', '観世音菩薩の化身', '岡田茂吉は 神人合一', '観世音菩薩とは、天地の創造主が人類救済を意図し、菩薩の位に身を落として地上に顕現された最高神の化身仏で、帝王（メシヤ）となる昼の時代を待つ皇太子（待期のメシヤ）の姿。その力は明主様との神人合一を通じて観音力として発現し、菩薩・如来・弥勒を経て主神（メシヤ）の絶対力へと至る。化身とは神仏が衆生済度のため形を変えて人間としてこの世に現れること。昭和元年の観音様最初の神憑り（見真実）、鋸山での夜昼転換の感得、大日本観音会の立教から世界メシヤ教、留置所の神事（神人合一の完了）、メシヤ降誕仮祝典、昇天までの歩み。超人の揮う力は観音力で、観音の光で闇のない大光明世界ができる。腹の光の玉の光が手・筆を通って紙に印象され、書いた文字から光が出る。（新パンフレットに基づく教修2）', '約7分', '11/13'],
+  ['../3d/jouka/', '浄化作用', '浄化作用', '病気とは 浄める はたらき', '大宇宙の一切は悉く調和していて、不調和とは人間が作った反自然の結果。森羅万象は汚穢が溜ると浄化作用が起って浄められるのが法則で、病貧争災すべての苦しみは罪穢の浄化作用である。貧乏も争いも戦争も、その根源は体と霊の病気にあるから、三大災厄の王座である病気さえ解決すれば、病貧争絶無の地上天国が実現する。だから医学の革命こそ人類救済の基本条件。人間は生まれながら毒素を持ち、それを体外へ出す自然浄化作用の苦痛を病気と名付けた。病気の原因は、魂の穢れとなる罪（先天的は祖先、後天的は自分の罪穢）と、濁血を作る薬剤である。', '約6分', '11/13'],
+  ['../3d/reitai/', '霊体一致・霊主体従・霊層界', '霊体一致', '霊が主で 体が従', 'これほど文化が進歩しても幸福が伴わないのは、体的文化のみ進んで霊的文化が遅れていたからで、霊的文化の飛躍によって人類に一大覚醒を促す。凡ゆる物質は霊と体から成立し（霊体一致）、一切は霊が主で体が従である（霊主体従）。動物は精霊の中心に心、心の中心に魂がある。人間には本・副・正の三つの守護神があり、本守護神は神の分霊で良心、副守護神は憑依した動物霊で邪念、正守護神は祖霊中から選ばれる。霊衣・アウルという光波は厚い程幸福で薄い程不幸。人は霊線によって生存を保ち、神の命によって生まれて一人一人に使命が与えられ、死ぬと霊界で浄霊作用を受けて再び生まれ、二つの世界を無窮に往来している。（資格者信徒基礎教修 1）', '約5分', '11/13'],
+  ['../3d/rita/', '幸福論と利他の精神', '幸福論と利他', '他者の幸せを願うことが 真の幸福', '誰もが幸せを求めているけれど、本当の幸福とは一体どこにあるのだろうか。自分の利益だけを追い求めて、あれもこれもとかかえ込んでも、心の渇きは癒えず、心のコップは空っぽのまま。ある日の帰り道、重い荷物のおばあさんを見て、ふと他者のために動いてみる。これが利他の精神の第一歩。打算や見返りを求めることなく、自然な流れでそっと手を差し伸べる。おばあさんの笑顔を見た瞬間、誰かの喜びが不思議と自分自身の心を最も豊かに満たしていく。利他の心は周囲に伝染し、人々が互いに助け合う調和のとれた世界が広がる。他者の幸せを願うこと、それこそが決して揺るがない真の幸福への道。', '約3分', '11/25'],
+];
+
+// ---------- 見た動画を覚えておく（この端末だけ） ----------
+let seen = {};
+try { seen = JSON.parse(localStorage.getItem('tana3dSeen') || '{}') || {}; } catch (e) {}
+function markSeen(h) { seen[h] = 1; try { localStorage.setItem('tana3dSeen', JSON.stringify(seen)); } catch (e) {} }
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const icon = h => h + 'icon-180.png?v=1';
+const NEWEST = APPS[APPS.length - 1];
+
+// ---------- 棚から削除した動画（この端末だけ。あとで もどせる） ----------
+let hidden = [];
+try { hidden = JSON.parse(localStorage.getItem('tana3dHidden') || '[]') || []; } catch (e) {}
+function saveHidden() { try { localStorage.setItem('tana3dHidden', JSON.stringify(hidden)); } catch (e) {} }
+const isHidden = a => hidden.includes(a[0]);
+
+// ---------- 棚をつくる ----------
+// ---------- 並び順（並べかえた順番をこの端末で覚える。新しく足した動画は最後に入る） ----------
+let order = [];
+try { order = JSON.parse(localStorage.getItem('tana3dOrder') || '[]') || []; } catch (e) {}
+function ordered() {
+  const by = h => APPS.find(a => a[0] === h);
+  const list = [...new Set(order)].map(by).filter(Boolean);
+  APPS.forEach(a => { if (!list.includes(a)) list.push(a); });
+  return list.filter(a => !isHidden(a));
+}
+function saveOrder(list) { order = list.map(a => a[0]).concat(order.filter(h => hidden.includes(h))); try { localStorage.setItem('tana3dOrder', JSON.stringify(order)); } catch (e) {} }
+let shown = [];
+function renderShelf(id, list) {
+  shown = list;
+  document.getElementById(id).innerHTML = list.map((a, i) => {
+    const dot = seen[a[0]] ? '' : a === NEWEST ? '<i class="dot newl">NEW</i>' : '<i class="dot"></i>';
+    return `<button class="app" data-i="${i}"><img src="${icon(a[0])}" alt="">${dot}<span class="n">${esc(a[2])}</span></button>`;
+  }).join('');
+}
+function renderAll() {
+  renderShelf('shelf', ordered());
+  // 新着：削除していない中で いちばん新しい動画
+  const top = [...APPS].reverse().find(a => !isHidden(a));
+  document.getElementById('heroArea').style.display = top ? '' : 'none';
+  if (top) {
+    document.getElementById('hero').innerHTML =
+      `<div class="hero"><img src="${icon(top[0])}" alt=""><div><span class="k">いちばん新しい動画</span><b>${esc(top[1])}</b><span>${esc(top[3])}（${esc(top[5])}）</span><button class="play" id="heroPlay">▶ 再生</button></div></div>`;
+    document.getElementById('heroPlay').onclick = () => { queue = null; listVoice = null; play(top[0], top[1]); };
+  }
+  if (!ordered().length) document.getElementById('shelf').innerHTML = '<p class="note" style="grid-column:1/-1">棚に動画がありません</p>';
+  const tb = document.getElementById('trashBtn');
+  tb.textContent = `🗑 削除した動画（${hidden.length}本）を もどす`; tb.classList.toggle('hide', !hidden.length);
+}
+renderAll();
+document.querySelectorAll('.shelf').forEach(s => s.addEventListener('click', e => {
+  const b = e.target.closest('.app'); if (!b) return;
+  const a = shown[+b.dataset.i];
+  if (a[7]) openSheet(a); else { queue = null; listVoice = null; play(a[0], a[1]); }
+}));
+
+// ---------- 並べかえ：▲▼ で1つずつ動かす ----------
+const sortBtn = document.getElementById('sortBtn'), sortBox = document.getElementById('sortBox');
+let sorting = false, lastMoved = '';
+function renderSort() {
+  const list = ordered();
+  sortBox.innerHTML = list.map((a, i) =>
+    `<div class="row${a[0] === lastMoved ? ' moved' : ''}"><img src="${icon(a[0])}" alt=""><span>${i + 1}. ${esc(a[1])}</span>` +
+    `<button data-m="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="上へ">▲</button><button data-m="${i}" data-d="1" ${i === list.length - 1 ? 'disabled' : ''} aria-label="下へ">▼</button><button class="rm" data-rm="${i}" aria-label="削除">🗑</button></div>`).join('') +
+    `<button class="reset" id="resetBtn">作った順に もどす</button>`;
+  document.getElementById('resetBtn').onclick = () => { saveOrder(APPS); lastMoved = ''; renderSort(); };
+}
+sortBox.addEventListener('click', e => {
+  const rm = e.target.closest('button[data-rm]');
+  if (rm) {
+    const a = ordered()[+rm.dataset.rm];
+    if (confirm(`「${a[1]}」を棚から削除しますか？\n（あとで「削除した動画を もどす」で戻せます）`)) { hidden.push(a[0]); saveHidden(); renderAll(); renderSort(); }
+    return;
+  }
+  const b = e.target.closest('button[data-m]'); if (!b) return;
+  const list = ordered(), i = +b.dataset.m, j = i + +b.dataset.d;
+  if (j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]]; lastMoved = list[j][0];
+  saveOrder(list); renderSort();
+});
+sortBtn.onclick = () => {
+  sorting = !sorting; lastMoved = '';
+  sortBtn.textContent = sorting ? '✓ できた' : '⇅ 並べかえ・削除'; sortBtn.classList.toggle('on', sorting);
+  document.getElementById('shelf').classList.toggle('hide', sorting); document.getElementById('playRow').classList.toggle('hide', sorting); sortBox.classList.toggle('on', sorting);
+  document.getElementById('note').textContent = sorting ? '▲▼ で順番を入れかえ、🗑 で棚から削除できます（この端末で覚えます）' : '赤い点：まだ見ていない動画';
+  if (sorting) renderSort(); else renderAll();
+};
+
+// ---------- 説明のシート ----------
+const sheet = document.getElementById('sheet'), sheetBg = document.getElementById('sheetBg');
+function openSheet(a) {
+  const [h, name, , one, desc, len, date, parts] = a;
+  sheet.innerHTML =
+    `<div class="top"><img src="${icon(h)}" alt=""><div><b>${esc(name)}</b><span>${esc(one)}</span>` +
+    (parts ? '' : `<button class="play" id="sheetPlay">▶ 再生</button>`) + `</div></div>` +
+    `<div class="facts">` +
+      `<div>長さ<em>${esc(len)}</em></div><div>声<em>18人</em></div>` +
+      `<div>作った日<em>${esc(date)}</em></div></div>` +
+    `<p class="desc">${esc(desc)}</p>` +
+    (parts ? `<div class="parts">${parts.map((p, i) => `<button data-p="${i}"><img src="${icon(p[0])}" alt=""><div>${esc(p[1])}<small>${esc(p[2])}</small></div></button>`).join('')}</div>` : '') +
+    `<button class="del" id="sheetDel">🗑 棚から削除</button>` +
+    `<button class="close" id="sheetClose">とじる</button>`;
+  const sp = document.getElementById('sheetPlay'); if (sp) sp.onclick = () => { queue = null; listVoice = null; play(h, name); };
+  sheet.querySelectorAll('.parts button').forEach(b => b.onclick = () => { const p = parts[+b.dataset.p]; queue = null; listVoice = null; play(p[0], p[1], h); });
+  document.getElementById('sheetDel').onclick = () => {
+    if (!confirm(`「${name}」を棚から削除しますか？\n（あとで「削除した動画を もどす」で戻せます）`)) return;
+    hidden.push(h); saveHidden(); closeSheet(); renderAll(); if (sorting) renderSort();
+  };
+  document.getElementById('sheetClose').onclick = closeSheet;
+  sheet.classList.add('on'); sheetBg.classList.add('on'); sheet.scrollTop = 0;
+}
+// 削除した動画の一覧：1つずつ、または全部 もどす
+function openTrash() {
+  const list = APPS.filter(isHidden);
+  if (!list.length) { closeSheet(); return; }
+  sheet.innerHTML = `<h3>削除した動画</h3><p class="hint">もどすと、また棚に並びます</p>` +
+    list.map(a => `<div class="hrow"><img src="${icon(a[0])}" alt=""><span>${esc(a[1])}</span><button data-h="${esc(a[0])}">もどす</button></div>`).join('') +
+    `<button class="allback" id="allBack">全部 もどす</button><button class="close" id="sheetClose">とじる</button>`;
+  sheet.querySelectorAll('.hrow button').forEach(b => b.onclick = () => { hidden = hidden.filter(x => x !== b.dataset.h); saveHidden(); renderAll(); if (sorting) renderSort(); openTrash(); });
+  document.getElementById('allBack').onclick = () => { hidden = []; saveHidden(); renderAll(); if (sorting) renderSort(); closeSheet(); };
+  document.getElementById('sheetClose').onclick = closeSheet;
+  sheet.classList.add('on'); sheetBg.classList.add('on'); sheet.scrollTop = 0;
+}
+document.getElementById('trashBtn').onclick = openTrash;
+function closeSheet() { sheet.classList.remove('on'); sheetBg.classList.remove('on'); }
+sheetBg.onclick = closeSheet;
+
+// ---------- 再生：棚の中で動画のページを開く（もどると棚に戻る） ----------
+const player = document.getElementById('player');
+let frameEl = document.getElementById('frame');
+// 動画ごとに新しい iframe に入れかえる（src を変えると「もどる」の履歴が増えて、棚に戻れなくなるため）
+function newFrame(h) {
+  const f = document.createElement('iframe');
+  f.id = 'frame'; f.title = '動画'; f.setAttribute('allow', 'autoplay');
+  // いつも いちばん新しい動画のページを開く（端末に残った前のページだと、続けて見るときの声の設定が効かないため）
+  if (h) { f.src = h + (h.includes('?') ? '&' : '?') + 't=' + Date.now(); f.addEventListener('load', () => { tightTop(f); autoStart(f); }); }
+  frameEl.replaceWith(f); frameEl = f;
+}
+// 棚の中で見るときは、動画のページの上のすき間（画面上の切り欠きの分）をつめる。上の「もどる」の帯がすでに空けているため
+function tightTop(f) {
+  try {
+    const d = f.contentDocument, s = d.createElement('style');
+    s.textContent = 'body { padding-top: 4px !important; }';
+    d.head.appendChild(s); f.contentWindow.scrollTo(0, 0);
+  } catch (e) {}
+}
+// cur：いま再生している棚の動画（三尊の弥陀の①②③のときも、棚の「三尊の弥陀」）
+let cur = '', ending = 0;
+// ---------- 音：棚で押したときに音の出口を1つ開けておき、どの動画もそこから鳴らす ----------
+// iPhone は、画面を押していないときに新しく音を鳴らし始められない。そのため連続再生で次の動画に進むと
+// 「再生する」を押すまで音が出なかった。最初に押したときの音の出口を使い回せば、次の動画もそのまま鳴る
+let pac = null, bus = null;
+function unlockAudio() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  try {
+    if (!pac) pac = new (window.AudioContext || window.webkitAudioContext)();
+    pac.resume();
+    const s = pac.createBufferSource(); s.buffer = pac.createBuffer(1, 1, 22050); s.connect(pac.destination); s.start(0);
+  } catch (e) {}
+}
+// 動画のページの AudioContext を、棚の音の出口に差しかえる。動画ごとに音量のつまみ（bus）を分け、
+// 次の動画や棚に戻ったときは前の動画のつまみを外して、前の声や音楽が残らないようにする
+function shareAudio(w) {
+  dropBus();
+  if (!pac) return;
+  const my = bus = pac.createGain(); my.connect(pac.destination);
+  const ctx = new Proxy(pac, {
+    get(t, k) { if (k === 'destination') return my; const v = Reflect.get(t, k); return typeof v === 'function' ? v.bind(t) : v; },
+    set() { return true; },
+  });
+  const Ctx = function () { return ctx; };
+  w.AudioContext = Ctx; w.webkitAudioContext = Ctx;
+}
+function dropBus() { try { if (bus) bus.disconnect(); } catch (e) {} bus = null; }
+
+function play(h, name, shelfH) {
+  unlockAudio();
+  closeSheet(); markSeen(shelfH || h); renderAll();
+  cur = shelfH || h; ending = 0; clearTimeout(nextTimer);
+  dropBus(); // 前の動画の音を すぐ止める
+  document.getElementById('playTitle').textContent = name;
+  newFrame(h);
+  const was = player.classList.contains('on');
+  player.classList.add('on'); document.body.style.overflow = 'hidden';
+  if (!was) try { history.pushState({ play: 1 }, ''); } catch (e) {}
+}
+
+// ---------- 連続再生：動画が終わったら、棚の並び順で次の動画を自動で始める ----------
+let cont = true;
+try { cont = localStorage.getItem('tana3dCont') !== '0'; } catch (e) {}
+const contBtn = document.getElementById('contBtn');
+function showCont() { contBtn.textContent = cont ? '🔁 連続 ON' : '🔁 連続 OFF'; contBtn.classList.toggle('on', cont); }
+contBtn.onclick = () => {
+  cont = !cont; showCont(); try { localStorage.setItem('tana3dCont', cont ? '1' : '0'); } catch (e) {}
+  if (!cont && ending) { clearTimeout(nextTimer); ending = 0; document.getElementById('playTitle').textContent = nameOf(cur); }
+};
+showCont();
+const nameOf = h => (APPS.find(a => a[0] === h) || [, ''])[1];
+// 続けて見る順番（「ランダムに 続けて」「新しい順から 続けて」のとき。ふだんは棚の並び順）
+let queue = null;
+// 「全部 続けて」「ランダム」「新しい順」で見るときは、最初は声を3つのグループの12人全員からランダムにする
+// （1本だけ選んだときは、その動画で選んだ声のまま）。途中で声を変えたら、次の動画からも その声のまま最後まで続ける
+let listVoice = null; // 続けて見ている間の声：{ e：VOICEVOX・COEIROINK・AivisSpeech・ランダム のどれか（ランダムは -1）, v：順番か1人か }
+// いま見ている動画で選んである声を覚えておく（次の動画も同じ声にするため）
+function keepVoice() {
+  if (!listVoice) return;
+  try {
+    const w = frameEl.contentWindow;
+    if (w.eval("typeof ENGINES === 'undefined'")) return;
+    listVoice = { e: w.eval('vset === RAND ? -1 : vset'), v: w.eval('voiceNo') };
+  } catch (e) {}
+}
+// 次の動画（三尊の弥陀は「全部まとめて」を流す）
+function nextOf(h) {
+  const list = queue || ordered(), i = list.findIndex(a => a[0] === h);
+  return i >= 0 ? list[i + 1] : null;
+}
+function playApp(a) { if (a[7]) { const z = a[7][a[7].length - 1]; play(z[0], a[1], a[0]); } else play(a[0], a[1]); }
+let nextTimer = 0;
+setInterval(() => {
+  if (!player.classList.contains('on') || ending) return;
+  let done = false;
+  try { done = frameEl.contentWindow.eval('running && !playing && pos >= TOTAL'); } catch (e) {}
+  if (!done) return;
+  ending = 1;
+  keepVoice();
+  const n = nextOf(cur), title = document.getElementById('playTitle');
+  if (!cont) return;
+  if (!n) { title.textContent = '全部 見終わりました'; return; }
+  let s = 5;
+  const tick = () => {
+    if (!ending) return;
+    if (s <= 0) { keepVoice(); playApp(n); return; } // 待っている間に声を変えたときも、次の動画はその声で
+    title.textContent = `次は「${n[1]}」… ${s}`; s--;
+    nextTimer = setTimeout(tick, 1000);
+  };
+  tick();
+}, 500);
+// 続けて見る：渡された順番で、最初の動画から
+function playList(list, q) {
+  if (!list.length) return;
+  if (!cont) { cont = true; showCont(); try { localStorage.setItem('tana3dCont', '1'); } catch (e) {} }
+  queue = q ? list : null; listVoice = { e: -1, v: -1 }; // 最初はランダム（12人全員から）
+  playApp(list[0]);
+}
+// 全部 続けて：棚のいちばん上から
+document.getElementById('allBtn').onclick = () => playList(ordered(), false);
+// ランダムに 続けて：棚の動画を まぜた順番で
+document.getElementById('rndBtn').onclick = () => {
+  const list = ordered();
+  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  playList(list, true);
+};
+// 新しい順から 続けて：いちばん新しく作った動画から、古いほうへ
+document.getElementById('newBtn').onclick = () => playList([...APPS].reverse().filter(a => !isHidden(a)), true);
+// 動画のページが開いたら、その「▶ 再生する」を自動で押す。
+// iPhone などで音が出せない（音の準備が止まったまま）ときは、止めて「▶ 再生する」を出したままにする（1回押せば再生）
+function autoStart(f) {
+  const w = f.contentWindow; if (!w || f !== frameEl || !player.classList.contains('on')) return;
+  try {
+    shareAudio(w);
+    const go = () => {
+      const btn = w.document.getElementById('startBtn'); if (!btn) return;
+      // 続けて見るときは、続けている間の声にする（最初はランダム。途中で変えたら その声）。この端末に覚えている声の選びかたは変えない
+      if (listVoice) try { w.eval(`if (typeof ENGINES !== 'undefined') { vset = ${listVoice.e} < 0 ? RAND : ${listVoice.e}; voiceNo = ${listVoice.v}; if (vset === RAND) shuffleVoices(); makeNameBtns(); showVoice(); useVoices().forEach(loadVoice); }`); } catch (e) {}
+      btn.click();
+      setTimeout(() => {
+        try {
+          if (w.eval('ac && ac.state') === 'running') return;
+          w.eval("playing = false; stopSpeak(); bgmOn(false); document.getElementById('startBox').classList.remove('hide')");
+        } catch (e) {}
+      }, 700);
+    };
+    // 字の準備ができてから（動画のページの最初の一枚と同じ）
+    Promise.race([w.document.fonts.ready, new Promise(r => setTimeout(r, 1500))]).then(go);
+  } catch (e) {}
+}
+function stopPlay() {
+  dropBus();
+  ending = 0; clearTimeout(nextTimer);
+  player.classList.remove('on'); document.body.style.overflow = '';
+  newFrame(''); // iframe ごと消して、声と音を止める
+}
+document.getElementById('backBtn').onclick = () => { if (history.state && history.state.play) history.back(); else stopPlay(); };
+window.addEventListener('popstate', () => { if (player.classList.contains('on')) stopPlay(); });
+
+// ---------- タイトルの左のオレンジのキャラクター（歩く） ----------
+(function titleMascot() {
+  const c = document.getElementById('ccTitle'), g = c.getContext('2d'), q = 4, oy = 5;
+  function draw(now) {
+    const t = now / 1000 / 1.4;
+    const R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(Math.round(x * q), Math.round(y * q), Math.round(w * q), Math.round(h * q)); };
+    g.clearRect(0, 0, c.width, c.height);
+    const col = '#d97757', f = Math.floor(t * 6) % 4, hop = f % 2 ? -1 : 0;
+    const up = [f === 1, f === 3, f === 3, f === 1];
+    [2, 4, 7, 9].forEach((x, i) => R(x, oy + 6, 1, up[i] ? 1 : 2, col));
+    const y0 = oy + hop;
+    R(2, y0, 8, 6, col); R(0, y0 + 2, 2, 2, col); R(10, y0 + 2, 2, 2, col);
+    const blink = (t % 3) > 2.85;
+    R(3, y0 + 1 + (blink ? .6 : 0), 1, blink ? .4 : 1, '#1a1612'); R(8, y0 + 1 + (blink ? .6 : 0), 1, blink ? .4 : 1, '#1a1612');
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+<!-- 更新した日時（GitHub に反映した日時が自動で出る）。画面のいちばん下に小さく出す -->
+<script>(function(){var d=new Date(document.lastModified);if(isNaN(d)||Math.abs(Date.now()-d)<5000)return;function p(n){return('0'+n).slice(-2);}
+var e=document.createElement('div');e.id='appVer';e.textContent='更新 '+d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+e.style.cssText='display:block;width:100%;text-align:center;font:11px/1.4 sans-serif;color:inherit;opacity:.6;margin-top:10px;pointer-events:none;';
+document.body.appendChild(e);})();</script>
+</body>
+</html>
