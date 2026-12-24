@@ -23,7 +23,7 @@ const Opening = (() => {
   }
   const G5 = [[-2, .06], [-1, .24], [0, .4], [1, .24], [2, .06]];
   function mixed(f) { let o = null; for (const [d, w] of G5) { const v = f(d); o = o ? o.map((x, i) => x + v[i] * w) : v.map(x => x * w); } return o; }
-  const S = (x, a, b) => ease((x - a) / (b - a)), pos = x => (x + Math.sqrt(x * x + .04)) / 2; // だんだん切りかわる・かどのない max(0,x)
+  const Sm = (x, a, b) => ease((x - a) / (b - a)), pos = x => (x + Math.sqrt(x * x + .04)) / 2; // だんだん切りかわる・かどのない max(0,x)
   // 列の中身：腰x,腰y,体のかたむき,肩のひらき, 右足x,y, 左足x,y, 右手x,y, 左手x,y, バットの向き,バットの高さ
   const pitching = track([
     [0, [.02, .92, 0, .2, -.08, 0, .16, 0, .06, 1.2, .1, 1.2, 0, 0]],
@@ -54,7 +54,7 @@ const Opening = (() => {
     [1, [0, .8, .1, .18, -.2, 0, .2, 0, .22, .95, .3, 1.0, 0, 0]]
   ], .035, true);
   function moving(a, run) { // 走る（run=1）・歩く（run=0）。a=足の回り
-    const foot = q => { const s = Math.sin(q), x = Math.cos(q), up = S(s, -.25, .75); return run ? [.44 * x - .02, up * (.3 + .17 * pos(-x))] : [.3 * x, up * .1]; };
+    const foot = q => { const s = Math.sin(q), x = Math.cos(q), up = Sm(s, -.25, .75); return run ? [.44 * x - .02, up * (.3 + .17 * pos(-x))] : [.3 * x, up * .1]; };
     const [rx, ry] = foot(a), [lx, ly] = foot(a + PI), s = Math.cos(a);
     return run ? [0, .9 + .045 * (.5 - .5 * Math.cos(2 * a)), .2, .05 * s, rx, ry, lx, ly, .16 - .33 * s, 1.12 - .17 * s, .2 + .33 * s, 1.12 + .17 * s, 0, 0]
       : [0, .91 + .015 * (.5 - .5 * Math.cos(2 * a)), .03, .06 + .02 * s, rx, ry, lx, ly, -.01 - .17 * s, .82 + .02 * s, .06 + .17 * s, .84, 0, 0];
@@ -81,7 +81,7 @@ const Opening = (() => {
     if (o.ground) { c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.ellipse(px, -.02, .62, .06, 0, 0, 7); c.fill(); }
     const ux = Math.sin(lean), uy = Math.cos(lean), P0 = [px, py], C = [px + ux * .5, py + uy * .5], tp = (s, l) => [P0[0] + ux * .5 * s + uy * l, P0[1] + uy * .5 * s - ux * l];
     const SR = tp(.94, -w), SL = tp(.94, w), HR = tp(-.02, -w * .5), HL = tp(-.02, w * .5);
-    const leg = (h, x, y) => { const [kn, an] = bend(h, [x, y + .085], .45, .44, 1), mid = at(kn, an, .42), dn = Math.max(-.9, -y * 1.9 * lerp(.25, 1, S(px - x, -.15, .2))), toe = [an[0] + Math.cos(dn) * .17, an[1] - .045 + Math.sin(dn) * .17], heel = [an[0] - Math.cos(dn) * .055, an[1] - .045 - Math.sin(dn) * .055];
+    const leg = (h, x, y) => { const [kn, an] = bend(h, [x, y + .085], .45, .44, 1), mid = at(kn, an, .42), dn = Math.max(-.9, -y * 1.9 * lerp(.25, 1, Sm(px - x, -.15, .2))), toe = [an[0] + Math.cos(dn) * .17, an[1] - .045 + Math.sin(dn) * .17], heel = [an[0] - Math.cos(dn) * .055, an[1] - .045 - Math.sin(dn) * .055];
       seg(mid, an, .058, .043, HOME.sock); seg(heel, toe, .045, .034, '#1c1c20'); c.strokeStyle = '#e9e6da'; c.lineWidth = .012; c.beginPath(); c.moveTo(heel[0], heel[1] - .04); c.lineTo(toe[0], toe[1] - .032); c.stroke();
       seg(kn, mid, .079, .066, HOME.pant, stripe); seg(h, kn, .112, .08, HOME.pant, stripe); };
     const arm = (s, x, y, dir) => { const [el, hd] = bend(s, [x, y], .3, .3, dir), sl = at(s, el, .72); seg(el, hd, .05, .035, HOME.under); seg(s, el, .056, .05, HOME.under); seg(at(s, el, .68), sl, .077, .077, HOME.trim); seg(s, at(s, el, .64), .082, .079, HOME.shirt, stripe); return hd; };
@@ -96,7 +96,7 @@ const Opening = (() => {
     smooth(line); c.fillStyle = skinGrad(...tp(.5, 0), nx, ny, sw * 1.02, HOME.shirt); c.fill(); c.save(); c.clip();
     if (stripe) { c.strokeStyle = 'rgba(20,20,28,.5)'; c.lineWidth = .008; for (let q = -5; q <= 5; q++) { const a = tp(-.1, q * .031), b = tp(.5, q * sw / 5.2), d = tp(1.08, q * sw / 5.6); c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(b[0], b[1], d[0], d[1]); c.stroke(); } }
     c.strokeStyle = 'rgba(40,36,50,.28)'; c.lineWidth = .018; for (const [a, b, d] of [[[.75, -sw * .9], [.5, -.02], [.42, .1]], [[.55, -.13], [.3, .0], [.2, .12]], [[.2, -.14], [.12, 0], [.16, .13]]]) { const A = tp(...a), B = tp(...b), D = tp(...d); c.beginPath(); c.moveTo(A[0], A[1]); c.quadraticCurveTo(B[0], B[1], D[0], D[1]); c.stroke(); } // 服のしわ
-    if (o.num != null) { const back = w < 0, nw = back ? S(-w, .02, .15) : S(w, .04, .16), m = back ? tp(.56, 0) : tp(.42, .07); if (nw > .02) { c.save(); c.translate(m[0], m[1]); c.rotate(-lean); c.scale(.01 * nw * (o.flip || o.mir ? -1 : 1), -.01); c.font = `900 ${back ? 25 : 12}px Arial,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = back ? 4 : 2.4; c.strokeStyle = YEL; c.strokeText(o.num, 0, 0); c.fillStyle = '#17171a'; c.fillText(o.num, 0, 0); c.restore(); } }
+    if (o.num != null) { const back = w < 0, nw = back ? Sm(-w, .02, .15) : Sm(w, .04, .16), m = back ? tp(.56, 0) : tp(.42, .07); if (nw > .02) { c.save(); c.translate(m[0], m[1]); c.rotate(-lean); c.scale(.01 * nw * (o.flip || o.mir ? -1 : 1), -.01); c.font = `900 ${back ? 25 : 12}px Arial,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = back ? 4 : 2.4; c.strokeStyle = YEL; c.strokeText(o.num, 0, 0); c.fillStyle = '#17171a'; c.fillText(o.num, 0, 0); c.restore(); } }
     if (w > .08) { const a = tp(1.02, .01), b = tp(.02, .01); c.strokeStyle = HOME.trim; c.lineWidth = .012; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
     c.restore(); { const a = tp(-.02, -.148), b = tp(-.02, .148); c.strokeStyle = '#141418'; c.lineWidth = .045; c.lineCap = 'butt'; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); c.lineCap = 'round'; }
     // 首と頭：横顔。目は帽子のかげ
@@ -112,7 +112,7 @@ const Opening = (() => {
     if (o.helmet) { c.beginPath(); c.moveTo(-.118, .05); c.lineTo(-.108, -.05); c.quadraticCurveTo(-.03, -.085, .012, -.04); c.quadraticCurveTo(.025, .02, .06, .05); c.fill(); c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = .012; c.beginPath(); c.arc(-.01, .035, .1, 1.0, 1.7); c.stroke(); }
     c.fillStyle = '#0d0d10'; c.beginPath(); c.moveTo(.05, .062); c.quadraticCurveTo(.16, .075, .215, .03); c.quadraticCurveTo(.15, .035, .06, .036); c.fill(); c.strokeStyle = RIM; c.lineWidth = .006; c.beginPath(); c.moveTo(.09, .066); c.quadraticCurveTo(.16, .068, .212, .032); c.stroke(); c.strokeStyle = YEL; c.lineWidth = .016; c.beginPath(); c.moveTo(.083, .1); c.lineTo(.094, .084); c.stroke();
     c.restore();
-    const hr = arm(SR, hrx, hry, o.run ? -1 : -1 + 2 * S(w, -.02, .16) * S(px - hrx, -.45, .1) * S(hry, .85, 1.15));
+    const hr = arm(SR, hrx, hry, o.run ? -1 : -1 + 2 * Sm(w, -.02, .16) * Sm(px - hrx, -.45, .1) * Sm(hry, .85, 1.15));
     if (w > .1) { const h = arm(SL, hlx, hly, -1); if (o.mitt) mitt(h); if (o.bat) glv(h); }
     if (o.bat) { if (!batBack) bat(); glv(hr); } else { c.fillStyle = SKIN; c.beginPath(); c.arc(hr[0], hr[1], .042, 0, 7); c.fill(); }
     if (o.ball) baseball(hr[0] + .02, hr[1] + .05, .038);
@@ -150,9 +150,28 @@ const Opening = (() => {
     const s = Math.max(1, H / 690) * zoom, y0 = H / 2 - s * (345 - up); c.save(); c.translate(W / 2, y0); c.scale(s, s); c.translate(-360, UP); c.drawImage(kosh.bg, 0, -UP, 720, 540 + UP); if (dark) { c.fillStyle = `rgba(8,14,40,${dark})`; c.fillRect(-300, -UP, 1320, 540 + UP); } return () => c.restore();
   }
 
+  // ---------- 立体の30秒（絵は kyujo3d.js の Movie。ここでは文字を重ねる） ----------
+  const line = i => { const p = P[i]; return p.bat ? `打率 ${f3(p.h / p.ab)}　${p.c.hr}本塁打` : `防御率 ${f2(p.er * 27 / p.outs)}　${p.c.so}奪三振`; };
+  function card3(u, dur, id, sub) { const a = out(u / .35), z = cl((dur - u) / .2), y = H - Math.max(96, H * .16), col = DATA[my].c; c.save(); c.globalAlpha = z * a; const g = c.createLinearGradient(0, 0, W * .8, 0); g.addColorStop(0, 'rgba(4,8,20,.88)'); g.addColorStop(1, 'rgba(4,8,20,0)'); c.fillStyle = g; c.fillRect(0, y - 58, W, 122); c.fillStyle = col; c.fillRect(0, y - 58, 12, 122); c.fillRect(0, y - 58, W * .62 * a, 3); c.restore();
+    c.save(); c.globalAlpha = .2 * z * a; c.font = `italic 900 190px Arial,sans-serif`; c.textAlign = 'right'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText(numOf(id), W - 26, y - 20); c.restore(); text(P[id].name, 44 - (1 - a) * 200, y - 12, 58, '#fff', 'left', z * a, 4); text(sub, 46 - (1 - a) * 320, y + 38, 23, '#ffd970', 'left', z * a, 2); }
+  let my = 0;
+  function scene3() {
+    my = S0(); const C = M3.cast(my), cw = parseInt(cv.style.width), ch = parseInt(cv.style.height); ST3.size(cw, ch, Math.min(2, devicePixelRatio || 1) * Math.min(1, fine / 1440)); M3.frame(Math.min(t, LEN - .01), my);
+    c.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, W, H); const top = Math.max(84, H * .17), N = DATA[my].n;
+    if (t < 4) text('さあ、野球の時間だ。', W / 2, top, 40, '#fff', 'center', Math.min((t - .7) / .7, (3.8 - t) / .4), 6);
+    else if (t < 8) { const u = t - 4; text(PARK[my].n, W / 2, H * .45, PARK[my].n.length > 7 ? 66 : 88, '#fff', 'center', Math.min((u - 1.5) / .5, (3.9 - u) / .3), 8); text(N, W / 2, H * .45 - 74, 32, '#ffd970', 'center', Math.min((u - 1.8) / .5, (3.9 - u) / .3), 14); }
+    else if (t < 11) card3(t - 8, 3, C.ace, line(C.ace)); else if (t < 13) card3(t - 11, 2, C.run, `打率 ${f3(P[C.run].h / P[C.run].ab)}　${P[C.run].sb}盗塁`); else if (t < 15) card3(t - 13, 2, C.h2, line(C.h2));
+    else if (t < 17.75) { const u = t - 15; if (u < 1.9) card3(u, 1.9, C.star, line(C.star)); if (u > 2) fill('#fff', .85 * cl(1 - (u - 2) / .3)); }
+    else if (t < 20.4) { const u = (t - 17.75) / 2.65; text('いけえええっ！', W / 2, H * .76, 62, '#fff', 'center', Math.min((u - .15) / .2, (1 - u) / .12), 4); }
+    else if (t < 25) text('ホームラン！', W / 2, top, 84, '#ffd23f', 'center', Math.min((t - 20.4) / .25, (25 - t) / .3), 4); else title(t - 25);
+    vignette(); if (t < .6) fill('#000', 1 - t / .6); if (t > LEN - .6) fill('#000', cl((t - LEN + .6) / .6)); for (const q of [8, 11, 13, 15, 20.4, 25]) if (t > q && t < q + .18) fill('#fff', .5 * (1 - (t - q) / .18));
+  }
+  const S0 = () => { try { return S ? S.my : 0; } catch (e) { return 0; } };
+
   // ---------- 30秒の場面 ----------
   const pitchT = track([[0, [0]], [1.25, [.5]], [2.1, [.735]], [3, [1.05]]]), swingT = track([[0, [0]], [1.1, [.3]], [1.75, [.46]], [2, [.6]], [2.75, [.8]]]);
   function scene() {
+    if (M3) return scene3();
     const k = Math.min(H * .365, 300), floor = Math.min(H * .85, H / 2 + k * 1.15);
     c.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); c.globalAlpha = 1; fill('#05060c');
     if (t < 4) { // 1. 暗い通路から、光のほうへ歩く3人
@@ -192,8 +211,8 @@ const Opening = (() => {
     motes(); vignette(); if (t < .5) fill('#000', 1 - t / .5); if (t > LEN - .6) fill('#000', cl((t - LEN + .6) / .6)); for (const q of [8, 11, 13, 15]) if (t > q && t < q + .16) fill('#fff', .32 * (1 - (t - q) / .16));
   }
   function title(u) {
-    const k = Math.min(H * .3, 300), floor = Math.min(H * .9, H / 2 + k * 1.5), y = H * .2; fill('rgba(4,8,26,1)', .55 * ease(u / .5)); shafts(1);
-    if (u > .1) { const a = out((u - .1) / .7); c.save(); c.globalAlpha = a; person(W * .2 - (1 - a) * 120, floor, k * .95, pitching(.22), { num: 41, mitt: 1, ground: 1 }); person(W * .8 + (1 - a) * 120, floor, k * .95, moving(.6, 1), { num: 5, helmet: 1, run: 1, ground: 1, flip: 1 }); person(W * .48, floor + 24, k * 1.12, swinging(.02 + .015 * Math.sin(u * 3)), { num: 8, helmet: 1, bat: 1, ground: 1, flip: 1 }); c.restore(); fog(.8, floor + 14); }
+    const k = Math.min(H * .3, 300), floor = Math.min(H * .9, H / 2 + k * 1.5), y = H * .2; fill('rgba(4,8,26,1)', (M3 ? .12 : .55) * ease(u / .5)); shafts(M3 ? .5 : 1);
+    if (u > .1 && !M3) { const a = out((u - .1) / .7); c.save(); c.globalAlpha = a; person(W * .2 - (1 - a) * 120, floor, k * .95, pitching(.22), { num: 41, mitt: 1, ground: 1 }); person(W * .8 + (1 - a) * 120, floor, k * .95, moving(.6, 1), { num: 5, helmet: 1, run: 1, ground: 1, flip: 1 }); person(W * .48, floor + 24, k * 1.12, swinging(.02 + .015 * Math.sin(u * 3)), { num: 8, helmet: 1, bat: 1, ground: 1, flip: 1 }); c.restore(); fog(.8, floor + 14); }
     c.save(); c.translate(W / 2, y); { const z = Math.min(1, H / 620); c.scale(z, z); } const d = out(u / .5); c.save(); c.scale(d, d); c.rotate(PI / 4); c.fillStyle = 'rgba(18,20,26,.82)'; c.strokeStyle = YEL; c.lineWidth = 6; c.fillRect(-88, -88, 176, 176); c.strokeRect(-88, -88, 176, 176); c.restore();
     [...'ベストプロ野球'].forEach((s, i) => { const q = (u - .35 - i * .13) / .28; if (q <= 0) return; const e = out(q), z = 2.4 - 1.4 * e; c.save(); c.translate((i - 3) * 95, 0); c.scale(z, z); c.globalAlpha = e; c.font = `900 96px ${FT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 20; c.strokeStyle = '#111217'; c.strokeText(s, 0, 0); c.lineWidth = 7; c.strokeStyle = YEL; c.strokeText(s, 0, 0); const g = c.createLinearGradient(0, -48, 0, 48); g.addColorStop(0, '#fff'); g.addColorStop(.5, '#fff7dc'); g.addColorStop(1, '#e9cf83'); c.fillStyle = g; c.fillText(s, 0, 0); c.restore(); }); c.restore();
     text('監督は、あなたです。', W / 2, y + 112 * Math.min(1, H / 620), 34 * Math.min(1, H / 560), '#fff', 'center', (u - 1.7) / .5, 6);
@@ -205,8 +224,17 @@ const Opening = (() => {
     84, -1, 79, -1, 76, 79, 84, -1, 81, -1, 77, -1, 81, 84, -1, -1, 83, -1, 79, -1, 83, -1, 86, -1, 84, -1, 79, 83, 84, -1, 86, -1,
     88, -1, -1, -1, 86, -1, 84, 0, 84, 0, 84, 84, 88, -1, -1, -1];
   const BASS = [45, 45, 41, 43, 45, 41, 43, 43, 45, 45, 43, 43, 41, 43, 45, 45, 0, 0, 48, 48, 41, 41, 43, 43, 48, 43, 48, 43, 41, 48];
+  // 立体版の曲：上の旋律に、和音・はやい分散和音・大だいこを重ねて、球場らしい厚い音にする
+  const CH = [[45, 52, 57, 60, 64], [45, 52, 57, 60, 64], [41, 48, 57, 60, 65], [43, 50, 55, 59, 62], [45, 52, 57, 60, 64], [41, 48, 57, 60, 65], [43, 50, 55, 59, 62], [43, 50, 55, 59, 65]];
+  function chordOf(b) { return b < 0 ? null : { 45: [57, 60, 64], 41: [53, 57, 60], 43: [55, 59, 62], 48: [55, 60, 64] }[b]; }
+  function rich(t0, L, b) { const now = AC.currentTime, rev = AC.createDelay(1), fb = AC.createGain(), w = AC.createGain(); rev.delayTime.value = .19; fb.gain.value = .34; w.gain.value = .3; b.connect(rev); rev.connect(fb).connect(rev); rev.connect(w).connect(master); wet = [rev, w];
+    BASS.forEach((m, i) => { const T = t0 + i * 4 * L; if (!m || T < now) return; const q = chordOf(m); if (!q) return; const o = AC.createGain(), f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(i < 8 ? 500 : 1100, T); f.frequency.linearRampToValueAtTime(i < 8 ? 900 : 2300, T + 4 * L); f.connect(o).connect(b); o.gain.value = 1; q.forEach(n => { for (const d of [-.07, .07]) tone(n + d, T, 4 * L * 1.02, 'sawtooth', i < 8 ? .016 : .02, f); }); if (i >= 8 && i < 16 || i >= 18) for (let j = 0; j < 8; j++) tone(q[j % 3] + 12 + (j > 5 ? 12 : 0), T + j * L / 2, L * .42, 'square', .011, b); });
+    for (let i = 0; i < 120; i++) { const T = t0 + i * L; if (T < now) continue; const big = i >= 32 && i < 64 || i >= 72; if (i < 32 && i % 8 === 0) { tone(29, T, .5, 'sine', .34, b); noise(T, .2, .05, 200, b); } if (big && i % 16 === 0) noise(T, .9, .1, 5200, b); if (big && i % 8 === 6) for (let j = 0; j < 4; j++) noise(T + j * L / 2, .06, .05 + j * .02, 1700, b); }
+    for (const s of [7, 15.4, 24]) for (let j = 0; j < 14; j++) { const T = t0 + s + j * .07; if (T > now) noise(T, .07, .02 + j * .009, 1400, b); } // 小太鼓のもり上がり
+    [[72, 76, 79, 84], [72, 77, 81, 86], [72, 76, 79, 88]].forEach((q, i) => q.forEach(n => { const T = t0 + [25, 26, 28][i]; if (T > now) tone(n - 12, T, [.9, .9, 1.6][i], 'sawtooth', .02, b); })); }
+  let wet = null; void CH;
   function music() {
-    if (!AC || !vol) return; bus = AC.createGain(); bus.connect(master); const b = bus, t0 = AC.currentTime + .08 - t, L = .25; jinEnd = t0 + LEN;
+    if (!AC || !vol) return; bus = AC.createGain(); bus.connect(master); const b = bus, t0 = AC.currentTime + .08 - t, L = .25; jinEnd = t0 + LEN; if (M3) rich(t0, L, b);
     MEL.forEach((m, i) => { const T = t0 + i * L; if (T < AC.currentTime || m <= 0) return; let n = 1; while (MEL[i + n] === -1) n++; const big = i >= 72 || i >= 32 && i < 64; tone(m, T, L * n * .95, big ? 'square' : 'triangle', big ? .04 : .1, b); if (big) { tone(m - 12, T, L * n * .95, 'sawtooth', .022, b); tone(m - (m % 12 === 0 || m % 12 === 7 ? 5 : 4), T, L * n * .9, 'triangle', .045, b); } });
     BASS.forEach((m, i) => { if (!m) return; for (let j = 0; j < 4; j++) { const T = t0 + (i * 4 + j) * L; if (T < AC.currentTime || i < 8 && j % 2) continue; tone(m - (i < 8 ? 0 : j % 2 ? -12 : 0), T, L * .9, 'triangle', i < 8 ? .09 : .12, b); } });
     for (let i = 32; i < 120; i++) { if (i >= 64 && i < 72 || t0 + i * L < AC.currentTime) continue; const T = t0 + i * L; if (i % 4 === 0) { tone(38, T, .13, 'sine', .3, b); } if (i % 4 === 2) noise(T, .13, .12, 1500, b); noise(T, .03, .025, 7000, b); }
@@ -218,20 +246,22 @@ const Opening = (() => {
   }
 
   // ---------- 出す・とばす ----------
-  function size() { const w = innerWidth, h = innerHeight, r = Math.max(.5, Math.min(1.85, h / w)); H = Math.round(W * r); const cw = Math.min(w, h / r), d = Math.min(2, devicePixelRatio || 1), px = Math.min(fine, Math.round(cw * d)); cv.width = px; cv.height = Math.round(px * r); cv.style.width = cw + 'px'; cv.style.height = cw * r + 'px'; }
+  function size() { const w = innerWidth, h = innerHeight, r = Math.max(.5, Math.min(1.85, h / w)); H = Math.round(W * r); const cw = Math.min(w, h / r), d = Math.min(2, devicePixelRatio || 1), px = Math.min(fine, Math.round(cw * d)); cv.width = px; cv.height = Math.round(px * r); cv.style.width = cw + 'px'; cv.style.height = cw * r + 'px'; cv.style.position = 'relative'; if (M3 && ST3.el.parentNode === box) { ST3.el.style.width = cv.style.width; ST3.el.style.height = cv.style.height; } }
   function tune() { // おそいときは絵を少し粗くする。それでも速くならなければ、元の細かさに戻してもうさわらない
     wait = 60; if (was && slow > was * .88) { fine = 1440; wait = 1e9; size(); return; }
     if (slow > .024 && cv.width > 640) { was = slow; fine = Math.max(640, Math.round(cv.width * .75)); size(); } else was = 0;
   }
-  function loop(now) { if (!box) return; raf = requestAnimationFrame(loop); const dt = Math.min(.1, (now - last) / 1000); last = now; if (playing) { slow = lerp(slow, dt, .06); if (--wait < 0) tune(); t += dt; if (t >= LEN) return end(); scene(); } }
-  function still() { t = 28.6; scene(); t = 0; } // はじめの画面
-  function start() { wake(); box.querySelector('.opb').remove(); box.querySelector('.ops').hidden = false; box.querySelector('.ops').focus(); t = slow = was = 0; wait = 60; fine = 1440; size(); last = performance.now(); playing = true; const go = () => { if (box && playing && !bus) music(); }; if (AC && AC.state !== 'running') AC.resume().then(go, () => {}); else go(); }
-  function end() { cancelAnimationFrame(raf); if (bus) { const b = bus; b.gain.setTargetAtTime(0, AC.currentTime, .06); setTimeout(() => b.disconnect(), 700); bus = null; } jinEnd = 0; playing = false; removeEventListener('resize', onsize); document.removeEventListener('keydown', key); document.body.style.overflow = ''; if (box) box.remove(); box = null; blur = kosh = null; }
+  function loop(now) { if (!box) return; raf = requestAnimationFrame(loop); const dt = Math.min(.1, (now - last) / 1000); last = now; if (playing) { slow = lerp(slow, dt, .06); if (--wait < 0) tune(); t += dt; if (t >= LEN) return end(); scene(); } else if (M3 && ST3.el.parentNode === box) { t = 28.4 + .9 * Math.sin(now / 1400); scene(); t = 0; } }
+  function still() { t = 28.6; if (b3ok) scene(); else { c.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); fill('#05070f'); text('ベストプロ野球', W / 2, H * .3, 74, '#fff', 'center', 1, 4); text('球場をつくっています…', W / 2, H * .3 + 90, 26, '#ffd970', 'center'); } t = 0; } // はじめの画面
+  function take() { if (box && M3) { box.prepend(ST3.el); const s = ST3.el.style; s.position = 'absolute'; } if (box) { size(); if (!playing) still(); } }
+  addEventListener('b3', take);
+  function start() { wake(); if (!b3ok) { const b = box.querySelector('.main'); b.textContent = 'もう少しお待ちください…'; b.disabled = true; addEventListener('b3', () => box && !playing && start(), { once: true }); return; } box.querySelector('.opb').remove(); box.querySelector('.ops').hidden = false; box.querySelector('.ops').focus(); t = slow = was = 0; wait = 60; fine = 1440; size(); last = performance.now(); playing = true; const go = () => { if (box && playing && !bus) music(); }; if (AC && AC.state !== 'running') AC.resume().then(go, () => {}); else go(); }
+  function end() { cancelAnimationFrame(raf); if (wet) { const q = wet; wet = null; setTimeout(() => q.forEach(n => n.disconnect()), 900); } if (bus) { const b = bus; b.gain.setTargetAtTime(0, AC.currentTime, .06); setTimeout(() => b.disconnect(), 700); bus = null; } jinEnd = 0; playing = false; removeEventListener('resize', onsize); document.removeEventListener('keydown', key); document.body.style.overflow = ''; if (box) box.remove(); box = null; blur = kosh = null; if (M3) { M3.off(); B3.id = ''; ST3.el.style.cssText = 'display:block'; if (!pend && !$('dlg').open) show(); } }
   const onsize = () => { size(); if (!playing) still(); }, key = e => { if (e.key === 'Escape') end(); };
   function open(now) { // now=true なら、押したらすぐ始める
     if (box) return; autoStop(); box = document.createElement('div'); box.id = 'op'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'オープニング');
     box.innerHTML = '<canvas aria-hidden="true"></canvas><button class="ops" hidden>とばす ▶▶</button><div class="opb"><button class="main">▶ オープニングを見る（30秒）</button><button class="opq">すぐに始める</button></div>'; document.body.append(box); document.body.style.overflow = 'hidden';
-    cv = box.querySelector('canvas'); c = cv.getContext('2d'); prepare(); size(); addEventListener('resize', onsize); document.addEventListener('keydown', key); box.querySelector('.ops').onclick = end; box.querySelector('.opq').onclick = () => { wake(); end(); }; box.querySelector('.main').onclick = start; last = performance.now(); raf = requestAnimationFrame(loop); if (now) start(); else { still(); box.querySelector('.main').focus(); }
+    cv = box.querySelector('canvas'); c = cv.getContext('2d'); prepare(); take(); size(); addEventListener('resize', onsize); document.addEventListener('keydown', key); box.querySelector('.ops').onclick = end; box.querySelector('.opq').onclick = () => { wake(); end(); }; box.querySelector('.main').onclick = start; last = performance.now(); raf = requestAnimationFrame(loop); if (now) start(); else { still(); box.querySelector('.main').focus(); }
   }
   return { open, end, _at: q => { t = q; scene(); }, _state: () => ({ t, playing, open: !!box }) };
 })();
