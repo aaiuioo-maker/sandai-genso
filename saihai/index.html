@@ -889,7 +889,7 @@ sndLabel();
 <script type="module">
 try{
   if(/2d/.test(location.search))throw 0;const t=document.createElement('canvas');if(!t.getContext('webgl2'))throw 0;
-  const K=await import('./kyujo3d.js?v=1');window.K3=K;ST3=new K.Stage();B3=new K.Play(ST3);M3=new K.Movie(ST3,B3);PT=1.05;REL=.52;WIND=.62;if(!pend&&!$('dlg').open)show();
+  const K=await import('./kyujo3d.js?v=2');window.K3=K;ST3=new K.Stage();B3=new K.Play(ST3);M3=new K.Movie(ST3,B3);PT=1.05;REL=.52;WIND=.62;if(!pend&&!$('dlg').open)show();
 }catch(e){if(e)console.warn('立体の絵は使えません',e);}
 b3ok=true;window.dispatchEvent(new Event('b3'));
 </script>
