@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="icon-180.png?v=1">
 <link rel="manifest" href="okada-sanpo.webmanifest?v=1">
 <title>岡田茂吉研究所さんぽ</title>
+<script>if(new URLSearchParams(location.search).has('hito')){document.title='岡田茂吉研究所さんぽ（人つき）';document.querySelector('[rel=manifest]').href='hito.webmanifest?v=1';document.querySelector('[rel=apple-touch-icon]').href='hito-180.png?v=1';document.querySelector('[name=apple-mobile-web-app-title]').content='人つきさんぽ'}</script>
 <style>
 :root{--ink:#22302c;--panel:rgba(252,253,250,.86);--solid:#fbfcf8;--line:rgba(40,70,60,.18);--on:#2f6b4f;--sh:0 1px 2px rgba(15,30,25,.16),0 6px 20px rgba(15,30,25,.16)}
 @media (prefers-color-scheme:dark){:root{--ink:#eef4ef;--panel:rgba(28,38,35,.82);--solid:#1f2a27;--line:rgba(220,240,230,.16);--on:#3d8363}}
@@ -49,13 +50,15 @@ small{display:block;font-size:13px;font-weight:400;margin-top:3px;opacity:.85}
 #load.done{opacity:0;pointer-events:none}
 @media (max-width:560px){.b,#room{font-size:14px;padding:10px 11px}#room{position:fixed;left:14px;top:calc(138px + env(safe-area-inset-top))}#mini{top:calc(12px + env(safe-area-inset-top))}#top{left:138px}#hint{bottom:calc(166px + env(safe-area-inset-bottom))}#tour{bottom:calc(210px + env(safe-area-inset-bottom))}}
 @media (max-height:480px){#pad{left:auto;right:14px;transform:none;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px)}#hint{bottom:14px}#tour{right:auto;left:14px}}
+.back #pad{left:auto;right:18px;transform:none}.back #hint{bottom:auto;top:calc(76px + env(safe-area-inset-top))}.back #tour{right:auto;left:14px;bottom:calc(20px + env(safe-area-inset-bottom))}
+@media (max-width:560px){.back #hint{top:calc(196px + env(safe-area-inset-top))}.back #pad{right:12px;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px)}}
 @media (prefers-reduced-motion:reduce){#ring.go,#load i{animation:none}}
 .shot>:not(canvas){display:none!important}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
 </head>
 <body>
-<div id="top"><span id="room">入口の道</span><span id="right"><button class="b" id="sndBtn" aria-label="音のあり・なし">音あり</button><button class="b" id="runBtn" aria-label="歩く速さ">ふつう</button><button class="b" id="skyBtn" aria-label="景色をかえる">夏の晴れ</button><button class="b" id="goBtn">行き先</button></span></div>
+<div id="top"><span id="room">入口の道</span><span id="right"><button class="b" id="sndBtn" aria-label="音のあり・なし">音あり</button><button class="b" id="eyeBtn" aria-label="見え方をかえる">自分の目</button><button class="b" id="runBtn" aria-label="歩く速さ">ふつう</button><button class="b" id="skyBtn" aria-label="景色をかえる">夏の晴れ</button><button class="b" id="goBtn">行き先</button></span></div>
 <button id="mini" aria-label="地図を大きくする"><canvas width="216" height="216"></canvas></button>
 <div id="hint" class="off"></div>
 <button class="b" id="tour" hidden>■ 散歩をとめる</button>
@@ -72,6 +75,6 @@ small{display:block;font-size:13px;font-weight:400;margin-top:3px;opacity:.85}
 <div id="fade"></div>
 <div id="load"><b>岡田茂吉研究所さんぽ</b><span>じゅんびをしています…</span><i></i></div>
 <script>if(new URLSearchParams(location.search).has('shot'))document.body.classList.add('shot')</script>
-<script type="module" src="main.js?v=1"></script>
+<script type="module" src="main.js?v=2"></script>
 </body>
 </html>
