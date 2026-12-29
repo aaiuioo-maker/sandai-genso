@@ -16,7 +16,7 @@
   + 新しい文 || 場面                                 … 元の声に無い文を足す（声は koe/<名前>/ に koe_tsukuru.py で作る）
   もの：js/mono.js、人としぐさ：js/hito.js、場所と時間：js/basho.js の名前。もの*大きさ もの@左右,前後 人< 人>（向き）人+持ち物
 """
-import glob, hashlib, json, os, re, subprocess, sys
+import glob, hashlib, json, os, re, subprocess, sys, time
 V = '3'
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); YOMI = os.path.join(ROOT, 'hondana', 'yomi')
 rd = lambda p: open(p, encoding='utf-8').read()
@@ -114,9 +114,10 @@ def main():
         wr(os.path.join(HERE, k, 'index.html'), PAGE.format(k=k, v=V, t=title, s=short, d=koto)); wr(os.path.join(HERE, k, k + '.webmanifest'), json.dumps({'name': title, 'short_name': short, 'start_url': './', 'display': 'standalone', 'background_color': '#1c120c', 'theme_color': '#1c120c', 'icons': [{'src': f'icon-{s}.png', 'sizes': f'{s}x{s}', 'type': 'image/png'} for s in (180, 512)]}, ensure_ascii=False, indent=1))
         sec = sum(p['d'] + .38 for p in P); tot += sec; JIKAN_[k] = [round(sec / 60) or 1, len(P)]; print(f'{k}: {len(P)}段落 場面{sum(len(p["s"]) for p in P)} {sec/60:.1f}分')
     wr(CACHE, json.dumps(L, separators=(',', ':'), sort_keys=True))
+    JIKAN_['koushin'] = time.strftime('%Y/%m/%d %H:%M')  # 棚のいちばん下に出す更新日時（このスクリプトを動かした日時）
     wr(JP, json.dumps(JIKAN_, separators=(',', ':')))
     if not only: wr(os.path.join(HERE, 'koe', 'list.json'), json.dumps(NEW, ensure_ascii=False, indent=0))
     print(f'合計 {tot/60:.0f}分'); print('\n'.join(bad) if bad else 'まちがいなし')
-JP = os.path.join(HERE, 'jikan.json'); JIKAN_ = json.loads(rd(JP)) if os.path.exists(JP) else {}  # 棚に出す長さ {本: [分, 段落の数]}
+JP = os.path.join(HERE, 'jikan.json'); JIKAN_ = json.loads(rd(JP)) if os.path.exists(JP) else {}  # 棚に出す長さ {本: [分, 段落の数], 'koushin': 更新日時}
 NEW = []
 main()

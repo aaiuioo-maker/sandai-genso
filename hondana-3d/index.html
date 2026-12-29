@@ -63,6 +63,7 @@ h2{font-size:15px;margin:26px 0 10px;letter-spacing:.05em}
 <h2>くらしの本</h2><div class="tana" id="t2"></div>
 <p class="note">赤い点：まだ見ていない本　緑の「見た」：最後まで見た本<br>オレンジの線：とちゅうまで見た本（つづきから見られます）</p>
 <p class="links"><a href="../hondana/">📚 読むほうの講話の本棚</a><a href="../tana-3d/">🎬 3D動画棚</a></p>
+<p class="note" id="koushin"></p>
 </main>
 </div>
 <noscript>この本棚を見るには JavaScript をオンにしてください。</noscript>
@@ -82,7 +83,7 @@ function render() {
   $('#row').innerHTML = `<a href="${BOOKS[0][0]}/?tsuzuki=1">▶ はじめの本から、つづけて見る</a>`;
   tana('#t1', BOOKS.slice(0, KUR), cols, read, pos); tana('#t2', BOOKS.slice(KUR), cols, read, pos);
 }
-render(); fetch('jikan.json?v=' + V).then(r => r.json()).then(j => { J = j; render(); }).catch(() => {});
+render(); fetch('jikan.json', { cache: 'no-cache' }).then(r => r.json()).then(j => { J = j; if (j.koushin) $('#koushin').textContent = '更新 ' + j.koushin; render(); }).catch(() => {});
 matchMedia('(max-width:620px)').addEventListener('change', render); addEventListener('pageshow', e => e.persisted && render());
 // 左上を歩くオレンジのキャラクター
 const c = $('#cc'), g = c.getContext('2d'), q = 4, oy = 5, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
