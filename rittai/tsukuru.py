@@ -12,7 +12,7 @@
 """
 import io, json, os, re, sys
 
-V = 1        # rittai.js の版（端末に残った前のファイルを使わないように）
+V = 2        # rittai.js の版（端末に残った前のファイルを使わないように）
 ICON_V = 1   # 3D版アイコンの版
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 THREE = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'

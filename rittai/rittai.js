@@ -100,8 +100,19 @@
     varying vec4 vCol; varying float vEm;
     vec3 rot2(vec3 p, float a){ float c=cos(a), s=sin(a); return vec3(c*p.x-s*p.y, s*p.x+c*p.y, p.z); }\n`;
   const VERT_POS = `vec3 transformed = rot2(corner * max(iHalf - iRad, vec3(0.)) + position * iRad, iPos.w) + iPos.xyz; vCol = iCol; vEm = iEm;`;
+  // つや：空と地面の色が うっすら映り、ふちが明るくなる。床に近い所は少し暗くする（どれも軽い計算だけ）
+  const U = { uFl: { value: 0 }, uSky: { value: new THREE.Color('#dfe9ff') }, uGnd: { value: new THREE.Color('#6a5a4c') } };
+  function gloss(s) {
+    Object.assign(s.uniforms, U);
+    s.vertexShader = 'varying vec2 vW;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vW = (modelMatrix * vec4(transformed, 1.)).yz;');
+    s.fragmentShader = 'varying vec2 vW; uniform float uFl; uniform vec3 uSky, uGnd;\n' + s.fragmentShader.replace(/(vec3 outgoingLight = [^;]+;)/, `$1
+      { vec3 vd = normalize(vViewPosition), rf = reflect(-vd, normal); float fr = pow(1. - clamp(dot(normal, vd), 0., 1.), 3.);
+        outgoingLight += smoothstep(-200., -120., vW.y) * (mix(uGnd, uSky, smoothstep(-.3, .8, rf.y)) * (.012 + .2 * fr) + uSky * pow(max(dot(rf, vec3(-.27, .74, .62)), 0.), 28.) * .12);
+        outgoingLight *= mix(1., .86 + .14 * smoothstep(-1., 6., vW.x), uFl); }`);
+  }
   function patch(m, depth) {
     m.onBeforeCompile = s => {
+      if (!depth) gloss(s);
       s.vertexShader = VERT_HEAD + s.vertexShader.replace('#include <begin_vertex>', VERT_POS);
       if (depth) return;
       s.vertexShader = s.vertexShader.replace('#include <beginnormal_vertex>', 'vec3 objectNormal = rot2(normalize(position / max(iRad, vec3(.001))), iPos.w);');
@@ -119,7 +130,7 @@
     g.setIndex(r.idx);
     const at = (name, k) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(max * k), k); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(name, a); return a; };
     this.p = at('iPos', 4); this.h = at('iHalf', 3); this.r = at('iRad', 3); this.c = at('iCol', 4); this.e = at('iEm', 1);
-    const mat = patch(new THREE.MeshStandardMaterial({ roughness: .62, metalness: .02, transparent, depthWrite: !transparent }));
+    const mat = patch(new THREE.MeshPhongMaterial({ specular: '#0c0c0c', shininess: 22, transparent, depthWrite: !transparent, dithering: true }));
     const mesh = this.mesh = new THREE.Mesh(g, mat);
     mesh.frustumCulled = false; mesh.renderOrder = transparent ? 2 : 0;
     if (shadow) { mesh.castShadow = true; mesh.customDepthMaterial = patch(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), true); }
@@ -147,15 +158,16 @@
   key.position.set(-110, 300, 260); key.target.position.set(0, 70, -10);
   key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
   Object.assign(key.shadow.camera, { left: -170, right: 170, top: 190, bottom: -150, near: 60, far: 800 });
-  key.shadow.bias = -.0006; key.shadow.normalBias = .5; key.shadow.radius = 3;
+  key.shadow.bias = -.0012; key.shadow.normalBias = 1.1; key.shadow.radius = 3;
   const hemi = new THREE.HemisphereLight('#e4ecff', '#a08a78', 1.35);
   const rim = new THREE.DirectionalLight('#9ab8ff', .55); rim.position.set(180, 120, -120);
   scene.add(key, key.target, hemi, rim);
-  const lit = new Batch(5, 900, false, scene, false); // 自分で光る物（影を落とさない）
-  const solidL = new Batch(5, 2200, false, scene, true), solidS = new Batch(2, 9000, false, scene, true), clear = new Batch(4, 4000, true, scene, false);
+  const lit = new Batch(6, 900, false, scene, false); // 自分で光る物（影を落とさない）
+  const solidL = new Batch(7, 2200, false, scene, true), solidS = new Batch(3, 9000, false, scene, true), clear = new Batch(5, 4000, true, scene, false);
+  const grass = new Batch(1, 320, false, scene, false); grass.mesh.receiveShadow = true; // 草：小さいので、かんたんな形で影も落とさない
   const pre = new Batch(4, 4000, true, scene, false); // すける物は、先に奥行きだけ描いて 中身が重なって見えないようにする
-  { const m = pre.mesh.material; m.colorWrite = false; m.depthWrite = true; m.polygonOffset = true; m.polygonOffsetFactor = 1; m.polygonOffsetUnits = 2; pre.mesh.renderOrder = 1.9; }
-  const hudB = new Batch(5, 200, false, hud, false);
+  { const m = pre.mesh.material = patch(new THREE.MeshBasicMaterial(), true); m.colorWrite = false; m.depthWrite = true; m.polygonOffset = true; m.polygonOffsetFactor = 1; m.polygonOffsetUnits = 2; pre.mesh.renderOrder = 1.9; }
+  const hudB = new Batch(7, 200, false, hud, false);
   const hk = new THREE.DirectionalLight('#fff4e0', 1.35); hk.position.set(-40, 60, 120);
   hud.add(hk, new THREE.HemisphereLight('#ffffff', '#a89aa8', 1.05));
   const hudCam = new THREE.OrthographicCamera(0, PX, PH - PY, 0, -200, 200);
@@ -182,27 +194,29 @@
   const BZ = -420, bf = (D - BZ) / D;
   // カメラがゆれてもはしが見えないように大きくし、はしの色をのばす
   const bgG = new THREE.PlaneGeometry(PX * bf * 2.4, PY * bf * 2); { const u = bgG.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, (u.getX(i) - .5) * 2.4 + .5, (u.getY(i) - .5) * 2 + .5); }
-  const bgM = new THREE.Mesh(bgG, new THREE.MeshBasicMaterial({ map: bgT, depthWrite: false }));
-  bgM.position.set(0, EYE + (CY - PY / 2) * bf, BZ); bgM.renderOrder = -10; scene.add(bgM);
+  const bgM = new THREE.Mesh(bgG, new THREE.ShaderMaterial({ depthWrite: false, uniforms: { t: { value: bgT } }, // 色はそのまま出し、しま模様が出ないように ごく細かい粒をまぜる
+    vertexShader: 'varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
+    fragmentShader: 'varying vec2 v; uniform sampler2D t; void main(){ gl_FragColor=vec4(texture2D(t,v).rgb+(fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))-.5)/200.,1.); }' }));
+  bgM.position.set(0, EYE + (CY - PY / 2) * bf, BZ); bgM.renderOrder = .5; /* 立体のあとに、見えている所だけ塗る */ scene.add(bgM);
 
   // 床
-  const flC = document.createElement('canvas'); flC.width = flC.height = 256;
-  { const g = flC.getContext('2d'); g.fillStyle = '#e8e8e8'; g.fillRect(0, 0, 256, 256); let s = 9; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const flC = document.createElement('canvas'); flC.width = flC.height = 1024;
+  { const g = flC.getContext('2d'); g.scale(4, 4); g.fillStyle = '#e8e8e8'; g.fillRect(0, 0, 256, 256); let s = 9; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
     for (let i = 0; i < 1500; i++) { const v = 205 + r() * 50 | 0; g.fillStyle = `rgba(${v},${v},${v},.5)`; g.beginPath(); g.ellipse(r() * 256, r() * 256, 1 + r() * 7, 1 + r() * 4, r() * 3, 0, 7); g.fill(); } }
-  const flT = new THREE.CanvasTexture(flC); flT.wrapS = flT.wrapT = THREE.RepeatWrapping; flT.repeat.set(5, 3); flT.anisotropy = 4;
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ map: flT, roughness: .95 }));
+  const flT = new THREE.CanvasTexture(flC); flT.wrapS = flT.wrapT = THREE.RepeatWrapping; flT.repeat.set(5, 3); flT.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ map: flT, dithering: true }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-  const soil = new THREE.Mesh(new THREE.BoxGeometry(700, 60, 4), new THREE.MeshStandardMaterial({ roughness: 1 }));
+  const soil = new THREE.Mesh(new THREE.BoxGeometry(700, 60, 4), new THREE.MeshLambertMaterial());
   soil.position.set(0, -30.02, NEAR_Z - 2); scene.add(soil);
 
   // ---------- なめらかな形（横線の積み重ねを1つの形にまとめたもの・屋根・ハートなど） ----------
-  const geoCache = new Map(), polyPool = []; let polyN = 0, tick = 0;
+  const geoCache = new Map(), pools = [[], []], used = [0, 0]; let polyN = 0, tick = 0; // pools：すけない物・すける物
   function polyGeo(key, make) {
     let g = geoCache.get(key);
     if (!g) {
       const { pts, depth, bevel, out } = make(), sh = new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
       const b = bevel;
-      g = new THREE.ExtrudeGeometry(sh, { depth: Math.max(.05, depth - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: out ? .15 : b * .8, bevelOffset: out ? 0 : -b * .8, bevelSegments: out ? 7 : 3, curveSegments: 1 });
+      g = new THREE.ExtrudeGeometry(sh, { depth: Math.max(.05, depth - 2 * b), bevelEnabled: b > 0, bevelThickness: b, bevelSize: out ? .15 : b * .8, bevelOffset: out ? 0 : -b * .8, bevelSegments: out ? 8 : 5, curveSegments: 1 });
       g.translate(0, 0, -Math.max(.05, depth - 2 * b) / 2); smooth(g);
       geoCache.set(key, g);
       if (geoCache.size > 700) for (const [k, v] of geoCache) { if (v.used < tick - 5) { v.dispose(); geoCache.delete(k); } if (geoCache.size < 400) break; }
@@ -217,14 +231,16 @@
     n.array.set(o); n.needsUpdate = true;
   }
   function addPoly(g, x, y, z, ang, sc, c, a, em) {
-    let m = polyPool[polyN];
-    if (!m) { m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ roughness: .62 })); m.receiveShadow = true; m.frustumCulled = false; polyPool.push(m); scene.add(m); }
+    const tr = a < OPQ, L = pools[+tr], i = used[+tr]++; let m = L[i];
+    if (!m) {
+      m = new THREE.Mesh(g, new THREE.MeshPhongMaterial({ specular: '#0c0c0c', shininess: 22, transparent: tr, depthWrite: !tr, dithering: true }));
+      m.material.onBeforeCompile = gloss; m.receiveShadow = true; m.castShadow = !tr; m.frustumCulled = false; L.push(m); scene.add(m);
+    }
     polyN++;
-    const k = col(c).map((v, i) => i < 3 ? Math.min(.84, v) : v), tr = a < OPQ;
+    const k = col(c).map((v, i) => i < 3 ? Math.min(.84, v) : v);
     m.geometry = g; m.visible = true; m.position.set(x, y, z); m.rotation.z = ang; m.scale.setScalar(sc);
     m.material.color.setRGB(k[0], k[1], k[2]); m.material.emissive.setRGB(k[0] * em, k[1] * em, k[2] * em);
-    if (m.material.transparent !== tr) { m.material.transparent = tr; m.material.depthWrite = !tr; m.material.needsUpdate = true; }
-    m.material.opacity = tr ? a : 1; m.castShadow = !tr; m.renderOrder = tr ? 2 + polyN * 1e-4 : 0;
+    m.material.opacity = tr ? a : 1; m.renderOrder = tr ? 2 + polyN * 1e-4 : 0; return m;
   }
 
   // ---------- 重なりの高さを覚える表（あとに描いた物を、前に描いた物の手前に置くため） ----------
@@ -410,7 +426,7 @@
 
   function paintBg(x, y, w, h, c, a) { bg.globalAlpha = a; bg.fillStyle = c; bg.fillRect(x, Math.floor(y), w, Math.ceil(h + y - Math.floor(y))); }
   // 場面のとちゅうで画面ぜんぶを塗りかえたとき：それまでの立体を消す
-  function wipe() { lit.n = solidL.n = solidS.n = clear.n = pre.n = gN = polyN = 0; fl = null; last = null; texts = []; frameNo++; drawing = false; ctx.save(); ctx.setTransform(Q, 0, 0, Q, 0, 0); ctx.clearRect(0, 0, W * S, PY * S); ctx.restore(); }
+  function wipe() { lit.n = solidL.n = solidS.n = grass.n = clear.n = pre.n = gN = polyN = used[0] = used[1] = 0; fl = null; last = null; texts = []; frameNo++; drawing = false; ctx.save(); ctx.setTransform(Q, 0, 0, Q, 0, 0); ctx.clearRect(0, 0, W * S, PY * S); ctx.restore(); }
 
   // ---------- 丸 ----------
   function isSky(x, y, c) { if (turned || x < 0 || y < 0 || x >= PX || y >= PY) return false; const m = rgb8(c); if (m[0] + m[1] + m[2] > 330) return false; const d = bg.getImageData(x | 0, y | 0, 1, 1).data; return Math.abs(d[0] - m[0]) + Math.abs(d[1] - m[1]) + Math.abs(d[2] - m[2]) < 40; }
@@ -491,8 +507,16 @@
   // 物を置く奥行きを決めて、かたまりで描く
   function group(x0, y0, x1, y1, dep, fn) { flush(); drawing = true; const b = bbox(x0, y0, x1, y1), p = where(b), z = p.on ? p.z + dep * .55 : p.z, g0 = gz0; gz0 = z; fn(z); gz0 = g0; if (alpha() > .5) mark(b[0], b[1], b[2], b[3], z + dep, dep * .3); last = null; return z; }
 
+  // 1コマで2マスほど飛びはねる動きを、とちゅうの高さも通るようにつなぐ（ゆっくりな動きはそのまま）
+  const hop = []; let hopN = 0;
+  function ease(x, y) {
+    const i = hopN++, o = hop[i] || (hop[i] = { f: -9, x: 0, y: 0 }), d = y - o.y;
+    if (!warming && o.f === tick - 1 && Math.abs(x - o.x) < 5 && Math.abs(d) < 5) y = o.y + Math.max(-26 * stepT, Math.min(26 * stepT, d));
+    if (!warming) { o.f = tick; o.x = x; o.y = y; } return y;
+  }
   // 人。(x, y)：足もと
   function human(x, y, o) {
+    y = ease(x, y);
     const k = o.k, a = alpha() * (o.a === undefined ? 1 : o.a), H = o.kid ? 30 : 26; if (a <= .012 || k <= 0) return;
     const wd = 6 * k;
     group(x - wd, y - H * k, x + wd, y, 4.6 * k, z => {
@@ -690,7 +714,7 @@
   def('spr', 'map, pal, cx, cy', (map, pal, cx, cy, k = 1, flip = false, a = 1) => A(a, () => {
     let m = sprCache.get(map); if (!m) sprCache.set(map, m = new Map()); let p = m.get(pal); if (!p) m.set(pal, p = sprParts(map, pal));
     const w = Math.max(...map.map(q => q.length)) * k, h = map.length * k, f0 = alpha();
-    group(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, 2 * k, z => { const f = (D - z) / D, q = tx(cx, cy); for (const o of p) { o.g.used = 1e12; addPoly(o.g, (q[0] - 90) * f, EYE + (CY - q[1]) * f, z, tan(), k * tsc() * f, o.c, f0, 0); if (flip) polyPool[polyN - 1].scale.x *= -1; } });
+    group(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, 2 * k, z => { const f = (D - z) / D, q = tx(cx, cy); for (const o of p) { o.g.used = 1e12; const m = addPoly(o.g, (q[0] - 90) * f, EYE + (CY - q[1]) * f, z, tan(), k * tsc() * f, o.c, f0, 0); if (flip) m.scale.x *= -1; } });
   }));
 
   // ---------- 字幕の左の読み手（立体のちびキャラ） ----------
@@ -777,7 +801,7 @@
   Object.keys(ov).forEach(n => { if (n in window || ['R', 'P', 'T'].includes(n)) window[n] = ov[n]; });
 
   // ---------- 1コマ ----------
-  const sway = { x: 0, y: 0, kick: 0, kv: 0 }; let now = 0, prevScene = -1, prevCap = -1, wT = 0, busy = false;
+  const sway = { x: 0, y: 0, kick: 0, kv: 0 }; let now = 0, prevScene = -1, prevCap = -1, wT = 0, stepT = 0, warming = false;
   const frame2D = window.frame;
   // 草・小石（地面のかざり）
   const tuft = []; { let s = 11; const r = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 95; i++) { const z = -200 + r() * 225; tuft.push([(r() - .5) * 2 * (100 + -z * .35), z, r(), r()]); } }
@@ -789,7 +813,8 @@
     // 夜か昼か（空の色から）
     const night = 1 - Math.min(1, lum * 1.7);
     key.intensity = 1.5 - night * .2; hemi.intensity = .98 - night * .12; key.color.set(night > .6 ? '#fff0dc' : '#fff4e0'); hemi.color.set(night > .6 ? '#ccd4ff' : '#eef4ff'); rim.intensity = .4 + night * .8;
-    floor.visible = soil.visible = !!fl;
+    floor.visible = soil.visible = !!fl; U.uFl.value = fl ? 1 : 0;
+    U.uSky.value.set(night > .6 ? '#8fa4e0' : '#dfe9ff'); U.uGnd.value.set(night > .6 ? '#2a2638' : '#6a5a4c');
     if (fl) {
       const far = fl.grass ? FAR_Z : Math.max(FAR_Z * 1.3, floorZ(Math.max(fl.y, 140))), len = NEAR_Z - far;
       floor.scale.set(760, len, 1); floor.position.set(0, 0, (NEAR_Z + far) / 2); flT.repeat.set(6, len / 110);
@@ -797,18 +822,18 @@
       const s = col(fl.soil || dark(rgbHex(fl.c), .35)); soil.material.color.setRGB(s[0], s[1], s[2]);
       if (fl.grass) {
         const g1 = blend('#5fb050', '#22402e', night * .6), g2 = blend('#78c060', '#2c4c36', night * .6);
-        for (const [x, z, a, b] of tuft) for (let i = -1; i <= 1; i++) solidS.add(x + i * 1.1, 1 + b, z, -i * .35, .32, 1.3 + b * 1.3, .32, .3, .3, .3, col(a > .5 ? g1 : g2), 1, 0);
+        for (const [x, z, a, b] of tuft) for (let i = -1; i <= 1; i++) grass.add(x + i * 1.1, 1 + b, z, -i * .35, .32, 1.3 + b * 1.3, .32, .3, .3, .3, col(a > .5 ? g1 : g2), 1, 0);
         // 遠くの丘
         const h1 = col(blend('#5a9a5a', '#182a34', night * .75)), h2 = col(blend('#6aa870', '#1c3040', night * .75));
         [[-210, 90, 34, h1], [-70, 110, 22, h2], [80, 120, 28, h1], [230, 100, 38, h2]].forEach(([x, w, h, c]) => solidL.add(x, -2, FAR_Z + 4, 0, w, h, 26, w, h, 26, c, 1, 0));
       }
     }
-    solidL.done(); lit.done(); solidS.done(); clear.done(); pre.done(); hudB.done();
+    solidL.done(); grass.done(); lit.done(); solidS.done(); clear.done(); pre.done(); hudB.done();
     glowG.instanceCount = gN; glowM.visible = gN > 0; gp.updateRange.count = gc.updateRange.count = gN * 4; gp.needsUpdate = gc.needsUpdate = true;
-    for (let i = polyN; i < polyPool.length; i++) polyPool[i].visible = false;
+    pools.forEach((L, k) => { for (let i = used[k]; i < L.length; i++) L[i].visible = false; });
     bgs.imageSmoothingEnabled = true; bgs.imageSmoothingQuality = 'high'; bgs.drawImage(bgC, 0, 0, 180, 27); bgT.needsUpdate = true;
     // 大きさ
-    const w = cv.clientWidth || 360, dpr = Math.min(window.devicePixelRatio || 1, quality), pw = Math.round(w * dpr), ph = Math.round(w * PH / PX * dpr);
+    const w = cv.clientWidth || 360, dpr = ratio(), pw = Math.round(w * dpr), ph = Math.round(w * PH / PX * dpr);
     if (gl.width !== pw || gl.height !== ph) renderer.setSize(pw, ph, false);
     const hb = Math.round(ph * (PH - PY) / PH);
     // 窓（z=0）がぴったり動かないカメラ
@@ -817,17 +842,42 @@
     cam.projectionMatrix.makePerspective((-90 - ex) * s, (90 - ex) * s, (FY - ey) * s, (FY - PY - ey) * s, n, cam.far); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     renderer.setScissorTest(true);
     renderer.setViewport(0, hb, pw, ph - hb); renderer.setScissor(0, hb, pw, ph - hb); renderer.setClearColor('#0b0a18'); renderer.clear(); renderer.render(scene, cam);
-    renderer.setViewport(0, 0, pw, hb); renderer.setScissor(0, 0, pw, hb); renderer.setClearColor('#16122a'); renderer.clear(); renderer.render(hud, hudCam);
+    U.uFl.value = 0; renderer.setViewport(0, 0, pw, hb); renderer.setScissor(0, 0, pw, hb); renderer.setClearColor('#16122a'); renderer.clear(); renderer.render(hud, hudCam);
   }
   const rgbHex = c => c[0] === '#' ? c.slice(0, 7) : blend(c, c, 0);
-  // 動きが重い端末では、絵を少し粗くする
-  let quality = 2, slow = 0, lastF = 0;
-  function pace() { const d = now - lastF; lastF = now; if (d > 45 && d < 400) slow++; else if (slow > 0) slow -= .5; if (slow > 40) { slow = 0; if (quality > 1) quality = quality > 1.5 ? 1.5 : 1; else if (key.shadow.mapSize.x > 1024) { key.shadow.mapSize.set(1024, 1024); if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; } } } }
+
+  // ---------- 絵の細かさ（[1マスあたりの細かさ, 影の細かさ]）。機械の力に合わせて えらぶ ----------
+  const LV = [[3, 3072], [2.5, 2048], [2, 2048], [1.5, 1536], [1.25, 1280], [1, 1024], [.75, 1024]];
+  const maxR = () => { const d = window.devicePixelRatio || 1; return d > 2 ? Math.min(3, d) : 2; }; // 画面が粗い機械でも2倍で描いて縮めるので、ふちがなめらか
+  const ratio = () => Math.min(maxR(), LV[lv][0]);
+  let lv = 2;
+  function setLv(n) {
+    lv = Math.max(0, Math.min(LV.length - 1, n)); const m = LV[lv][1];
+    if (key.shadow.mapSize.x !== m) { key.shadow.mapSize.set(m, m); if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; } }
+    ema = 0; cnt = 0; good = 0;
+  }
+  // 再生中：1秒に48コマを下まわりそうなら すぐ1段軽くし、余裕が続けば戻す
+  let ema = 0, cnt = 0, good = 0, ups = 0, before = 0, from = 0, vain = 0, lock = 0, lastF = 0;
+  function pace() {
+    const d = now - lastF; lastF = now; if (document.hidden || d > 250 || d <= 0) { ema = cnt = 0; return; }
+    ema = ema ? ema * .95 + d * .05 : d; if (++cnt < 45) return;
+    if (lock) { if (ema < lock * 1.3) return; lock = 0; before = 0; }
+    if (before) { // 軽くしたのに速くならない → 画面のほうが1秒30コマの機械（省電力など）。絵を元にもどす
+      if (cnt < 80) return;
+      vain = ema > before * .93 ? vain + 1 : 0; before = 0;
+      if (vain >= 2 && ema < 36) { const e = ema; setLv(from); lock = e; vain = 0; return; }
+    }
+    if (ema > 20.8) { if (lv < LV.length - 1) { const e = ema; if (!vain) from = lv; setLv(lv + 1); before = e; } return; }
+    good = ema < 18 ? good + d : 0;
+    if (good > 12000 && ups < 2 && lv > 0 && LV[lv][0] < maxR()) { ups++; setLv(lv - 1); }
+  }
 
   let lastT = .95;
   window.frame = function (t) {
-    lastT = t; now = performance.now(); if (!window.RITTAI_TEST) pace(); tick++;
-    frameNo++; lit.n = solidL.n = solidS.n = clear.n = pre.n = hudB.n = gN = polyN = 0;
+    lastT = t; const was = now; // 画面の書きかえに合った時計を使う（カメラのゆれが がたつかない）
+    now = running && !window.RITTAI_TEST && document.timeline && document.timeline.currentTime || performance.now();
+    stepT = Math.max(0, Math.min(.1, (now - was) / 1000)); if (running && !warming && !window.RITTAI_TEST) pace(); tick++; hopN = 0;
+    frameNo++; lit.n = solidL.n = solidS.n = grass.n = clear.n = pre.n = hudB.n = gN = polyN = used[0] = used[1] = 0;
     fl = null; last = bgRun = null; runs = []; balls = []; lastPut = null; texts = []; base = depthLv = 0; drawing = false; zTop = 0;
     mt = [1, 0, 0, 1, 0, 0]; stack = []; turned = false;
     bg.globalAlpha = 1; bg.fillStyle = '#0f1028'; bg.fillRect(0, 0, 180, 216);
@@ -841,9 +891,34 @@
   let lumV = 0, lumN = 0;
   function skyLum() { if (lumN++ % 6 === 0) { const d = bg.getImageData(0, 10, 180, 120).data; let s = 0, n = 0; for (let i = 0; i < d.length; i += 4 * 337) { s += (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) / 255; n++; } lumV = s / n; } return lumV; }
 
+  // 再生を始める前に、全部の場面を見えない所で1回ずつ描いて、形・光・文字の準備をすませておく（再生中に止まらないように）。
+  // そのとき かかった時間もはかって、この機械に合う細かさをえらぶ
+  const g3 = renderer.getContext(), px1 = new Uint8Array(4), wait3 = () => g3.readPixels(0, 0, 1, 1, g3.RGBA, g3.UNSIGNED_BYTE, px1);
+  const plan = []; for (const k of [.5, .12, .85]) for (let i = 0; i < CAPS.length; i++) plan.push(i + k);
+  let costs = [], heavy = null;
+  function hidden(t) { const o = [prevScene, prevCap, sway.kick, wT, lastT]; warming = true; try { window.frame(t); } finally { warming = false; [prevScene, prevCap, sway.kick, wT, lastT] = o; } }
+  function warm() { // 1回に1場面。まだ残りがあれば true
+    if (plan.length) {
+      const t = plan.shift(); hidden(t); wait3();
+      const a = performance.now(); hidden(t); wait3(); costs.push([performance.now() - a, t]);
+      return true;
+    }
+    if (!heavy) { costs.sort((a, b) => b[0] - a[0]); heavy = costs.slice(2, 7).map(c => c[1]); costs = []; heavy.up = maxR() > 2; heavy.n = 0; }
+    if (heavy.n > 8) return false;
+    // 重い場面だけで、細かさを決める
+    const m = heavy.map(t => { hidden(t); wait3(); const a = performance.now(); hidden(t); wait3(); return performance.now() - a; }).sort((a, b) => a - b)[2]; heavy.n++;
+    if (m > 11 && LV[lv + 1][0] >= ((window.devicePixelRatio || 1) >= 2 ? 1.5 : 1)) { // はじめから粗くしすぎない（たまたま忙しかっただけかもしれない）
+      heavy.up = false; setLv(lv + 1); return true; }
+    if (m < 5 && heavy.up && lv > 0 && LV[lv][0] < maxR()) { setLv(lv - 1); return true; }
+    heavy.n = 99; return false;
+  }
   // 再生を始める前も、題名の場面をゆっくり動かして見せる
   let idleT = 0;
-  (function idle(ts) { if (!running && ts - idleT > 30 && !window.RITTAI_TEST) { idleT = ts; AT += .02; window.frame(lastT); } if (!running) requestAnimationFrame(idle); else setTimeout(() => requestAnimationFrame(idle), 1500); })(0);
+  (function idle(ts) {
+    if (!running && !window.RITTAI_TEST) { try { if (idleT) warm(); } catch (e) { plan.length = 0; heavy = { n: 99 }; } AT += Math.min(.05, (ts - idleT) / 1400); idleT = ts; window.frame(lastT); }
+    if (!running) requestAnimationFrame(idle); else setTimeout(() => requestAnimationFrame(idle), 1500);
+  })(0);
   // 調べるとき用
-  window.rittaiInfo = () => ({ L: solidL.n, S: solidS.n, clear: clear.n, glow: gN, poly: polyN, geo: geoCache.size, zTop });
+  window.rittaiInfo = () => ({ L: solidL.n, S: solidS.n, clear: clear.n, glow: gN, poly: polyN, geo: geoCache.size, zTop, lv, ratio: ratio(), shadow: key.shadow.mapSize.x, plan: plan.length, ema });
+  window.rittaiSet = setLv; window.rittaiWarm = warm;
 })();
