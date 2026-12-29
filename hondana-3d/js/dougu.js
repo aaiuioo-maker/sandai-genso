@@ -9,18 +9,19 @@ export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
 
+export const SMALL = matchMedia('(pointer:coarse)').matches; // スマホ・タブレット（メモリーを使いすぎないように）
+// むらの元：1点ごとに計算すると重いので、立体の表（32×32×32）を1回だけ作って、それを読む
+const MURA = (() => { const N = 32, r = rnd(907), d = new Uint8Array(N * N * N); for (let i = 0; i < d.length; i++) d[i] = r() * 256; const t = new THREE.Data3DTexture(d, N, N, N); t.format = THREE.RedFormat; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = t.wrapR = THREE.RepeatWrapping; t.unpackAlignment = 1; t.needsUpdate = true; return { value: t }; })();
 const NOISE = `
-float h31(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
-float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
-mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+uniform highp sampler3D uN;
+float vn(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return texture(uN,(i+f+.5)/32.).r;}
 float fb(vec3 p){return vn(p)*.5+vn(p*2.03)*.25+vn(p*4.1)*.125;}`;
 
 // 質感：手で作った模型のような、ごく細かいむらと、ふちの明るさをつける
 function skin(mat, o = {}) {
   const { amp = .16, sc = 5, bump = .25, wood = 0, wind = 0, rim = .12 } = o;
   mat.onBeforeCompile = s => {
-    s.uniforms.uT = TIME;
+    s.uniforms.uT = TIME; s.uniforms.uN = MURA;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOb;uniform float uT;')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
       vOb=position;
@@ -95,13 +96,13 @@ export class K {
   }
   // y は いちばん下の高さ
   box(w, h, d, col, x, y = 0, z, o = {}) { const g = rbox(w, h, d, o.r ?? Math.min(.04, w * .2, h * .2, d * .2)); g.translate(0, h / 2, 0); return this.add(g, col, x, y, z, o); }
-  cyl(r1, r2, h, col, x, y = 0, z, o = {}) { const g = new THREE.CylinderGeometry(r1, r2, h, o.seg || 22, 1); g.translate(0, h / 2, 0); return this.add(g, col, x, y, z, o); }
+  cyl(r1, r2, h, col, x, y = 0, z, o = {}) { const g = new THREE.CylinderGeometry(r1, r2, h, o.seg || (Math.max(r1, r2) > .22 ? 40 : 22), 1); g.translate(0, h / 2, 0); return this.add(g, col, x, y, z, o); }
   cone(r, h, col, x, y = 0, z, o = {}) { return this.cyl(.001, r, h, col, x, y, z, o); }
-  sph(r, col, x, y, z, o = {}) { return this.add(new THREE.SphereGeometry(r, o.seg || 20, Math.max(6, Math.round((o.seg || 20) * .7))), col, x, y, z, o); }
-  half(r, col, x, y, z, o = {}) { return this.add(new THREE.SphereGeometry(r, 22, 10, 0, PI * 2, 0, PI * (o.cut || .5)), col, x, y, z, o); }
+  sph(r, col, x, y, z, o = {}) { return this.add(new THREE.SphereGeometry(r, o.seg || (r > .2 ? 30 : 20), Math.max(6, Math.round((o.seg || (r > .2 ? 30 : 20)) * .7))), col, x, y, z, o); }
+  half(r, col, x, y, z, o = {}) { return this.add(new THREE.SphereGeometry(r, r > .2 ? 34 : 22, r > .2 ? 15 : 10, 0, PI * 2, 0, PI * (o.cut || .5)), col, x, y, z, o); }
   tor(R, r, col, x, y, z, o = {}) { return this.add(new THREE.TorusGeometry(R, r, 10, o.seg || 36, o.arc || PI * 2), col, x, y, z, o); }
   cap(r, l, col, x, y, z, o = {}) { const g = new THREE.CapsuleGeometry(r, l, 5, 12); g.translate(0, l / 2 + r, 0); return this.add(g, col, x, y, z, o); }
-  lathe(pts, col, x, y, z, o = {}) { return this.add(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), o.seg || 28), col, x, y, z, o); }
+  lathe(pts, col, x, y, z, o = {}) { return this.add(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), o.seg || 36), col, x, y, z, o); }
   tube(pts, r, col, o = {}) { return this.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => V(...p))), o.n || 24, r, 8, !!o.close), col, 0, 0, 0, o); }
   ext(pts, d, col, x, y, z, o = {}) {
     const s = pts instanceof THREE.Shape ? pts : new THREE.Shape(pts.map(p => new THREE.Vector2(p[0], p[1])));
@@ -146,7 +147,7 @@ function gyou(g, text, W) { // なるべく同じ長さの行に
 }
 export function textMesh(text, w, h, o = {}) {
   text = String(text).replace(/_/g, '\n');
-  const px = Math.min(1024, Math.round(1024 * Math.min(1, w / Math.max(w, h)))), q = px / w, c = document.createElement('canvas'); c.width = px; c.height = Math.round(h * q);
+  const px = Math.round((SMALL ? 1280 : 1536) * Math.min(1, w / Math.max(w, h))), q = px / w, c = document.createElement('canvas'); c.width = px; c.height = Math.round(h * q);
   const g = c.getContext('2d'), W = c.width, H = c.height, pad = (o.pad ?? .08) * Math.min(W, H);
   if (o.bg) { g.fillStyle = o.bg; g.fillRect(0, 0, W, H); }
   if (o.paper) { for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(120,90,50,${Math.random() * .05})`; g.fillRect(Math.random() * W, Math.random() * H, Math.random() * 40, 1.5); } }

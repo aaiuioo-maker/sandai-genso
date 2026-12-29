@@ -46,7 +46,7 @@ let adv = 0; const done = () => { if (adv || !playing) return; adv = 1; wait = 0
 au.addEventListener('ended', done);
 function play() { sound(); setVol(); playing = true; began = true; wake(true); $('#start').classList.add('hide'); $('#end').classList.add('hide'); $('#play').innerHTML = ic.pause; if (!au.src) seg(i); else if (au.ended) done(); else go(); media(); touch(); }
 function pause() { playing = false; adv = 0; au.pause(); wake(false); $('#play').innerHTML = ic.play; document.body.classList.remove('kage'); if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; }
-function jump(n, at = 0) { n = Math.max(0, Math.min(P.length - 1, n)); adv = 0; $('#end').classList.add('hide'); seg(n, at); setUI(starts[n] + at); }
+function jump(n, at = 0) { n = Math.max(0, Math.min(P.length - 1, n)); adv = 0; vt = -1; $('#end').classList.add('hide'); seg(n, at); setUI(starts[n] + at); }
 function fin() {
   const r = load('hondana3dRead', []); if (!r.includes(key)) { r.push(key); save('hondana3dRead', r); } const s = load('hondana3dPos', {}); delete s[key]; save('hondana3dPos', s);
   const b = BOOKS[(BOOKS.findIndex(b => b[0] === key) + 1) % BOOKS.length];
@@ -78,18 +78,25 @@ addEventListener('keydown', e => { if (e.key === 'Escape') $('#list').classList.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && playing) wake(true); });
 
 // ---------- 絵 ----------
-let step = 0; const LV = [[1, 2], [.8, 2], [.8, 1], [.62, 1], [.5, 0]];
-function size() { if (!Z) return; const w = innerWidth, h = innerHeight, max = matchMedia('(pointer:coarse)').matches ? 1.15e6 : 2.6e6; const r = Math.min(devicePixelRatio || 1, 2, Math.sqrt(max / (w * h))) * LV[step][0]; Z.setQual(LV[step][1]); Z.resize(w, h, r, Math.min(.42, ($('#bot').offsetHeight - 24) / h)); }
-let last = 0, slow = 0, fast = 0, prep = -1, idle = 0, agari = 0; // step：動きがおそいときは絵を少し粗くする（余裕があれば戻す）
+const LV = [[1, 2], [.86, 2], [.74, 2], [.64, 1], [.55, 1]]; let step = Math.max(0, Math.min(2, load('hondana3dStep', 0) | 0)); // 前に見たときの絵の細かさから始める（粗くしすぎない）
+function size() { if (!Z) return; const w = innerWidth, h = innerHeight, max = matchMedia('(pointer:coarse)').matches ? 1.8e6 : 3.7e6; const r = Math.min(devicePixelRatio || 1, 2, Math.sqrt(max / (w * h))) * LV[step][0]; Z.setQual(LV[step][1]); Z.resize(w, h, r, Math.min(.42, ($('#bot').offsetHeight - 24) / h)); }
+let last = 0, slow = 0, fast = 0, prep = -1, idle = 0, agari = 0, vt = -1; // step：動きがおそいときは絵を少し粗くする（余裕があれば戻す）
+const setStep = s => { step = s; save('hondana3dStep', s); size(); };
+const MEKURI = { shou: 1.65, hyoushi: 3.8, owari: 4.1 }; // 本がめくれている秒数。この間は、重い仕事をしない
+const oOf = k => { const z = SH[k]; return z.o || (z.o = typeof z.s === 'string' ? Z.parseShot(z.s) : pop(z.s)); };
 const shotOf = t => { let a = 0; for (let k = 0; k < SH.length; k++) if (SH[k].at <= t + .01) a = k; else break; return a; };
 function frame(ts) {
   requestAnimationFrame(frame); const dt = Math.min(.1, (ts - last) / 1000 || .016), raw = ts - last; last = ts; if (!D) return;
   if (playing && useClock) { clock += dt; if (clock >= P[i].d) { clock = P[i].d; done(); } }
   if (adv && playing) wait = Math.min(GAP, wait + dt); const t = began ? now() : 0; setUI(t); if (!Z || document.hidden) return;
-  if (!began) idle += dt; const n = shotOf(t); if (n !== shotNo) { const q = SH[n]; const fs = shotNo < 0; shotNo = n; try { Z.show(q.o || (q.o = typeof q.s === 'string' ? Z.parseShot(q.s) : pop(q.s)), n + 1, q.end - q.at, fs ? 0 : .7); } catch (e) { console.warn('場面', n, e); } prep = -1; slow = 0; shotAt = ts; }
-  const q = SH[n]; if (prep < 0 && ts - shotAt > 1300 && SH[n + 1]) { prep = n + 1; const z = SH[n + 1]; const f = () => { if (shotNo === n) Z.prepare(z.o || (z.o = typeof z.s === 'string' ? Z.parseShot(z.s) : pop(z.s)), n + 2, z.end - z.at); }; window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : f(); return; }
-  Z.render(began ? Math.max(t - q.at, (playing ? 0 : .0)) : Math.min(1.3, idle), dt, playing && !adv ? 1 : 0);
-  if (ts - shotAt > 700 && raw < 400) { slow = slow * .96 + raw * .04; if (slow > 38 && ts - shotAt > 2600 && step < LV.length - 1) { step++; slow = 0; fast = 0; size(); } fast = slow && slow < 20 ? fast + raw : 0; if (fast > 9000 && step && agari < 3) { step--; agari++; fast = 0; size(); } }
+  if (!began) idle += dt; const n = shotOf(t); if (n !== shotNo) { const q = SH[n]; const fs = shotNo < 0; shotNo = n; try { Z.show(oOf(n), n + 1, q.end - q.at, fs ? 0 : .7); } catch (e) { console.warn('場面', n, e); } prep = -1; slow = 0; shotAt = ts; vt = Math.abs(t - q.at) < .5 ? q.at : t; }
+  // 絵の時計：声の時計は、読みこみで止まったり飛んだりするので、絵はなめらかに進めて、少しずつ声に合わせる
+  const q = SH[n], m = MEKURI[q.s.kind] || 0; if (vt < 0 || Math.abs(t - vt) > 1.5) vt = t; const meku = began && vt - q.at < m;
+  if (playing) vt += meku ? Math.min(dt, .07) : dt * (1 + Math.max(-1, Math.min(.5, (t - vt) * 1.2)));
+  Z.render(began ? Math.max(vt - q.at, 0) : Math.min(1.3, idle), dt, playing && !adv ? 1 : 0); if (meku) return;
+  // 次の場面を少しずつ用意する。次が章の本なら、その次の場面まで（めくれている間に作らなくてすむように）
+  if (ts - shotAt > 900) { if (prep !== n) { prep = n; const a = []; for (let k = n + 1; k < SH.length && k <= n + 2; k++) { a.push([oOf(k), k + 1, SH[k].end - SH[k].at]); if (!SH[k].s.kind) break; } Z.yoyaku(a); } try { Z.susumu(); } catch (e) { console.warn('用意', n, e); } }
+  if (ts - shotAt > 700 && raw < 400) { slow = slow * .96 + raw * .04; if (slow > 27 && ts - shotAt > 2600 && step < LV.length - 1) { slow = 0; fast = 0; setStep(step + 1); } fast = slow && slow < 20 ? fast + raw : 0; if (fast > 9000 && step && agari < 3) { agari++; fast = 0; setStep(step - 1); } }
 }
 const pop = s => ({ ...s, pop: s.pop ? Z.parseShot(s.pop).items : [] });
 (async () => {

@@ -17,7 +17,7 @@
   もの：js/mono.js、人としぐさ：js/hito.js、場所と時間：js/basho.js の名前。もの*大きさ もの@左右,前後 人< 人>（向き）人+持ち物
 """
 import glob, hashlib, json, os, re, subprocess, sys
-V = '1'
+V = '3'
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); YOMI = os.path.join(ROOT, 'hondana', 'yomi')
 rd = lambda p: open(p, encoding='utf-8').read()
 def wr(p, s):

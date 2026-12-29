@@ -1,5 +1,5 @@
 // 3D講話の本棚：場面を組み立てて、カメラで写す（光・影・ぼけ・にじみもここ）
-import { THREE, K, V, PI, sin, cos, lerp, clamp, smooth, rnd, TIME, make, textMesh, dispose } from './dougu.js';
+import { THREE, K, V, PI, sin, cos, lerp, clamp, smooth, rnd, TIME, make, textMesh, dispose, SMALL } from './dougu.js';
 import { HITO, hito, mure } from './hito.js';
 import { P, mono } from './mono.js';
 import { basho, sky, setSky, JIKAN } from './basho.js';
@@ -7,14 +7,14 @@ import { basho, sky, setSky, JIKAN } from './basho.js';
 let R, scene, cam, sun, hemi, rim, fill, pmrem, W = 1, H = 1, dpr = 1, qual = 2, bottom = 0;
 const envs = {};
 let rt, soft, soft2, br, br2, ao, ao2, prev, quad, qcam, M = {}, mixT = 1, mixD = .7;
-export let cur = null; let nextB = null;
+export let cur = null; const ready = new Map(), parts = new Map(); let job = null, tana = null, tiny = null; // ready：先に作っておいた場面、parts：作りかけの部品
 
 const fs = (frag, u) => new THREE.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'varying vec2 v;' + frag });
 export function init(canvas) {
   R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.toneMapping = THREE.NoToneMapping; R.autoClear = true;
   scene = new THREE.Scene(); cam = new THREE.PerspectiveCamera(32, 1, .3, 150); scene.add(sky); scene.fog = new THREE.Fog('#fff', 20, 80);
-  sun = new THREE.DirectionalLight('#fff', 3); sun.castShadow = true; const s = sun.shadow; s.mapSize.set(2048, 2048); s.bias = -.0005; s.normalBias = .035; s.radius = 3.5; Object.assign(s.camera, { left: -11, right: 11, top: 11, bottom: -9, near: 1, far: 48 }); scene.add(sun, sun.target);
+  sun = new THREE.DirectionalLight('#fff', 3); sun.castShadow = true; const s = sun.shadow; s.mapSize.setScalar(SMALL ? 2048 : 3072); s.bias = -.0005; s.normalBias = .035; s.radius = 3.5; Object.assign(s.camera, { left: -11, right: 11, top: 11, bottom: -9, near: 1, far: 48 }); scene.add(sun, sun.target);
   rim = new THREE.DirectionalLight('#fff', .8); rim.position.set(-7, 5, -8); scene.add(rim); fill = new THREE.DirectionalLight('#fff4e8', .5); fill.position.set(1, 3, 12); scene.add(fill); hemi = new THREE.HemisphereLight('#fff', '#888', 1); scene.add(hemi);
   pmrem = new THREE.PMREMGenerator(R);
   qcam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false;
@@ -25,19 +25,20 @@ export function init(canvas) {
   M.ao = fs(`uniform sampler2D d;uniform vec2 px,nf,tf;float z(vec2 u){float q=texture2D(d,u).x*2.-1.;return 2.*nf.x*nf.y/(nf.y+nf.x-q*(nf.y-nf.x));}
    vec3 P(vec2 u){float q=z(u);return vec3((u*2.-1.)*tf*q,q);}
    void main(){vec3 p=P(v);if(p.z>40.){gl_FragColor=vec4(1.);return;}vec3 a=P(v+vec2(px.x,0.))-p,b=P(v+vec2(0.,px.y))-p,a2=p-P(v-vec2(px.x,0.)),b2=p-P(v-vec2(0.,px.y));if(abs(a2.z)<abs(a.z))a=a2;if(abs(b2.z)<abs(b.z))b=b2;vec3 n=normalize(cross(b,a));
-   float r0=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*6.283,o=0.;const float N=12.;for(float i=0.;i<N;i++){float an=r0+i*2.399,r=.62*sqrt((i+.5)/N);vec2 u=v+vec2(cos(an),sin(an))*r/(p.z*tf)*.5;vec3 q=P(u)-p;float l=length(q);o+=max(0.,dot(q,n)/(l+.001)-.12)*smoothstep(1.2,.2,l);}
+   float r0=fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584))))*6.283,o=0.;const float N=16.;for(float i=0.;i<N;i++){float an=r0+i*2.399,r=.62*sqrt((i+.5)/N);vec2 u=v+vec2(cos(an),sin(an))*r/(p.z*tf)*.5;vec3 q=P(u)-p;float l=length(q);o+=max(0.,dot(q,n)/(l+.001)-.12)*smoothstep(1.2,.2,l);}
    gl_FragColor=vec4(vec3(clamp(1.-o/N*1.9,0.,1.)),1.);}`, { d: t(), px: px(), nf: px(), tf: px() });
-  M.comp = fs(`uniform sampler2D t,s,b,a,d,pv;uniform vec2 nf;uniform float foc,dof,aoOn,mx,asp,uT,lift;
+  M.comp = fs(`uniform sampler2D t,s,b,a,d,pv;uniform vec2 nf,px;uniform float foc,dof,aoOn,mx,asp,uT,lift;
    float z(vec2 u){float q=texture2D(d,u).x*2.-1.;return 2.*nf.x*nf.y/(nf.y+nf.x-q*(nf.y-nf.x));}
    vec3 rrt(vec3 v){vec3 a=v*(v+.0245786)-.000090537;vec3 b=v*(.983729*v+.4329510)+.238081;return a/b;}
    vec3 aces(vec3 c){c*=1.0/.62;c=mat3(.59719,.07600,.02840,.35458,.90834,.13383,.04823,.01566,.83777)*c;c=rrt(c);c=mat3(1.60475,-.10208,-.00327,-.53108,1.10813,-.07276,-.07367,-.00605,1.07602)*c;return clamp(c,0.,1.);}
-   void main(){vec3 c=texture2D(t,v).rgb;if(!(c.r>=0.&&c.r<1e4&&c.g>=0.&&c.b>=0.))c=texture2D(s,v).rgb;float q=z(v);if(dof>0.){float k=smoothstep(foc+3.5,foc+20.,q)*.85+smoothstep(foc-2.5,foc-6.,q)*.9;c=mix(c,texture2D(s,v).rgb,clamp(k*dof,0.,1.));}
+   void main(){vec3 c=texture2D(t,v).rgb;if(!(c.r>=0.&&c.r<1e4&&c.g>=0.&&c.b>=0.))c=texture2D(s,v).rgb;vec3 e=(texture2D(t,v+vec2(px.x,0.)).rgb+texture2D(t,v-vec2(px.x,0.)).rgb+texture2D(t,v+vec2(0.,px.y)).rgb+texture2D(t,v-vec2(0.,px.y)).rgb)*.25;if(e.r>=0.&&e.r<4.&&e.g>=0.&&e.b>=0.)c=max(c*.5,c+clamp((c-e)*.55,-.12,.12)); // 輪かくをくっきり
+   float q=z(v);if(dof>0.){float k=smoothstep(foc+3.5,foc+20.,q)*.85+smoothstep(foc-2.5,foc-6.,q)*.9;c=mix(c,texture2D(s,v).rgb,clamp(k*dof,0.,1.));}
    if(aoOn>0.)c*=mix(vec3(1.),mix(vec3(.30,.24,.27),vec3(1.),texture2D(a,v).r),.85*smoothstep(45.,25.,q));
    c+=texture2D(b,v).rgb*.5;vec2 p=(v-.5)*vec2(min(asp,1.3),1.);c*=1.-dot(p,p)*.42;
    c=aces(c*.9);c=mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));
    float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.18);c=c*(1.-lift)+lift*vec3(1.,.97,.92);
    c+=(fract(sin(dot(gl_FragCoord.xy+uT,vec2(12.98,78.23)))*43758.5)-.5)*.014;
-   if(mx<1.)c=mix(texture2D(pv,v).rgb,c,mx);gl_FragColor=vec4(c,1.);}`, { t: t(), s: t(), b: t(), a: t(), d: t(), pv: t(), nf: px(), foc: { value: 10 }, dof: { value: 1 }, aoOn: { value: 1 }, mx: { value: 1 }, asp: { value: 1 }, uT: { value: 0 }, lift: { value: 0 } });
+   if(mx<1.)c=mix(texture2D(pv,v).rgb,c,mx);gl_FragColor=vec4(c,1.);}`, { t: t(), s: t(), b: t(), a: t(), d: t(), pv: t(), nf: px(), px: px(), foc: { value: 10 }, dof: { value: 1 }, aoOn: { value: 1 }, mx: { value: 1 }, asp: { value: 1 }, uT: { value: 0 }, lift: { value: 0 } });
 }
 const mkRT = (w, h, o) => new THREE.WebGLRenderTarget(Math.max(2, w | 0), Math.max(2, h | 0), { type: THREE.HalfFloatType, depthBuffer: false, ...o });
 export function resize(w, h, ratio, pad = 0) {
@@ -45,10 +46,12 @@ export function resize(w, h, ratio, pad = 0) {
   [rt, soft, soft2, br, br2, ao, ao2, prev].forEach(x => { if (x) { x.depthTexture && x.depthTexture.dispose(); x.dispose(); } });
   const a = w * ratio, b = h * ratio; rt = mkRT(a, b, { samples: 4, depthBuffer: true }); rt.depthTexture = new THREE.DepthTexture(a | 0, b | 0, THREE.UnsignedIntType);
   soft = mkRT(a / 2, b / 2); soft2 = mkRT(a / 2, b / 2); br = mkRT(a / 5, b / 5); br2 = mkRT(a / 5, b / 5); ao = mkRT(a / 2, b / 2); ao2 = mkRT(a / 2, b / 2); prev = mkRT(a, b, { type: THREE.UnsignedByteType }); mixT = 1;
-  if (cur) frameShot(cur); if (nextB) frameShot(nextB);
+  if (cur) frameShot(cur); ready.forEach(frameShot);
 }
 export const setQual = q => { qual = q; };
 const pass = (m, to) => { quad.material = m; R.setRenderTarget(to); R.render(quad, qcam); };
+// 今の絵を写し取って、次の絵へなめらかに変える（写し先を、同時に見本として読まないように外しておく）
+function utsusu(d) { const u = M.comp.uniforms; u.pv.value = null; u.mx.value = 1; pass(M.comp, prev); mixT = 0; mixD = d; }
 function envOf(j, naka) {
   const key = j + naka; if (envs[key]) return envs[key];
   const s = new THREE.Scene(), T = JIKAN[j];
@@ -64,6 +67,7 @@ export function parseShot(line) { // "場所/時間 もの もの …"
 }
 export const known = n => !!(HITO[n] || P[n] || n === 'mure');
 function build1(it) {
+  const key = it.key || it; if (parts.has(key)) { const g = parts.get(key); parts.delete(key); return g; }
   if (it.n === 'mure') { const n = parseInt(it.a) || 12, p = it.pose || ''; const g = mure(p === 'ushiro' ? Math.min(n, 10) : n, { back: p === 'ushiro', te: p === 'te' || p === 'banzai', inoru: p === 'inoru', utau: p === 'utau', suwaru: p === 'suwaru', dan: p === 'ushiro' ? 0 : .28, dz: .75, wide: p === 'ushiro' ? 4.5 : 3 }); g.userData.f = { mure: 1, ushiro: p === 'ushiro' }; return g; }
   if (HITO[it.n]) {
     const g = hito(it.n, it.hold ? (it.pose || 'motsu') : it.pose || 'tatsu'); g.userData.f = { hito: 1 }; g.userData.talk = /hanasu|yubi/.test(it.pose || '');
@@ -74,7 +78,7 @@ function build1(it) {
 }
 function layout(B, items, delayBase = .15, dur = 8) {
   const L = B.objs, front = [], back = [], air = [], fuda = [], mur = [];
-  if (items.some(q => q.pose === 'neru')) items = items.map(q => q.n === 'bed' ? { ...q, a: 'hito' } : q);
+  if (items.some(q => q.pose === 'neru')) items = items.map(q => q.n === 'bed' ? { ...q, a: 'hito', key: null } : q);
   items.forEach(it => { const g = build1(it), u = g.userData, w = u.w * it.s, h = u.h * it.s; g.scale.multiplyScalar(it.s); if (it.dir) g.rotation.y = it.dir === '>' ? 1.05 : it.dir === '<' ? -1.05 : PI; const o = { it, g, w, h, u, x: 0, y: 0, z: 0 }; if (it.at) { o.x = it.at[0]; o.z = it.at[1]; o.fix = 1; }
     const f = u.f || {}; if (it.pose === 'neru' && items.some(q => q.n === 'bed')) { o.fix = 1; o.w = 0; } (/^(fuda|kin)$/.test(it.n) ? fuda : f.mure ? mur : f.b ? back : f.s ? air : front).push(o); o.up0 = f.y || 0; L.push(o); });
   const tall = cam.aspect < 1; // たて長の画面では2列にする
@@ -97,48 +101,70 @@ function layout(B, items, delayBase = .15, dur = 8) {
 }
 // ---------- 絵本（表紙・章のはじまり・おわり） ----------
 const PW = 3.1, PH = 4.1;
+const popItems = s => (s.pop || []).filter(i => !['fuda', 'kin', 'mure'].includes(i.n)).slice(0, 3);
 function bookScene(B, s) {
   const g = B.g, k = new K(), cv = s.kind !== 'shou';
   for (let i = 0; i < 9; i++) k.box(1.9, .3, 11, ['#8a5a34', '#93613a', '#845430'][i % 3], -7.6 + i * 1.9, -.32, 0, { m: 'w', r: .02 });
   if (cv) k.box(PW + .3, .1, PH + .34, '#8a2f26', PW / 2 + .08, -.02, 0, { r: .04 }); else k.box(PW * 2 + .5, .1, PH + .34, '#8a2f26', 0, -.02, 0, { r: .04 }).box(PW * 2 + .52, .02, PH + .2, '#e8c060', 0, .075, 0, { m: 'm' });
   for (const q of cv ? [1] : [-1, 1]) { for (let i = 0; i < 5; i++) k.box(PW - i * .02, .045, PH - i * .01, i % 2 ? '#f6efdc' : '#ede3cb', q * PW / 2, .08 + i * .045, 0, { r: .012 }); }
   g.add(k.out()); const Y = .312;
+  let dai = null, sen = null; // 章の題と、かざりの線（紙がめくれ終わるころに、ふわっと出す）
   if (s.kind === 'shou') {
-    const l = textMesh(s.no, 1.5, .7, { col: '#b8682a', pad: 0 }); l.rotation.x = -PI / 2; l.position.set(-PW / 2, Y, -1.35); g.add(l);
-    const t = textMesh(s.title, PW - .35, 2.2, { col: '#3a2415', pad: .02, max: .5 }); t.rotation.x = -PI / 2; t.position.set(-PW / 2, Y, .15); g.add(t); g.add(make(k => k.box(1.2, .012, .03, '#b8682a', -PW / 2, Y, -.95).box(1.2, .012, .03, '#b8682a', -PW / 2, Y, 1.45)));
+    const l = textMesh(s.no, 1.5, .7, { col: '#b8682a', pad: 0 }); l.rotation.x = -PI / 2; l.position.set(-PW / 2, Y + .03, -1.35); g.add(l);
+    const t = textMesh(s.title, PW - .35, 2.2, { col: '#3a2415', pad: .02, max: .5 }); t.rotation.x = -PI / 2; t.position.set(-PW / 2, Y + .03, .15); g.add(t); dai = [l.material, t.material]; sen = make(k => k.box(1.2, .012, .03, '#b8682a', 0, 0, -.95).box(1.2, .012, .03, '#b8682a', 0, 0, 1.45)); sen.position.set(-PW / 2, Y + .018, 0); g.add(sen);
   }   // 飛び出すもの
   const pop = new THREE.Group(); pop.position.set(PW / 2 + .02, Y, .1); g.add(pop); const base = make(k => k.cyl(1.32, 1.4, .06, '#a4c86c', 0, 0, 0, { seg: 40 })); pop.add(base);
-  const T = { g: new THREE.Group(), objs: [] }; const its = (s.pop || []).filter(i => !['fuda', 'kin', 'mure'].includes(i.n)).slice(0, 3).map(i => ({ ...i, at: null })); const ob = its.map(i => { const q = build1(i); return { it: i, g: q, w: q.userData.w, h: q.userData.h, u: q.userData }; });
+  const T = { g: new THREE.Group(), objs: [] }; const its = popItems(s).map(i => ({ ...i, at: null, key: i })); const ob = its.map(i => { const q = build1(i); return { it: i, g: q, w: q.userData.w, h: q.userData.h, u: q.userData }; });
   const tw = ob.reduce((a, o) => a + o.w, 0) || 1, sc = Math.min(.95, 2.5 / tw, 2.5 / Math.max(1, ...ob.map(o => o.h + ((o.u.f && o.u.f.y) || 0)))); let x = -tw * sc / 2; ob.forEach((o, i) => { const n = new THREE.Group(); o.g.scale.multiplyScalar(sc); n.position.set(x + o.w * sc / 2, .06 + ((o.u.f && o.u.f.y) || 0) * sc, (o.u.f && o.u.f.b) ? -.4 : .15); x += o.w * sc; n.add(o.g); pop.add(n); o.n = n; o.x = o.y = o.z = 0; o.d = (cv ? (s.kind === 'owari' ? -1 : 2.7) : 1.1) + i * .22; o.book = 1; B.objs.push(o); });
   // めくれる紙・表紙
-  const mk = (w, h, mat) => { const G = new THREE.PlaneGeometry(w, h, 24, 1); G.rotateX(-PI / 2); G.translate(w / 2, 0, 0); const m = new THREE.Mesh(G, mat); m.castShadow = true; m.receiveShadow = true; m.userData.own = true; g.add(m); return m; };
+  const mk = (w, h, mat) => { const G = new THREE.PlaneGeometry(w, h, 24, 1); G.rotateX(-PI / 2); G.translate(w / 2, 0, 0); const m = new THREE.Mesh(G, mat); m.castShadow = true; m.receiveShadow = true; m.userData.own = true; m.frustumCulled = false; g.add(m); return m; };
   const cover = s.kind === 'hyoushi' || s.kind === 'owari'; const sheets = (cover ? [0] : [0, 1]).map(() => mk(cover ? PW + .2 : PW, cover ? PH + .3 : PH, new THREE.MeshStandardMaterial({ color: cover ? '#9a3429' : '#f8f1de', side: 2, roughness: .7 }))); const orig = sheets.map(m => m.geometry.attributes.position.array.slice());
   let face; if (cover) { face = new THREE.Group(); const f = textMesh(s.title, PW - .5, 2.4, { col: '#ffe6a4', pad: .02, max: .52, glow: 1.05 }); f.rotation.x = -PI / 2; f.position.set((PW + .2) / 2, .012, -.25); face.add(f); const d = textMesh(s.date || '講話の本棚', PW - 1, .36, { col: '#ffd890', glow: 1 }); d.rotation.x = -PI / 2; d.position.set((PW + .2) / 2, .012, 1.5); face.add(d); face.add(make(k => { for (const z of [-1.95, 1.95]) k.box(PW - .1, .015, .05, '#f0c858', (PW + .2) / 2, .004, z, { m: 'm' }); for (const x of [.18, PW + .02]) k.box(.05, .015, 3.95, '#f0c858', x, .004, 0, { m: 'm' }); })); g.add(face); }
   let inner; if (cover) { inner = new THREE.Group(); inner.add(make(k => k.box(PW, .012, PH, '#f8f1de', PW / 2, -.02, 0, { r: .004 }))); const add = (tx, w, h, z, o) => { const m = textMesh(tx, w, h, o); m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(-1, 0, 0), V(0, 0, -1), V(0, -1, 0))); m.position.set(PW / 2, -.032, z); inner.add(m); }; if (s.kind === 'owari') add('おわり', 2.2, 1, 0, { col: '#3a2415' }); else { add(s.title, PW - .3, 2.5, -.35, { col: '#3a2415', pad: .02, max: .5 }); if (s.date) add(s.date, PW - .6, .5, 1.45, { col: '#b8682a' }); } g.add(inner); }
   const flip = (m, o, u, lift) => { const p = m.geometry.attributes.position, a = u * PI; for (let i = 0; i < p.count; i++) { const x = o[i * 3], q = cover ? 0 : sin(u * PI) * .9, th = a - q * (x / PW) * .9; p.setXYZ(i, cos(th) * x, Y + lift + sin(Math.max(0, Math.min(PI, th))) * x, o[i * 3 + 2]); } p.needsUpdate = true; m.geometry.computeVertexNormals(); };
   const glow = make(k => { for (let i = 0; i < 26; i++) k.sph(.022, '#ffe9a8', sin(i * 9.1) * 2.4, .4 + (i * 37 % 26) * .11, cos(i * 5.3) * 1.6, { m: 'l', seg: 6 }); }); g.add(glow);
-  B.bookUp = t => { if (cover) pop.scale.setScalar(Math.max(.001, s.kind === 'owari' ? 1 - smooth((t - 1) / .8) : smooth((t - 2.6) / .7))); glow.position.y = (t * .12) % .6; glow.rotation.y = t * .06; if (cover) { const u = s.kind === 'owari' ? 1 - smooth((t - 1.6) / 2.4) : smooth((t - 1.5) / 2.2); const yy = lerp(.03, -.2, u); flip(sheets[0], orig[0], u, yy); face.position.set(0, Y + yy + .005, 0); inner.position.set(0, Y + yy, 0); inner.rotation.z = u * PI; inner.visible = u > .02; face.rotation.z = u * PI; face.visible = u < .5; } else sheets.forEach((m, i) => flip(m, orig[i], smooth((t - .05 - i * .22) / 1), .012 + (1 - i) * .006 - .004)); };
-  if (!cover) sheets.forEach((m, i) => m.visible = true);
+  B.bookUp = t => { if (cover) pop.scale.setScalar(Math.max(.001, s.kind === 'owari' ? 1 - smooth((t - 1) / .8) : smooth((t - 2.6) / .7))); glow.position.y = (t * .12) % .6; glow.rotation.y = t * .06; if (cover) { const u = s.kind === 'owari' ? 1 - smooth((t - 1.6) / 2.4) : smooth((t - 1.5) / 2.2); const yy = lerp(.03, -.2, u); flip(sheets[0], orig[0], u, yy); face.position.set(0, Y + yy + .005, 0); inner.position.set(0, Y + yy, 0); inner.rotation.z = u * PI; inner.visible = u > .02; face.rotation.z = u * PI; face.visible = u < .5; } else sheets.forEach((m, i) => flip(m, orig[i], smooth((t - .1 - i * .24) / 1.15), .011 + (i ? -.003 : .003) * (1 - 2 * smooth((t - .1 - i * .24) / 1.15)))); if (dai) { const v = smooth((t - 1.05) / .45); dai.forEach(m => { m.opacity = v; }); sen.visible = v > .01; sen.scale.x = Math.max(.01, v); } };
   B.book = 1; B.fw = PW * 2 + .4; B.fh = 3; B.flat = !cover;
-  B.after = t => { if (!cover) { const v = t > 1.35; sheets.forEach(m => m.visible = !v); } };
 }
 // ---------- 場面を作る ----------
 export function build(s, seed = 0, dur = 8) {
   const B = { g: new THREE.Group(), objs: [], s, seed, dur };
-  if (s.kind) { B.set = { g: new THREE.Group(), j: 'naka', cl: 0, naka: true }; const k = new K(); const R0 = rnd(4), C = ['#a83a2c', '#3a6a8a', '#4a7a4a', '#c88a2a', '#6a4a7a', '#8a5a3a', '#d8c8a0']; k.box(26, 14, .3, '#5a3a26', 0, -3, -9); for (let j = 0; j < 7; j++) { k.box(26, .16, 1.3, '#7a4e30', 0, -2 + j * 1.6, -8.4, { m: 'w' }); for (let x = -12; x < 12;) { const w = .2 + R0() * .22; k.box(w, .95 + R0() * .4, .9, C[Math.floor(R0() * 7)], x + w / 2, -1.84 + j * 1.6, -8.3, { r: .02 }); x += w + .02; } } B.set.g.add(k.out()); bookScene(B, s); }
-  else { B.set = basho(s.b, s.j); layout(B, s.items, .15, dur); }
+  if (s.kind) { B.set = { g: new THREE.Group(), j: 'naka', cl: 0, naka: true }; bookScene(B, s); }
+  else { B.set = parts.get(s) || basho(s.b, s.j); parts.delete(s); layout(B, s.items, .15, dur); }
   B.g.add(B.set.g); frameShot(B);
   // カメラの動き：広く → 寄る → 横から…を、時間で切りかえる
   const r = rnd(seed * 7919 + 77); r(); const A = B.angles = [], n = Math.max(1, Math.round(dur / 8.5)); const kinds = B.book ? ['book'] : ['wide', ...(B.heroes.length ? ['close', 'side', 'wide2', 'close2', 'low'] : ['side', 'wide2'])];
   const small = B.objs.length <= 1; for (let i = 0; i < n; i++) A.push({ k: kinds[i ? (i - 1) % Math.max(1, kinds.length - 1) + 1 : 0] || 'wide', sg: r() > .5 ? 1 : -1, z: r(), h: r(), p: Math.floor(r() * 3) }); B.seg = dur / n;
   return B;
 }
+// 絵本のうしろの本棚は、どの本でも同じなので1回だけ作って使い回す
+function tanaOf() {
+  if (tana) return tana; const k = new K(), R0 = rnd(4), C = ['#a83a2c', '#3a6a8a', '#4a7a4a', '#c88a2a', '#6a4a7a', '#8a5a3a', '#d8c8a0']; k.box(26, 14, .3, '#5a3a26', 0, -3, -9); for (let j = 0; j < 7; j++) { k.box(26, .16, 1.3, '#7a4e30', 0, -2 + j * 1.6, -8.4, { m: 'w' }); for (let x = -12; x < 12;) { const w = .2 + R0() * .22; k.box(w, .95 + R0() * .4, .9, C[Math.floor(R0() * 7)], x + w / 2, -1.84 + j * 1.6, -8.3, { r: .02 }); x += w + .02; } }
+  tana = k.out(false); tana.visible = false; scene.add(tana); return tana;
+}
 function frameShot(B) { const tv = Math.tan(cam.fov * PI / 360), th = tv * cam.aspect, b = 1 - bottom; B.dist = Math.max((B.fw / 2 + .45) / th, (B.fh / 2 + .3) / (tv * b)); B.tv = tv; }
-export function prepare(s, seed, dur) { if (nextB) { dispose(nextB.g); nextB = null; } nextB = build(s, seed, dur); return nextB; }
+// ---------- 次の場面を、1コマに少しずつ先に作る（まとめて作ると、絵が止まってカクつくため） ----------
+function* koshiraeru([s, seed, dur]) {
+  for (const it of s.kind ? popItems(s) : s.items) if (it.n !== 'bed' && !parts.has(it)) { parts.set(it, build1(it)); yield; }
+  if (!s.kind) { parts.set(s, basho(s.b, s.j)); yield; }
+  const B = build(s, seed, dur); ready.set(s, B); yield;
+  if (!envs[B.set.j + B.set.naka]) { envOf(B.set.j, B.set.naka); if (cur) setSky(cur.set.j, cur.set.cl); yield; }
+  const tx = []; B.g.traverse(o => { if (o.material && o.material.map) tx.push(o.material.map); }); for (const t of tx) { R.initTexture(t); yield; }
+  // 小さな画面に1回写して、形と質感を絵の部品（GPU）に送っておく
+  tiny = tiny || mkRT(4, 4, { depthBuffer: true }); const all = []; B.g.traverse(o => { if (o.isMesh) { all.push([o, o.visible, o.frustumCulled]); o.visible = false; o.frustumCulled = false; } });
+  try { for (let i = 0; i < all.length; i += 4) { const a = all.slice(i, i + 4), tv = tana && tana.visible, cv = cur && cur.g.visible; a.forEach(q => { q[0].visible = true; }); if (tana) tana.visible = false; if (cur) cur.g.visible = false; scene.add(B.g); R.shadowMap.autoUpdate = false; R.setRenderTarget(tiny); R.render(scene, cam); R.shadowMap.autoUpdate = true; scene.remove(B.g); if (tana) tana.visible = tv; if (cur) cur.g.visible = cv; a.forEach(q => { q[0].visible = false; }); yield; } }
+  finally { all.forEach(q => { q[0].visible = q[1]; q[0].frustumCulled = q[2]; }); }
+}
+const sute = () => { parts.forEach(p => dispose(p.g || p)); parts.clear(); };
+export function yoyaku(list) { // これから要る場面 [[場面, 番号, 長さ], …]
+  ready.forEach((B, s) => { if (!list.some(q => q[0] === s)) { dispose(B.g); ready.delete(s); } });
+  if (job) job.return(); job = (function* () { for (const q of list) if (!ready.has(q[0])) yield* koshiraeru(q); })();
+}
+export function susumu() { if (!job) return false; if (job.next().done) job = null; return !!job; }
 export function show(s, seed, dur, fade = .7) {
-  if (cur && rt && fade > 0) { M.comp.uniforms.mx.value = 1; pass(M.comp, prev); mixT = 0; mixD = fade; }
-  let B; if (nextB && nextB.s === s) { B = nextB; nextB = null; } else B = build(s, seed, dur);
-  if (cur) { scene.remove(cur.g); dispose(cur.g); } cur = B; scene.add(B.g);
+  if (cur && rt && fade > 0) { utsusu(fade); }
+  if (job) { job.return(); job = null; } let B = ready.get(s); if (B) ready.delete(s); else B = build(s, seed, dur); sute();
+  if (cur) { scene.remove(cur.g); dispose(cur.g); } cur = B; scene.add(B.g); tanaOf().visible = !!s.kind;
   const T = JIKAN[B.set.j], nk = B.set.naka; scene.environment = envOf(B.set.j, nk); setSky(B.set.j, B.set.cl); sky.visible = !nk;
   sun.color.set(T.sun); sun.intensity = T.si; sun.position.set(...T.sp).multiplyScalar(1.4); hemi.color.set(T.h[0]); hemi.groundColor.set(T.h[1]); hemi.intensity = T.h[2] * (nk ? .5 : .55); rim.color.set(T.star ? '#8ab0ff' : '#fff4e0'); rim.intensity = nk ? .5 : 1; fill.intensity = T.star || ['yami', 'butai'].includes(B.set.j) ? .95 : nk ? .15 : .4; scene.fog.color.set(T.fog); scene.fog.near = nk ? 60 : 24; scene.fog.far = nk ? 200 : 120; if (B.set.j === 'yami') { scene.fog.near = 12; scene.fog.far = 46; }
   scene.traverse(o => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial && 0) o.material.needsUpdate = true; }); return B;
@@ -165,7 +191,7 @@ function camera(B, t) {
 }
 export function render(t, dt, talk) {
   if (!cur || !rt) return; const B = cur; TIME.value += dt; const T = TIME.value;
-  const oi = B.angI; camera(B, t); if (B.cut) { B.cut = 0; M.comp.uniforms.mx.value = 1; pass(M.comp, prev); mixT = 0; mixD = .5; }
+  const oi = B.angI; camera(B, t); if (B.cut) { B.cut = 0; utsusu(.5); }
   for (const o of B.objs) { const q = (t - o.d) / (o.up0 !== undefined && /^(fuda|kin)$/.test(o.it.n) ? .9 : .75), s = o.book ? pop(q) : pop(q); if (/^(fuda|kin)$/.test(o.it.n)) { o.n.position.y = o.y + (q < 1 ? (1 - s) * 2.6 : 0); o.n.visible = q > 0; } else { o.n.visible = q > 0; o.n.scale.set(lerp(.6, 1, s), s, lerp(.6, 1, s)); } if (q > 0 && o.u.up) o.u.up(t, talk); }
   B.set.up && B.set.up(T); B.bookUp && B.bookUp(t); B.after && B.after(t);
   M.comp.uniforms.lift.value = 0;
@@ -175,7 +201,7 @@ export function render(t, dt, talk) {
   if (qual > 0) { M.blur.uniforms.t.value = soft.texture; M.blur.uniforms.d.value.set(3.4 / w, 1.5 / h); pass(M.blur, soft2); M.blur.uniforms.t.value = soft2.texture; M.blur.uniforms.d.value.set(-1.5 / w, 3.4 / h); pass(M.blur, soft); }
   M.bright.uniforms.t.value = soft.texture; pass(M.bright, br); for (let i = 0; i < 2; i++) { M.blur.uniforms.t.value = br.texture; M.blur.uniforms.d.value.set((1.3 + i * 1.6) / br.width, 0); pass(M.blur, br2); M.blur.uniforms.t.value = br2.texture; M.blur.uniforms.d.value.set(0, (1.3 + i * 1.6) / br.height); pass(M.blur, br); }
   if (qual > 1) { const u = M.ao.uniforms; u.d.value = rt.depthTexture; u.px.value.set(2 / w, 2 / h); u.nf.value.set(...nf); const tv = Math.tan(cam.fov * PI / 360); u.tf.value.set(tv * cam.aspect, tv); pass(M.ao, ao2); M.blur.uniforms.t.value = ao2.texture; M.blur.uniforms.d.value.set(1.2 / ao.width, .5 / ao.height); pass(M.blur, ao); M.blur.uniforms.t.value = ao.texture; M.blur.uniforms.d.value.set(-.5 / ao.width, 1.2 / ao.height); pass(M.blur, ao2); }
-  mixT = Math.min(1, mixT + dt / mixD); const u = M.comp.uniforms; u.t.value = a; u.s.value = soft.texture; u.b.value = br.texture; u.a.value = ao2.texture; u.d.value = rt.depthTexture; u.pv.value = prev.texture; u.nf.value.set(...nf); u.aoOn.value = qual > 1 ? 1 : 0; u.dof.value = B.book ? .55 : B.set.naka ? .5 : .9; u.mx.value = smooth(mixT); u.asp.value = cam.aspect; u.uT.value = T % 7; pass(M.comp, null);
+  mixT = Math.min(1, mixT + dt / mixD); const u = M.comp.uniforms; u.t.value = a; u.s.value = soft.texture; u.b.value = br.texture; u.a.value = ao2.texture; u.d.value = rt.depthTexture; u.pv.value = prev.texture; u.nf.value.set(...nf); u.px.value.set(1 / w, 1 / h); u.aoOn.value = qual > 1 ? 1 : 0; u.dof.value = B.book ? .55 : B.set.naka ? .5 : .9; u.mx.value = smooth(mixT); u.asp.value = cam.aspect; u.uT.value = T % 7; pass(M.comp, null);
 }
 // 読み手の顔（字幕の横に出す小さな絵）
 export function kao(names) {
