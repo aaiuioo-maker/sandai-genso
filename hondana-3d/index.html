@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="3D講話の本棚">
 <title>3D講話の本棚</title>
-<meta name="description" content="講話の本棚の20冊を、立体の絵と声で見る3D動画の本棚">
+<meta name="description" content="講話の本棚の21冊を、立体の絵と声で見る3D動画の本棚">
 <meta name="theme-color" content="#2a1a10">
 <link rel="icon" href="icon-180.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="hondana-3d.webmanifest">
@@ -68,7 +68,7 @@ h2{font-size:15px;margin:26px 0 10px;letter-spacing:.05em}
 </div>
 <noscript>この本棚を見るには JavaScript をオンにしてください。</noscript>
 <script type="module">
-import { BOOKS, NEWEST, hiduke, load } from './js/hon.js?v=1';
+import { BOOKS, NEWEST, hiduke, load } from './js/hon.js?v=2';
 const $ = s => document.querySelector(s), esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const V = document.documentElement.dataset.v; let J = {};
 const KUR = BOOKS.findIndex(b => b[0] === 'houmon'); // ここから下は録音ではない本
